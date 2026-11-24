@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-script: var(--font-script), cursive;
+  --font-playfair: var(--font-playfair), Georgia, serif;
+  --font-poppins: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #003152;
+
+  --color-gold: #b9976b;
+  --color-gold-dark: #a3855a;
+  --color-gold-light: #d9c39a;
+  --color-bark: #7c6b57;
+  --color-bark-deep: #6b5b49;
+  --color-bark-soft: #8d7d68;
+  --color-cream: #faf8f5;
+  --color-sand: #f3efe9;
+  --color-ink: #1c1917;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #1c1917;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #b9976b;
+  color: #fff;
+}
+
+/* Thin gold scrollbar for the price carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
