@@ -39,6 +39,8 @@ Viewing form, footer.
 
 - **Enabled `/properties/waada-altura-1br-hot-offer` for Live Production**: Removed the `NODE_ENV === "production"` `notFound()` guard from `app/properties/waada-altura-1br-hot-offer/page.tsx` so the page is accessible on both local and live production builds.
 
+- **Enabled `/properties/waada-altura-1br-hot-offer` for Live Production**: Removed the `NODE_ENV === "production"` `notFound()` guard from `app/properties/waada-altura-1br-hot-offer/page.tsx` so the page is accessible on both local and live production builds.
+
 - **Linked Altura Center Floor Plan Card to `/properties/waada-altura-1br-hot-offer`**: Added optional `href` to `floorPlans` in `app/data.ts` and `app/project/[slug]/PropertyDetailClient.tsx`, linking the `1 BR Waada Altura - Hot Offer` card (image, title, and `View floor plan` button) to `/properties/waada-altura-1br-hot-offer`.
 
 - **Updated Altura Center Floor Plan Card (`/project/altura`)**: Renamed the middle card in `altura.floorPlans` (`app/data.ts`) from `1 Bedroom Apartment` to `1 BR Waada Altura - Hot Offer`, size `from 750 sq.ft`, and price `From AED 1,050,000`.
