@@ -31,6 +31,17 @@ export const metadata: Metadata = {
       "BT Properties Dubai: off-plan apartments, townhouses and villas in Dubai South with easy payment plans. Prices, floor plans and booking for buyers worldwide",
     path: "/",
   }),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
     shortcut: "/favicon.ico",
