@@ -6,18 +6,33 @@
      a real team email address, which the site does not have — so the form
      works like the site's other forms (front-end success message) and the
      line is changed to match. If Babar gives a team email, wire mailto.
-   - Phone/WhatsApp use the site's existing placeholder +971 50 000 0000
-     (wa.me/971500000000), same as the footer — still awaiting the real
-     number from Babar.
+   - Phone/WhatsApp use the official contact number +971 52 447 4422
+     (wa.me/971524474422) shared via app/lib/contact.ts.
    - The page's own strategy-session form replaces the shared LeadForm
      (two forms on one page would be redundant). */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import DisclaimerSection from "../components/DisclaimerSection";
+import { LOCAL_FLAG_ISO2 } from "../components/flags";
 import { PROJECT_DETAIL_URL } from "../data";
+import { submitLead } from "../lib/submitLead";
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_LOCAL,
+  CONTACT_PHONE_TEL,
+  buildWhatsAppUrl,
+} from "../lib/contact";
+
+const LOCAL_FLAGS = LOCAL_FLAG_ISO2.map((iso2) => ({
+  iso2: iso2 as "ae",
+  src: `/flags/${iso2}.svg`,
+}));
 
 const inputCls =
   "w-full rounded-lg border border-white/60 bg-white/10 px-4 py-3 text-[15px] text-white placeholder:text-white/60 outline-none focus:border-white";
@@ -30,7 +45,68 @@ export default function ContactPage() {
     who: "",
     goals: "",
   });
+  const [mounted, setMounted] = useState(false);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [country, setCountry] = useState("ae");
+  const [phoneValid, setPhoneValid] = useState(false);
+  const [phoneError, setPhoneError] = useState("");
+  const hasDetectedRef = useRef(false);
+  const phoneEditedRef = useRef(false);
+
+  useEffect(() => {
+    setMounted(true);
+    if (hasDetectedRef.current) return;
+    hasDetectedRef.current = true;
+
+    const applyDetectedCountry = (code: string) => {
+      if (!code || phoneEditedRef.current) return;
+      setForm((prev) => ({ ...prev, phone: "" }));
+      setCountry((prev) => (prev === code ? prev : code));
+    };
+
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      let detected = "";
+      if (tz.includes("Karachi")) detected = "pk";
+      else if (tz.includes("Dubai")) detected = "ae";
+      else if (tz.includes("Riyadh")) detected = "sa";
+      else if (tz.includes("London")) detected = "gb";
+      else if (tz.includes("Kolkata")) detected = "in";
+      else if (tz.includes("Dhaka")) detected = "bd";
+      else if (tz.includes("New_York") || tz.includes("Chicago") || tz.includes("Los_Angeles")) detected = "us";
+      else if (tz.includes("Toronto") || tz.includes("Vancouver")) detected = "ca";
+
+      if (detected && detected !== "ae") {
+        applyDetectedCountry(detected);
+      }
+    } catch { }
+
+    fetch("https://api.country.is")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.country) {
+          const code = String(data.country).toLowerCase();
+          if (LOCAL_FLAG_ISO2.includes(code)) {
+            applyDetectedCountry(code);
+          }
+        }
+      })
+      .catch(() => {
+        fetch("https://ipwho.is/")
+          .then((res) => res.json())
+          .then((data) => {
+            if (data?.country_code) {
+              const code = String(data.country_code).toLowerCase();
+              if (LOCAL_FLAG_ISO2.includes(code)) {
+                applyDetectedCountry(code);
+              }
+            }
+          })
+          .catch(() => { });
+      });
+  }, []);
 
   return (
     <main className="bg-white text-ink">
@@ -100,8 +176,8 @@ export default function ContactPage() {
             <div className="mt-10 max-w-md space-y-2 text-[15px]">
               <p className="flex items-center gap-3">
                 <span className="text-gold-dark">✆</span>
-                <a href="tel:+971500000000" className="font-semibold hover:text-gold-dark">
-                  +971 50 000 0000
+                <a href={CONTACT_PHONE_TEL} className="font-semibold hover:text-gold-dark">
+                  {CONTACT_PHONE_DISPLAY}
                 </a>
               </p>
               <p className="flex items-center gap-3">
@@ -137,9 +213,31 @@ export default function ContactPage() {
                 </p>
                 <form
                   className="mt-7 space-y-5"
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    if (form.name.trim() && form.email.trim() && form.phone.trim()) setSent(true);
+                    if (!form.name.trim() || !form.email.trim() || submitting) return;
+                    if (!phoneValid) {
+                      setPhoneError("Please enter a valid phone number.");
+                      document.getElementById("contact-phone")?.focus();
+                      return;
+                    }
+                    setPhoneError("");
+                    setError("");
+                    setSubmitting(true);
+                    const result = await submitLead({
+                      name: form.name,
+                      phone: form.phone,
+                      email: form.email,
+                      key_requirement: form.who || "Book Strategy Session",
+                      activity_description: form.goals.trim(),
+                      formName: "Contact Strategy Session",
+                    });
+                    setSubmitting(false);
+                    if (result.ok) {
+                      setSent(true);
+                    } else {
+                      setError(result.error || "Could not submit your request. Please try again.");
+                    }
                   }}
                 >
                   <div>
@@ -165,15 +263,101 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-[14px] font-medium text-white">Phone Number</label>
-                    <input
-                      type="tel"
-                      placeholder="+971"
-                      required
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className={inputCls}
-                    />
+                    <label htmlFor="contact-phone" className="mb-1.5 block text-[14px] font-medium text-white">
+                      Phone Number
+                    </label>
+                    {mounted ? (
+                      <PhoneInput
+                        key={country}
+                        defaultCountry={country}
+                        flags={LOCAL_FLAGS}
+                        value={form.phone}
+                        onChange={(phone, meta) => {
+                          const digits = phone.replace(/\D/g, "");
+                          const dialDigits = meta.country.dialCode || "";
+                          const localDigits = digits.startsWith(dialDigits)
+                            ? digits.slice(dialDigits.length)
+                            : digits;
+                          if (localDigits.length > 0 || meta.country.iso2 !== country) {
+                            phoneEditedRef.current = true;
+                          }
+                          const isEntered = localDigits.length >= 4;
+                          setPhoneValid(isEntered);
+                          if (isEntered && phoneError) setPhoneError("");
+                          setForm((prev) => ({ ...prev, phone }));
+                        }}
+                        placeholder={CONTACT_PHONE_LOCAL}
+                        className="w-full"
+                        inputClassName="placeholder:text-white/60 focus-visible:!border-white focus-visible:!outline-2 focus-visible:!outline-white/80 focus-visible:!outline-offset-2"
+                        inputStyle={{ width: "100%" }}
+                        inputProps={{
+                          id: "contact-phone",
+                          name: "phone",
+                          required: true,
+                          autoComplete: "tel",
+                          inputMode: "tel",
+                          enterKeyHint: "next",
+                          "aria-invalid": phoneError ? true : undefined,
+                          "aria-describedby": phoneError ? "contact-phone-error" : undefined,
+                        }}
+                        countrySelectorStyleProps={{
+                          buttonClassName:
+                            "focus-visible:!outline-2 focus-visible:!outline-white/80 focus-visible:!outline-offset-2",
+                          buttonStyle: { paddingInline: "10px" },
+                          dropdownStyleProps: {
+                            style: { zIndex: 30, borderRadius: "10px" },
+                          },
+                        }}
+                        style={
+                          {
+                            "--react-international-phone-height": "48px",
+                            "--react-international-phone-border-radius": "8px",
+                            "--react-international-phone-border-color": "rgba(255, 255, 255, 0.6)",
+                            "--react-international-phone-background-color": "rgba(255, 255, 255, 0.1)",
+                            "--react-international-phone-text-color": "#ffffff",
+                            "--react-international-phone-font-size": "max(1rem, 15px)",
+                            "--react-international-phone-country-selector-background-color": "rgba(255, 255, 255, 0.1)",
+                            "--react-international-phone-country-selector-background-color-hover": "rgba(255, 255, 255, 0.2)",
+                            "--react-international-phone-country-selector-arrow-color": "#ffffff",
+                            "--react-international-phone-dropdown-top": "52px",
+                            "--react-international-phone-dropdown-item-background-color": "#ffffff",
+                            "--react-international-phone-dropdown-item-text-color": "#1c1917",
+                            "--react-international-phone-dropdown-item-dial-code-color": "#78716c",
+                            "--react-international-phone-selected-dropdown-item-background-color": "#f3efe9",
+                            "--react-international-phone-selected-dropdown-item-text-color": "#1c1917",
+                            "--react-international-phone-selected-dropdown-item-dial-code-color": "#7c6b57",
+                          } as React.CSSProperties
+                        }
+                      />
+                    ) : (
+                      <div className="flex h-12 w-full overflow-hidden rounded-lg border border-white/60 bg-white/10">
+                        <span
+                          aria-hidden="true"
+                          className="flex shrink-0 items-center gap-1.5 border-r border-white/60 px-2.5"
+                        >
+                          <img src="/flags/ae.svg" alt="" width={24} height={24} className="h-6 w-6" />
+                          <span className="border-x-4 border-t-4 border-x-transparent border-t-white" />
+                        </span>
+                        <input
+                          id="contact-phone"
+                          name="phone"
+                          type="tel"
+                          required
+                          autoComplete="tel"
+                          inputMode="tel"
+                          enterKeyHint="next"
+                          placeholder={CONTACT_PHONE_LOCAL}
+                          value={form.phone || "+971 "}
+                          onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
+                          className="w-full bg-transparent px-3 text-[15px] text-white placeholder:text-white/60 outline-none"
+                        />
+                      </div>
+                    )}
+                    {phoneError && (
+                      <p id="contact-phone-error" className="mt-1.5 text-[13px] text-white" role="alert">
+                        {phoneError}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="mb-1.5 block text-[14px] font-medium text-white">
@@ -203,15 +387,21 @@ export default function ContactPage() {
                       className={`${inputCls} resize-y`}
                     />
                   </div>
+                  {error && (
+                    <p className="rounded-lg bg-red-900/40 px-4 py-2.5 text-[13px] text-white" role="alert">
+                      {error}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-white py-3.5 text-[15px] font-semibold text-bark transition hover:bg-gold-light"
+                    disabled={submitting}
+                    className="w-full cursor-pointer rounded-lg bg-white py-3.5 text-[15px] font-semibold text-bark transition hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    Book my session
+                    {submitting ? "Submitting..." : "Book my session"}
                   </button>
                 </form>
                 <a
-                  href="https://wa.me/971500000000"
+                  href={buildWhatsAppUrl({ path: "/contact" })}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-6 flex items-start gap-4 rounded-xl border border-white/40 p-4 text-white transition hover:bg-white/10"
@@ -231,6 +421,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <DisclaimerSection />
 
       {/* =============================== FOOTER =============================== */}
       <SiteFooter />

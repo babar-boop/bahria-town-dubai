@@ -20,11 +20,21 @@
    instead of a transactions table. */
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
+import FaqSchema from "./FaqSchema";
 import LeadForm from "./LeadForm";
+import { LOCAL_FLAG_ISO2 } from "./flags";
+import {
+  CONTACT_PHONE_LOCAL,
+  CONTACT_PHONE_TEL,
+  buildWhatsAppUrl,
+} from "../lib/contact";
+import { submitLead } from "../lib/submitLead";
 import {
   FAQS,
   PRICE_CARDS,
@@ -41,7 +51,15 @@ export type TypeConfig = {
   hero: string;
   heroAlt: string;
   intro: string;
-  seoBlocks: { heading: string; paragraphs: string[] }[];
+  askForPrice?: boolean;
+  investLinks?: { label: string; href: string }[];
+  seoBlocks: {
+    heading: string;
+    paragraphs: React.ReactNode[];
+    bullets?: string[];
+    afterBullets?: string[];
+  }[];
+  faqs?: { q: string; a: string }[];
 };
 
 const PROJECT_HERO: Record<string, string> = {
@@ -65,12 +83,136 @@ function bedsOf(title: string): string {
   return title.split(" ")[0];
 }
 
+const LOCAL_FLAGS = LOCAL_FLAG_ISO2.map((iso2) => ({
+  iso2: iso2 as "ae",
+  src: `/flags/${iso2}.svg`,
+}));
+
 export default function TypeListingClient({ config }: { config: TypeConfig }) {
   const [query, setQuery] = useState("");
   const [beds, setBeds] = useState("All");
   const [sort, setSort] = useState("popular");
   const [project, setProject] = useState("All");
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
+  const [currentMonthYear, setCurrentMonthYear] = useState("November 2026");
+
+  const alertDialogRef = useRef<HTMLDialogElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const [country, setCountry] = useState("ae");
+  const [alertForm, setAlertForm] = useState({ name: "", email: "", phone: "" });
+  const [phoneValid, setPhoneValid] = useState(false);
+  const [phoneError, setPhoneError] = useState("");
+  const [alertSubmitting, setAlertSubmitting] = useState(false);
+  const [alertSent, setAlertSent] = useState(false);
+  const [alertError, setAlertError] = useState("");
+  const hasDetectedRef = useRef(false);
+  const phoneEditedRef = useRef(false);
+
+  useEffect(() => {
+    setMounted(true);
+
+    try {
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Dubai",
+      }).format(new Date());
+      if (formatted) setCurrentMonthYear(formatted);
+    } catch { }
+
+    if (!hasDetectedRef.current) {
+      hasDetectedRef.current = true;
+      const applyDetectedCountry = (code: string) => {
+        if (!code || phoneEditedRef.current) return;
+        setAlertForm((prev) => ({ ...prev, phone: "" }));
+        setCountry((prev) => (prev === code ? prev : code));
+      };
+
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        let detected = "";
+        if (tz.includes("Karachi")) detected = "pk";
+        else if (tz.includes("Dubai")) detected = "ae";
+        else if (tz.includes("Riyadh")) detected = "sa";
+        else if (tz.includes("London")) detected = "gb";
+        else if (tz.includes("Kolkata")) detected = "in";
+        else if (tz.includes("Dhaka")) detected = "bd";
+        else if (tz.includes("New_York") || tz.includes("Chicago") || tz.includes("Los_Angeles")) detected = "us";
+        else if (tz.includes("Toronto") || tz.includes("Vancouver")) detected = "ca";
+        if (detected && detected !== "ae") applyDetectedCountry(detected);
+      } catch { }
+
+      fetch("https://api.country.is")
+        .then((res) => res.json())
+        .then((data) => {
+          if (data?.country) {
+            const code = String(data.country).toLowerCase();
+            if (LOCAL_FLAG_ISO2.includes(code)) applyDetectedCountry(code);
+          }
+        })
+        .catch(() => {
+          fetch("https://ipwho.is/")
+            .then((res) => res.json())
+            .then((data) => {
+              if (data?.country_code) {
+                const code = String(data.country_code).toLowerCase();
+                if (LOCAL_FLAG_ISO2.includes(code)) applyDetectedCountry(code);
+              }
+            })
+            .catch(() => { });
+        });
+    }
+
+    const dialog = alertDialogRef.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+
+    let pressedOutside = false;
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+      pressedOutside = false;
+    };
+
+    dialog.addEventListener("pointerdown", onPointerDown);
+    dialog.addEventListener("pointerup", onPointerUp);
+    return () => {
+      dialog.removeEventListener("pointerdown", onPointerDown);
+      dialog.removeEventListener("pointerup", onPointerUp);
+    };
+  }, []);
+
+  const openAlertModal = () => {
+    setAlertError("");
+    setPhoneError("");
+    const dialog = alertDialogRef.current;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  };
+
+  const closeAlertModal = () => {
+    const dialog = alertDialogRef.current;
+    if (dialog && dialog.open) {
+      dialog.close();
+    }
+  };
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaqs((prev) =>
+      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+    );
+  };
+
+  const indexedFaqs = (config.faqs || FAQS).map((f, idx) => ({ ...f, idx }));
+  const faqCol1 = indexedFaqs.filter((_, idx) => idx % 2 === 0);
+  const faqCol2 = indexedFaqs.filter((_, idx) => idx % 2 === 1);
 
   const cards = useMemo(
     () =>
@@ -126,7 +268,19 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
           <h1 className="font-display text-[46px] leading-[1.05] text-white sm:text-[64px]">
             {config.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-white/90">{config.intro}</p>
+          <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-white/90">
+            {config.intro}{" "}
+            <a
+              href="#seo-content"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("seo-content")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="font-semibold text-gold-light underline decoration-gold-light/70 underline-offset-4 transition hover:text-white"
+            >
+              See more
+            </a>
+          </p>
           <p className="mt-4 text-[14px] font-medium uppercase tracking-[0.16em] text-white/75">
             {cards.length} {cards.length === 1 ? "residence" : "residences"} · Waada, Dubai South · by BT
             Properties
@@ -187,11 +341,10 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               onClick={() => setProject("All")}
-              className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${
-                project === "All"
-                  ? "border-bark bg-bark text-white"
-                  : "border-stone-300 bg-white text-stone-600 hover:border-bark"
-              }`}
+              className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${project === "All"
+                ? "border-bark bg-bark text-white"
+                : "border-stone-300 bg-white text-stone-600 hover:border-bark"
+                }`}
             >
               All projects ({cards.length})
             </button>
@@ -199,11 +352,10 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
               <button
                 key={p}
                 onClick={() => setProject(project === p ? "All" : p)}
-                className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${
-                  project === p
-                    ? "border-bark bg-bark text-white"
-                    : "border-stone-300 bg-white text-stone-600 hover:border-bark"
-                }`}
+                className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${project === p
+                  ? "border-bark bg-bark text-white"
+                  : "border-stone-300 bg-white text-stone-600 hover:border-bark"
+                  }`}
               >
                 {p} ({n})
               </button>
@@ -222,7 +374,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                 {query.trim() && ` matching "${query.trim()}"`}
               </p>
               <p className="hidden text-[13px] sm:block">
-                All listings verified by BT Properties · November 2026
+                All listings verified by BT Properties · {currentMonthYear}
               </p>
             </div>
 
@@ -269,7 +421,9 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
                             <p className="font-display text-[26px] leading-none text-gold-dark">
-                              AED {c.priceAed.toLocaleString("en-US")}
+                              {config.askForPrice
+                                ? "Ask For Price"
+                                : `AED ${c.priceAed.toLocaleString("en-US")}`}
                             </p>
                             <p className="mt-2 text-[14px] text-stone-500">
                               {bedsOf(c.title) === "Studio" ? "Studio" : `${bedsOf(c.title)} Beds`} ·{" "}
@@ -287,7 +441,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                           Waada, Dubai South · Handover {c.handover} · Payment plan 70/30
                         </p>
                         <p className="mt-2 text-[12.5px] text-stone-400">
-                          Listed by BT Properties — prices from the official Waada price list, November 2026.
+                          Listed by BT Properties — prices from the official Waada price list, {currentMonthYear}.
                         </p>
                         <div className="mt-4 flex items-center gap-6 border-t border-stone-100 pt-4 text-[13px]">
                           <span>
@@ -310,7 +464,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                         </div>
                         <div className="mt-5 flex flex-wrap gap-2">
                           <a
-                            href="tel:+971500000000"
+                            href={CONTACT_PHONE_TEL}
                             className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-bark-deep hover:shadow-md"
                           >
                             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -328,7 +482,10 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                             Email
                           </a>
                           <a
-                            href="https://wa.me/971500000000"
+                            href={buildWhatsAppUrl({
+                              path: CARD_DETAIL_URL[c.idx],
+                              itemName: `${c.title} (${c.project})`,
+                            })}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1eb856] hover:shadow-md"
@@ -381,7 +538,9 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                       </div>
                       <div className="p-4">
                         <p className="text-[12px] uppercase tracking-wide text-stone-400">
-                          From AED {PROJECT_FROM_PRICE[p].toLocaleString("en-US")}
+                          {config.askForPrice
+                            ? "Ask For Price"
+                            : `From AED ${PROJECT_FROM_PRICE[p].toLocaleString("en-US")}`}
                         </p>
                         <p className="mt-1 font-display text-[19px] leading-snug group-hover:text-gold-dark">
                           {p} at Waada
@@ -402,12 +561,13 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                 Waada Phase 2 is coming soon. Leave your details and we&rsquo;ll alert you when new
                 residences are released.
               </p>
-              <a
-                href="/contact"
-                className="mt-5 inline-block rounded-full bg-white px-6 py-2.5 text-[13.5px] font-semibold text-bark hover:bg-gold-light"
+              <button
+                type="button"
+                onClick={openAlertModal}
+                className="mt-5 inline-block cursor-pointer rounded-full bg-white px-6 py-2.5 text-[13.5px] font-semibold text-bark transition hover:bg-gold-light"
               >
                 Get new listing alerts
-              </a>
+              </button>
             </div>
 
             <div className="rounded-2xl border border-stone-200 p-6">
@@ -432,7 +592,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                 </li>
                 <li>
                   <a href="/properties" className="hover:text-gold-dark hover:underline">
-                    All properties for sale in Waada
+                    Properties for sale in Waada
                   </a>
                 </li>
               </ul>
@@ -443,26 +603,38 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                 Invest in Off Plan
               </h3>
               <ul className="mt-4 space-y-2.5 text-[14.5px]">
-                <li>
-                  <a href="/investment" className="hover:text-gold-dark hover:underline">
-                    Why invest in Dubai real estate
-                  </a>
-                </li>
-                <li>
-                  <a href="/investment" className="hover:text-gold-dark hover:underline">
-                    Golden Visa — AED 2M+ residences
-                  </a>
-                </li>
-                <li>
-                  <a href="/master-plan" className="hover:text-gold-dark hover:underline">
-                    Dubai South master plan
-                  </a>
-                </li>
-                <li>
-                  <a href="/insights" className="hover:text-gold-dark hover:underline">
-                    Market insights &amp; updates
-                  </a>
-                </li>
+                {config.investLinks ? (
+                  config.investLinks.map((item) => (
+                    <li key={item.href}>
+                      <a href={item.href} className="hover:text-gold-dark hover:underline">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                ) : (
+                  <>
+                    <li>
+                      <a href="/why-invest" className="hover:text-gold-dark hover:underline">
+                        Why invest in Dubai real estate
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/why-invest" className="hover:text-gold-dark hover:underline">
+                        Golden Visa — AED 2M+ residences
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/master-plan" className="hover:text-gold-dark hover:underline">
+                        Dubai South master plan
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/blog" className="hover:text-gold-dark hover:underline">
+                        Market insights &amp; updates
+                      </a>
+                    </li>
+                  </>
+                )}
               </ul>
             </div>
           </aside>
@@ -470,12 +642,24 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
       </section>
 
       {/* ============================= SEO BLOCKS ============================= */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="space-y-10 text-[15px] leading-relaxed text-stone-600">
+      <section id="seo-content" className="scroll-mt-6 mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+        <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
           {config.seoBlocks.map((b) => (
             <div key={b.heading}>
-              <h3 className="text-[17px] font-semibold text-gold-dark">{b.heading}</h3>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">{b.heading}</h2>
               {b.paragraphs.map((p, i) => (
+                <p key={i} className={i === 0 ? "mt-1.5" : "mt-2"}>
+                  {p}
+                </p>
+              ))}
+              {b.bullets && b.bullets.length > 0 && (
+                <ul className="mt-2 list-disc space-y-1 pl-6">
+                  {b.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {b.afterBullets?.map((p, i) => (
                 <p key={i} className="mt-2">
                   {p}
                 </p>
@@ -486,6 +670,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
       </section>
 
       {/* ================================ FAQS ================================ */}
+      <FaqSchema faqs={config.faqs || FAQS} />
       <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
           <div className="absolute inset-0 opacity-[0.12]">
@@ -494,40 +679,67 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
           <div className="relative">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">/FAQs</span>
+                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
                 <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
-              <a href="#contact" className="rounded-full border border-white/70 px-6 py-2.5 text-[13px] font-medium uppercase tracking-wide text-white hover:bg-white hover:text-bark">
-                View All
-              </a>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {FAQS.map((f, i) => {
-                const open = openFaq === i;
-                return (
-                  <button
-                    key={f.q}
-                    onClick={() => setOpenFaq(open ? -1 : i)}
-                    className="rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
-                  >
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
-                      <span className="shrink-0 text-[20px] leading-none text-gold-dark">{open ? "−" : "+"}</span>
-                    </span>
-                    {open && <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">{f.a}</span>}
-                  </button>
-                );
-              })}
+            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+              <div className="space-y-4">
+                {faqCol1.map((f) => {
+                  const isOpen = openFaqs.includes(f.idx);
+                  return (
+                    <button
+                      type="button"
+                      key={f.q}
+                      onClick={() => toggleFaq(f.idx)}
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                    >
+                      <span className="pointer-events-none flex items-start justify-between gap-3">
+                        <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
+                        <span className="shrink-0 text-[20px] leading-none text-gold-dark">{isOpen ? "−" : "+"}</span>
+                      </span>
+                      {isOpen && (
+                        <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">
+                          {f.a}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="space-y-4">
+                {faqCol2.map((f) => {
+                  const isOpen = openFaqs.includes(f.idx);
+                  return (
+                    <button
+                      type="button"
+                      key={f.q}
+                      onClick={() => toggleFaq(f.idx)}
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                    >
+                      <span className="pointer-events-none flex items-start justify-between gap-3">
+                        <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
+                        <span className="shrink-0 text-[20px] leading-none text-gold-dark">{isOpen ? "−" : "+"}</span>
+                      </span>
+                      {isOpen && (
+                        <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">
+                          {f.a}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
             <a
               href="#contact"
               className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
             >
-              Contact us our expert
+              Contact our Expert
             </a>
           </div>
         </div>
@@ -538,6 +750,249 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
 
       {/* =============================== FOOTER =============================== */}
       <SiteFooter />
+
+      {/* ======================== LISTING ALERTS MODAL ======================== */}
+      <dialog
+        ref={alertDialogRef}
+        aria-labelledby="listing-alert-title"
+        {...({ closedby: "any" } as Record<string, string>)}
+        onClose={() => {
+          if (alertDialogRef.current) alertDialogRef.current.returnValue = "";
+        }}
+        className="mobile-cta-dialog m-auto w-[calc(100%-2rem)] max-w-[400px] rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl"
+      >
+        <div className="relative p-6 sm:p-7">
+          <button
+            type="button"
+            onClick={closeAlertModal}
+            aria-label="Close listing alerts form"
+            className="absolute right-2.5 top-2.5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-stone-400 transition hover:bg-stone-100 hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
+              <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+
+          {alertSent ? (
+            <div className="py-6 text-center">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
+                Subscribed
+              </p>
+              <h1 id="listing-alert-title" className="mt-2 font-display text-[28px] leading-tight text-ink">
+                You&rsquo;re on the List
+              </h1>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-stone-600">
+                Thank you, {alertForm.name || "friend"}. We&rsquo;ll alert you as soon as new Waada{" "}
+                {config.plural.toLowerCase()} and Phase 2 releases open.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setAlertSent(false);
+                  setAlertForm({ name: "", email: "", phone: "" });
+                  setPhoneValid(false);
+                  phoneEditedRef.current = false;
+                  closeAlertModal();
+                }}
+                className="mt-6 w-full cursor-pointer rounded-lg bg-gold py-3 text-[14px] font-bold uppercase tracking-wider text-white hover:bg-gold-dark"
+              >
+                Done
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="pr-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
+                  Waada · BT Properties
+                </p>
+                <h1 id="listing-alert-title" className="mt-1 font-display text-[26px] leading-tight text-ink">
+                  Get New Listing Alerts
+                </h1>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-stone-500">
+                  Leave your details and we&rsquo;ll notify you when new residences are released.
+                </p>
+              </div>
+
+              <form
+                className="mt-5 space-y-3.5"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!alertForm.name.trim() || !alertForm.email.trim() || alertSubmitting) return;
+                  if (!phoneValid) {
+                    setPhoneError("Please enter a valid phone number.");
+                    document.getElementById("listing-alert-phone")?.focus();
+                    return;
+                  }
+                  setPhoneError("");
+                  setAlertError("");
+                  setAlertSubmitting(true);
+                  const result = await submitLead({
+                    name: alertForm.name,
+                    phone: alertForm.phone,
+                    email: alertForm.email,
+                    property_type: config.type,
+                    key_requirement: "Get New Listing Alerts",
+                    formName: "Get New Listing Alerts Modal",
+                  });
+                  setAlertSubmitting(false);
+                  if (result.ok) {
+                    setAlertSent(true);
+                  } else {
+                    setAlertError(result.error || "Could not submit your request. Please try again.");
+                  }
+                }}
+              >
+                <div>
+                  <label htmlFor="listing-alert-name" className="mb-1 block text-[13px] font-medium text-stone-700">
+                    Full Name
+                  </label>
+                  <input
+                    id="listing-alert-name"
+                    name="name"
+                    type="text"
+                    required
+                    autoFocus
+                    autoComplete="name"
+                    enterKeyHint="next"
+                    placeholder="Your full name"
+                    value={alertForm.name}
+                    onChange={(e) => setAlertForm((prev) => ({ ...prev, name: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="listing-alert-email" className="mb-1 block text-[13px] font-medium text-stone-700">
+                    Email
+                  </label>
+                  <input
+                    id="listing-alert-email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    placeholder="Your email address"
+                    value={alertForm.email}
+                    onChange={(e) => setAlertForm((prev) => ({ ...prev, email: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="listing-alert-phone" className="mb-1 block text-[13px] font-medium text-stone-700">
+                    Phone Number
+                  </label>
+                  {mounted ? (
+                    <PhoneInput
+                      key={country}
+                      defaultCountry={country}
+                      flags={LOCAL_FLAGS}
+                      value={alertForm.phone}
+                      onChange={(phone, meta) => {
+                        const digits = phone.replace(/\D/g, "");
+                        const dialDigits = meta.country.dialCode || "";
+                        const localDigits = digits.startsWith(dialDigits)
+                          ? digits.slice(dialDigits.length)
+                          : digits;
+                        if (localDigits.length > 0 || meta.country.iso2 !== country) {
+                          phoneEditedRef.current = true;
+                        }
+                        const isEntered = localDigits.length >= 4;
+                        setPhoneValid(isEntered);
+                        if (isEntered && phoneError) setPhoneError("");
+                        setAlertForm((prev) => ({ ...prev, phone }));
+                      }}
+                      placeholder={CONTACT_PHONE_LOCAL}
+                      className="w-full"
+                      inputStyle={{ width: "100%" }}
+                      inputProps={{
+                        id: "listing-alert-phone",
+                        name: "phone",
+                        required: true,
+                        autoComplete: "tel",
+                        inputMode: "tel",
+                        enterKeyHint: "done",
+                        "aria-invalid": phoneError ? true : undefined,
+                        "aria-describedby": phoneError ? "listing-alert-phone-error" : undefined,
+                      }}
+                      countrySelectorStyleProps={{
+                        buttonStyle: { paddingInline: "10px" },
+                        dropdownStyleProps: {
+                          style: {
+                            zIndex: 50,
+                            top: "auto",
+                            bottom: "52px",
+                            maxHeight: "185px",
+                            width: "280px",
+                            borderRadius: "10px",
+                          },
+                        },
+                      }}
+                      style={
+                        {
+                          "--react-international-phone-height": "48px",
+                          "--react-international-phone-border-color": "#e7e5e4",
+                          "--react-international-phone-border-radius": "8px",
+                          "--react-international-phone-background-color": "#fafaf9",
+                          "--react-international-phone-text-color": "#1c1917",
+                          "--react-international-phone-font-size": "max(1rem, 15px)",
+                          "--react-international-phone-selected-dropdown-item-background-color": "#f3efe9",
+                          "--react-international-phone-selected-dropdown-item-text-color": "#1c1917",
+                        } as React.CSSProperties
+                      }
+                    />
+                  ) : (
+                    <div className="flex min-h-[48px] w-full overflow-hidden rounded-lg border border-stone-200 bg-stone-50">
+                      <span
+                        aria-hidden="true"
+                        className="flex shrink-0 items-center gap-1.5 border-r border-stone-200 px-2.5"
+                      >
+                        <img src="/flags/ae.svg" alt="" width={24} height={24} className="h-6 w-6" />
+                        <span className="border-x-4 border-t-4 border-x-transparent border-t-stone-500" />
+                      </span>
+                      <input
+                        id="listing-alert-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        autoComplete="tel"
+                        inputMode="tel"
+                        placeholder={CONTACT_PHONE_LOCAL}
+                        value={alertForm.phone || "+971 "}
+                        onChange={(e) => setAlertForm((prev) => ({ ...prev, phone: e.target.value }))}
+                        className="w-full bg-transparent px-3 text-[15px] text-ink placeholder:text-stone-400 outline-none"
+                      />
+                    </div>
+                  )}
+                  {phoneError && (
+                    <p id="listing-alert-phone-error" className="mt-1.5 text-[12.5px] text-red-600" role="alert">
+                      {phoneError}
+                    </p>
+                  )}
+                </div>
+
+                {alertError && (
+                  <p className="rounded-lg bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700" role="alert">
+                    {alertError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={alertSubmitting}
+                  className="mt-1 min-h-[48px] w-full cursor-pointer rounded-lg bg-gold py-3.5 text-[14.5px] font-semibold text-white shadow transition hover:bg-gold-dark disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {alertSubmitting ? "Submitting..." : "Get Listing Alerts"}
+                </button>
+              </form>
+            </>
+          )}
+        </div>
+      </dialog>
     </main>
   );
 }

@@ -44,3 +44,72 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Container-responsive data tables (/payment-plan, /prices) */
+.waada-table-wrapper {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+
+@container (width < 560px) {
+  .waada-responsive-table,
+  .waada-responsive-table thead,
+  .waada-responsive-table tbody,
+  .waada-responsive-table tr,
+  .waada-responsive-table th,
+  .waada-responsive-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .waada-responsive-table thead {
+    display: none;
+  }
+
+  .waada-responsive-table tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .waada-responsive-table tbody th[scope="row"] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #f3efe9;
+    color: #a3855a;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+  }
+
+  .waada-responsive-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    text-align: right;
+    padding: 0.65rem 1rem;
+    border-top: 1px solid #f5f5f4;
+  }
+
+  .waada-responsive-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #78716c;
+    text-align: left;
+  }
+}
+
+/* Native modal dialog scroll containment & backdrop (modern-web-guidance) */
+dialog.mobile-cta-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.mobile-cta-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}

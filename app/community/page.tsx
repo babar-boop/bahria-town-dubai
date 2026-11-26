@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { FAQS, PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL, CARD_DETAIL_URL } from "../data";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
 import AmenityIcon, { AMENITIES } from "../components/AmenityIcon";
 
@@ -252,11 +253,10 @@ export default function Community() {
             <button
               key={t.key}
               onClick={() => goToTab(t.key, t.target)}
-              className={`pb-1 text-[17px] font-semibold transition ${
-                activeTab === t.key
-                  ? "border-b-2 border-gold text-gold-dark"
-                  : "border-b-2 border-transparent text-stone-500 hover:text-ink"
-              }`}
+              className={`pb-1 text-[17px] font-semibold transition ${activeTab === t.key
+                ? "border-b-2 border-gold text-gold-dark"
+                : "border-b-2 border-transparent text-stone-500 hover:text-ink"
+                }`}
             >
               {t.label}
             </button>
@@ -346,11 +346,10 @@ export default function Community() {
             <button
               key={t}
               onClick={() => setSaleTab(t)}
-              className={`rounded-full px-8 py-2.5 text-[15px] font-medium transition ${
-                saleTab === t
-                  ? "bg-bark text-white shadow"
-                  : "border border-stone-300 bg-white text-ink hover:border-gold"
-              }`}
+              className={`rounded-full px-8 py-2.5 text-[15px] font-medium transition ${saleTab === t
+                ? "bg-bark text-white shadow"
+                : "border border-stone-300 bg-white text-ink hover:border-gold"
+                }`}
             >
               {t}
             </button>
@@ -568,9 +567,8 @@ export default function Community() {
                 <button
                   key={d.name}
                   onClick={() => setDistrict(i)}
-                  className={`block w-full border-b border-white/25 py-5 text-left transition ${
-                    district === i ? "pl-2" : "opacity-85 hover:opacity-100"
-                  }`}
+                  className={`block w-full border-b border-white/25 py-5 text-left transition ${district === i ? "pl-2" : "opacity-85 hover:opacity-100"
+                    }`}
                 >
                   <span className="font-display text-[26px] text-white">{d.name}</span>
                   <span className="mt-1 block text-[12px] uppercase tracking-[0.18em] text-white/75">{d.desc}</span>
@@ -682,6 +680,7 @@ export default function Community() {
       </section>
 
       {/* ================================ FAQS ================================ */}
+      <FaqSchema faqs={FAQS} />
       <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
           <div className="absolute inset-0 opacity-[0.12]">
@@ -690,16 +689,13 @@ export default function Community() {
           <div className="relative">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">/FAQs</span>
+                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
                 <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
-              <a href="#contact" className="rounded-full border border-white/70 px-6 py-2.5 text-[13px] font-medium uppercase tracking-wide text-white hover:bg-white hover:text-bark">
-                View All
-              </a>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               {FAQS.map((f, i) => {
@@ -723,7 +719,7 @@ export default function Community() {
               href="#contact"
               className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
             >
-              Contact us our expert
+              Contact our Expert
             </a>
           </div>
         </div>

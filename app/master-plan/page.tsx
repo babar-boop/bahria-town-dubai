@@ -15,6 +15,7 @@ import { useState } from "react";
 import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
 import { FAQS, PROJECT_DETAIL_URL } from "../data";
 
@@ -94,10 +95,8 @@ export default function MasterPlanPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pt-20">
-          <h1 className="font-display text-[56px] leading-[1.05] text-white sm:text-[84px]">
-            Master Plan
-            <br />
-            BT Dubai South
+          <h1 className="max-w-4xl font-display text-[44px] leading-[1.08] text-white sm:text-[64px]">
+            Waada Master Plan by BT Properties
           </h1>
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/90">
             A vibrant new community where life thrives amid modern infrastructure and lush green spaces.
@@ -245,6 +244,7 @@ export default function MasterPlanPage() {
       </section>
 
       {/* ================================ FAQS ================================ */}
+      <FaqSchema faqs={FAQS} />
       <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
           <div className="absolute inset-0 opacity-[0.12]">
@@ -253,16 +253,13 @@ export default function MasterPlanPage() {
           <div className="relative">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">/FAQs</span>
+                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
                 <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
-              <a href="#contact" className="rounded-full border border-white/70 px-6 py-2.5 text-[13px] font-medium uppercase tracking-wide text-white hover:bg-white hover:text-bark">
-                View All
-              </a>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               {FAQS.map((f, i) => {
@@ -286,7 +283,7 @@ export default function MasterPlanPage() {
               href="#contact"
               className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
             >
-              Contact us our expert
+              Contact our Expert
             </a>
           </div>
         </div>

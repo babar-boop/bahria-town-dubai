@@ -13,8 +13,9 @@ import { useState } from "react";
 import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
-import { FAQS, PRICE_CARDS, CARD_DETAIL_URL, PROJECT_DETAIL_URL, LISTING_ANALYTICS } from "../data";
+import { PRICE_CARDS, CARD_DETAIL_URL, PROJECT_DETAIL_URL, LISTING_ANALYTICS } from "../data";
 
 type SortKey = "name" | "price-asc" | "price-desc" | "size";
 type TypeFilter = "All" | "Apartment" | "Townhouse" | "Villa";
@@ -50,12 +51,44 @@ function sortCards(cards: typeof PRICE_CARDS, sort: SortKey) {
 
 const MIX_COLORS = ["#1d4a38", "#3a3a3a", "#b9976b", "#e5d5b8", "#7c6b57", "#c9b18c"];
 
+const PROPERTIES_FAQS = [
+  {
+    q: "1. What types of properties are available in BT Dubai?",
+    a: "BT Dubai offers apartments, townhouses and villas in the Waada master community, Dubai South. Options range from studios to 3-bedroom apartments, 3- and 4-bedroom townhouses, and 4- and 6-bedroom villas.",
+  },
+  {
+    q: "2. How can I get the latest price list?",
+    a: "Prices and availability change with each launch. You can request the latest price list through the contact form on the page, and a broker will share current details with you.",
+  },
+  {
+    q: "3. How does the 70/30 payment plan work?",
+    a: "The plan includes a 10% booking payment, with 30% payable after handover over two years. This makes ownership more manageable by spreading the payments rather than requiring the full amount upfront.",
+  },
+  {
+    q: "4. When will the properties be handed over?",
+    a: "Handover for the active projects is scheduled between Q4 2028 and Q1 2029. Townhouses and villas are planned for Q4 2028, while apartments follow between Q4 2028 and Q1 2029.",
+  },
+  {
+    q: "5. Is BT Dubai a good investment?",
+    a: "Waada is a new off-plan launch in Dubai South, so there is no resale or rental history yet to measure returns against. Buyers often consider the post-handover payment plan and the area's growth, but you should review the details and consult a qualified adviser before investing.",
+  },
+];
+
 export default function PropertiesListingPage() {
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("All");
   const [sort, setSort] = useState<SortKey>("name");
   const [showTable, setShowTable] = useState(false);
-  const [showMoreSizes, setShowMoreSizes] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaqs((prev) =>
+      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+    );
+  };
+
+  const indexedFaqs = PROPERTIES_FAQS.map((f, idx) => ({ ...f, idx }));
+  const faqCol1 = indexedFaqs.filter((_, idx) => idx % 2 === 0);
+  const faqCol2 = indexedFaqs.filter((_, idx) => idx % 2 === 1);
 
   const visibleCount =
     typeFilter === "All" ? PRICE_CARDS.length : PRICE_CARDS.filter((c) => c.type === typeFilter).length;
@@ -99,14 +132,22 @@ export default function PropertiesListingPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pt-20">
-          <h1 className="font-display text-[56px] leading-[1.05] text-white sm:text-[84px]">
-            Properties in
-            <br />
-            BT DUBAI
+          <h1 className="max-w-4xl font-display text-[44px] leading-[1.08] text-white sm:text-[64px]">
+            Properties for Sale by BT Properties
           </h1>
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/90">
             A vibrant new community where life thrives amid modern infrastructure and lush green spaces.
-            Invest in Bahria Town Dubai.
+            Invest in Bahria Town Dubai.{" "}
+            <a
+              href="#seo-content"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("seo-content")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="font-semibold text-gold-light underline decoration-gold-light/70 underline-offset-4 transition hover:text-white"
+            >
+              See more
+            </a>
           </p>
           <a
             href="#contact"
@@ -159,11 +200,10 @@ export default function PropertiesListingPage() {
               <button
                 key={t.key}
                 onClick={() => setTypeFilter(t.key)}
-                className={`rounded-full border px-5 py-2.5 text-[13.5px] font-medium transition ${
-                  active
-                    ? "border-gold bg-gold text-white"
-                    : "border-stone-300 bg-white text-stone-600 hover:border-gold hover:text-gold-dark"
-                }`}
+                className={`rounded-full border px-5 py-2.5 text-[13.5px] font-medium transition ${active
+                  ? "border-gold bg-gold text-white"
+                  : "border-stone-300 bg-white text-stone-600 hover:border-gold hover:text-gold-dark"
+                  }`}
               >
                 {t.label} ({count})
               </button>
@@ -492,9 +532,8 @@ export default function PropertiesListingPage() {
                 {LISTING_ANALYTICS.bedroomMix.map((m, i) => (
                   <div
                     key={m.label}
-                    className={`flex items-center gap-4 rounded-xl px-4 py-3 ${
-                      m.label === largestMix.label ? "bg-cream" : ""
-                    }`}
+                    className={`flex items-center gap-4 rounded-xl px-4 py-3 ${m.label === largestMix.label ? "bg-cream" : ""
+                      }`}
                   >
                     <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ background: MIX_COLORS[i] }} />
                     <span className="w-16 shrink-0 text-[14px] font-semibold">{m.label}</span>
@@ -539,94 +578,141 @@ export default function PropertiesListingPage() {
       </section>
 
       {/* ============================= SEO BLOCKS ============================= */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="space-y-10 text-[15px] leading-relaxed text-stone-600">
+      <section id="seo-content" className="scroll-mt-6 mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
           <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Villas for sale in Bahria Town</h3>
-            <p className="mt-2">
-              There are multiple platforms and local agents where you can explore real estate opportunities
-              in Bahria Town Dubai, the most prestigious place to live. These are the most popular websites
-              where anyone can find real estate listings easily with just one click in Dubai.
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              Properties for Sale in BT Dubai
+            </h2>
+            <p className="mt-1.5">
+              Properties in BT Dubai offer a fresh way to own a home in one of the city&apos;s fastest-growing
+              districts. Developed by BT Properties, the Dubai arm of Bahria Town, the Waada master community
+              brings together apartments, townhouses and villas in a setting shaped by modern infrastructure and
+              lush green spaces. Whether you are a first-time buyer, a growing family or an investor looking at
+              off-plan opportunities in Dubai South, this page gives you a clear view of what is available today.
             </p>
             <p className="mt-2">
-              BT Properties Bahria Town Dubai South project has different types of villas available for
-              buying in Dubai including:
+              There are currently 8 residences across 5 projects: Altura, Cascada, Rayhan 1, Raima and Raiha. The
+              range runs from compact studio apartments to spacious six-bedroom standalone villas, so there is a
+              home for almost every budget and lifestyle.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              About Waada Master Community
+            </h2>
+            <p className="mt-1.5">
+              Waada is a master-planned community in Dubai South, designed around parks, walkable streets and
+              everyday convenience. Instead of a single tower or cluster, it is planned as a complete
+              neighbourhood where residential areas, green spaces and community facilities sit together. Waada is
+              a new launch, with Phase 2 to be announced soon, so buyers entering now are joining at the very
+              start of the community&apos;s story.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              Apartments for Sale in BT Dubai
+            </h2>
+            <p className="mt-1.5">
+              The apartment collections at Altura and Cascada suit professionals, couples and small families who
+              want modern living at an accessible entry point.
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-6">
-              <li>3-Bedroom Villa in Bahria Town Dubai</li>
-              <li>4-Bedroom Villa in Bahria Town</li>
-              <li>5-Bedroom Villa in Bahria Town</li>
+              <li>Studio: roughly 440-450 sq ft</li>
+              <li>1 Bedroom: roughly 750-810 sq ft</li>
+              <li>2 Bedrooms: roughly 1,150-1,300 sq ft, including a maid&apos;s room</li>
+              <li>3 Bedrooms: roughly 1,700-1,950 sq ft, including a maid&apos;s room</li>
             </ul>
-          </div>
-          <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Plots for sale in Bahria Town</h3>
             <p className="mt-2">
-              Bahria Town is a well-known and flourishing real estate development company in Dubai. It offers
-              cutting-edge living experiences with luxurious apartments and beautiful villas. BT Properties
-              Bahria Town Dubai South project provides world-class amenities along with serene parks and
-              medical facilities.
+              Handover for the apartments is scheduled between Q4 2028 and Q1 2029. Layouts focus on bright
+              living areas, spacious bedrooms and practical storage.
             </p>
           </div>
+
           <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Luxury amenities</h3>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              Townhouses for Sale in BT Dubai
+            </h2>
+            <p className="mt-1.5">
+              Rayhan 1 offers 3- and 4-bedroom townhouses for families who want more space and a sense of
+              community without moving into a full villa. Handover is planned for Q4 2028. Townhouses are a
+              popular middle option, with private outdoor space and room for a growing household.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              Villas for Sale in BT Dubai
+            </h2>
+            <p className="mt-1.5">
+              For buyers who want privacy and generous space, the villa collections at Raima and Raiha deliver.
+              Raima offers 4-bedroom villas, while Raiha offers 6-bedroom villas. Both are scheduled for handover
+              in Q4 2028. Villas in this community are designed with private gardens, large living spaces and
+              parking, making them well suited to families who value room to grow.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              A Flexible 70/30 Payment Plan
+            </h2>
+            <p className="mt-1.5">
+              One of the strongest features of off-plan properties in Dubai South is the payment structure. BT
+              Properties offers a 70/30 plan, which includes a 10% booking payment and 30% payable after handover
+              over two years. This spreads the cost of ownership and gives buyers more flexibility than a
+              traditional upfront payment model. Always confirm the latest terms with the sales team, as plans
+              and availability can change with each launch.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              Amenities and Lifestyle
+            </h2>
+            <p className="mt-1.5">Homes in BT Dubai are planned with everyday comfort in mind. Residents can expect:</p>
             <ul className="mt-2 list-disc space-y-1 pl-6">
-              <li>Futuristic kitchens and appliances</li>
+              <li>Modern kitchens and appliances</li>
               <li>Spacious bedrooms and bathrooms</li>
               <li>Private gardens</li>
               <li>Parking spaces</li>
               <li>24/7 security and maintenance services</li>
+              <li>Serene parks and medical facilities within the community</li>
             </ul>
-          </div>
-          <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Properties in Bahria Town Dubai</h3>
             <p className="mt-2">
-              Bahria Town offers a wide range of homes designed to meet the needs of modern living. Whether
-              you&rsquo;re searching for a stylish apartment, a spacious townhouse, or a luxurious villa,
-              this community has something for everyone.
+              The aim is a balanced lifestyle where green space, safety and convenience are part of daily life.
             </p>
           </div>
+
           <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Apartments in Bahria Town Dubai</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-6">
-              <li>Studio: 440–450 sq ft</li>
-              <li>1 Bedroom: 750–810 sq ft</li>
-              <li>2 Bedrooms: 1150–1300 sq ft (includes maid&rsquo;s room)</li>
-              <li>
-                3 Bedrooms: 1700–1950 sq ft (includes maid&rsquo;s room)
-                {!showMoreSizes && (
-                  <>
-                    ...{" "}
-                    <button
-                      onClick={() => setShowMoreSizes(true)}
-                      className="font-semibold text-gold-dark underline underline-offset-2"
-                    >
-                      show more
-                    </button>
-                  </>
-                )}
-              </li>
-              {showMoreSizes && (
-                <>
-                  <li>3 Bedroom Townhouse: 1,862 sq ft</li>
-                  <li>4 Bedroom Townhouse: 2,605 sq ft</li>
-                  <li>4 Bedroom Villa: 3,606 sq ft</li>
-                  <li>
-                    6 Bedroom Villa: 4,564 sq ft{" "}
-                    <button
-                      onClick={() => setShowMoreSizes(false)}
-                      className="font-semibold text-gold-dark underline underline-offset-2"
-                    >
-                      show less
-                    </button>
-                  </li>
-                </>
-              )}
-            </ul>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              Why Choose Dubai South?
+            </h2>
+            <p className="mt-1.5">
+              Dubai South is a strategic, fast-developing area of the city, known for its growth and
+              connectivity. Choosing a home here means being part of a district that is still taking shape, which
+              many buyers see as an opportunity for long-term value. Waada&apos;s mix of unit types also means it
+              works for end-users and investors alike.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              Take the Next Step
+            </h2>
+            <p className="mt-1.5">
+              Availability, handover dates and payment terms change as new launches are released, so it is best
+              to speak with a specialist before deciding. Request the latest price list, download the brochure or
+              book a viewing, and a broker will guide you through available units, payment plans and the booking
+              process.
+            </p>
           </div>
         </div>
       </section>
 
       {/* ================================ FAQS ================================ */}
+      <FaqSchema faqs={PROPERTIES_FAQS} />
       <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
           <div className="absolute inset-0 opacity-[0.12]">
@@ -635,40 +721,67 @@ export default function PropertiesListingPage() {
           <div className="relative">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">/FAQs</span>
+                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
                 <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
-              <a href="#contact" className="rounded-full border border-white/70 px-6 py-2.5 text-[13px] font-medium uppercase tracking-wide text-white hover:bg-white hover:text-bark">
-                View All
-              </a>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {FAQS.map((f, i) => {
-                const open = openFaq === i;
-                return (
-                  <button
-                    key={f.q}
-                    onClick={() => setOpenFaq(open ? -1 : i)}
-                    className="rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
-                  >
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
-                      <span className="shrink-0 text-[20px] leading-none text-gold-dark">{open ? "−" : "+"}</span>
-                    </span>
-                    {open && <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">{f.a}</span>}
-                  </button>
-                );
-              })}
+            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+              <div className="space-y-4">
+                {faqCol1.map((f) => {
+                  const isOpen = openFaqs.includes(f.idx);
+                  return (
+                    <button
+                      type="button"
+                      key={f.q}
+                      onClick={() => toggleFaq(f.idx)}
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                    >
+                      <span className="pointer-events-none flex items-start justify-between gap-3">
+                        <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
+                        <span className="shrink-0 text-[20px] leading-none text-gold-dark">{isOpen ? "−" : "+"}</span>
+                      </span>
+                      {isOpen && (
+                        <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">
+                          {f.a}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="space-y-4">
+                {faqCol2.map((f) => {
+                  const isOpen = openFaqs.includes(f.idx);
+                  return (
+                    <button
+                      type="button"
+                      key={f.q}
+                      onClick={() => toggleFaq(f.idx)}
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                    >
+                      <span className="pointer-events-none flex items-start justify-between gap-3">
+                        <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
+                        <span className="shrink-0 text-[20px] leading-none text-gold-dark">{isOpen ? "−" : "+"}</span>
+                      </span>
+                      {isOpen && (
+                        <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">
+                          {f.a}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
             <a
               href="#contact"
               className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
             >
-              Contact us our expert
+              Contact our Expert
             </a>
           </div>
         </div>

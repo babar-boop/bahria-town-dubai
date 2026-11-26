@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FAQS, PROJECT_DETAIL_URL } from "../data";
+import { PROJECT_DETAIL_URL } from "../data";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
 
 /* About Us page — built from the Figma PDF (About_Us.pdf, 17 Nov 2026),
@@ -25,7 +26,7 @@ const STATS = [
 const STORY_POINTS = [
   "Large-scale master planning, delivered end to end",
   "Modern infrastructure beneath every community",
-  "A lifestyle ecosystem — not just houses",
+  "A lifestyle ecosystem, not just houses",
 ];
 
 const BT_PILLARS = [
@@ -43,9 +44,45 @@ const BT_PILLARS = [
   },
 ];
 
+const ABOUT_FAQS = [
+  {
+    q: "1. What facilities are planned within a Bahria Town community?",
+    a: "Bahria Town communities are planned so that homes, schools, healthcare, retail, parks and places of worship are designed together from day one. The aim is for residents to have everyday essentials close by.",
+  },
+  {
+    q: "2. What is the philosophy behind Bahria Town’s communities?",
+    a: "The philosophy is complete infrastructure, generous green space and amenities within walking distance. The same approach that shaped Pakistan’s most recognised neighbourhoods is now being applied in Dubai.",
+  },
+  {
+    q: "3. What does “a lifestyle ecosystem, not just houses” mean?",
+    a: "It means Bahria Town doesn’t only build homes. It plans the surrounding environment too, including retail, leisure, education and healthcare, so daily life is supported inside the community.",
+  },
+  {
+    q: "4. What benefits does Bahria Town Dubai offer investors?",
+    a: "The page highlights tax-free investment benefits, flexible payment plans and long-term growth potential. It also points to the strength of a proven brand entering one of the world’s most dynamic property markets.",
+  },
+  {
+    q: "5. Does Bahria Town Dubai have a global presence?",
+    a: "Yes. Bahria Town describes itself as a brand with a global presence, with 20+ years of excellence and 30+ iconic communities. Bahria Town Dubai is its expansion into the Dubai market.",
+  },
+  {
+    q: "6. How can I speak to someone about Bahria Town Dubai?",
+    a: "You can request a call, make an appointment or register your interest through the website. You can also use the phone or WhatsApp number on the page, or download the brochure first. A broker will contact you the same day you submit a request.",
+  },
+];
+
 export default function About() {
-  const [openFaq, setOpenFaq] = useState(0);
-  const [showMoreSizes, setShowMoreSizes] = useState(false);
+  const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
+
+  const toggleFaq = (idx: number) => {
+    setOpenFaqs((prev) =>
+      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
+    );
+  };
+
+  const indexedFaqs = ABOUT_FAQS.map((f, idx) => ({ ...f, idx }));
+  const faqCol1 = indexedFaqs.filter((_, idx) => idx % 2 === 0);
+  const faqCol2 = indexedFaqs.filter((_, idx) => idx % 2 === 1);
 
   return (
     <main className="bg-white text-ink">
@@ -127,7 +164,7 @@ export default function About() {
               lifestyle amenities and strong investment value.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-stone-600">
-              For over two decades, the brand has reshaped how people live — building complete cities
+              For over two decades, the brand has reshaped how people live, building complete cities
               within cities, where homes, schools, healthcare, retail, parks and places of worship are
               planned together from day one.
             </p>
@@ -153,12 +190,17 @@ export default function About() {
             </h2>
             <p className="mt-5 text-[15px] leading-relaxed text-white/85">
               Bringing its expertise in master planning and community development to Dubai,{" "}
-              <strong className="font-semibold text-white">Bahria Town Dubai</strong> is set to deliver a
-              modern, integrated lifestyle community for residents and investors.
+              <a
+                href="/"
+                className="font-semibold text-gold-light underline decoration-gold-light/60 underline-offset-4 transition hover:text-white hover:decoration-white"
+              >
+                Bahria By BT Properties
+              </a>{" "}
+              is set to deliver a modern, integrated lifestyle community for residents and investors.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-white/85">
-              The same philosophy that built Pakistan&rsquo;s most recognised neighbourhoods — complete
-              infrastructure, generous green space and amenities within walking distance — now takes shape
+              The same philosophy that built Pakistan&rsquo;s most recognised neighbourhoods, with complete
+              infrastructure, generous green space and amenities within walking distance, now takes shape
               in one of the world&rsquo;s most dynamic property markets.
             </p>
             <div className="mt-8 grid grid-cols-3 gap-6 border-t border-white/25 pt-8">
@@ -181,7 +223,7 @@ export default function About() {
               />
             </div>
             <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-6 py-4 shadow-xl ring-1 ring-black/5 sm:left-8">
-              <p className="text-[15px] font-semibold text-stone-500">Bahria Town Dubai — Villa Community</p>
+              <p className="text-[15px] font-semibold text-stone-500">Bahria Town Dubai, Villa Community</p>
             </div>
           </div>
         </div>
@@ -203,8 +245,8 @@ export default function About() {
             <h2 className="font-display text-[38px] leading-tight text-gold sm:text-[46px]">BT In Dubai</h2>
             <p className="mt-5 text-[15px] leading-relaxed text-stone-600">
               BT stands for <strong className="font-semibold text-ink">Bahria Town</strong>. In Dubai,{" "}
-              <strong className="font-semibold text-ink">BT Properties</strong> — the developer behind
-              Waada — brings the brand&rsquo;s master-planning expertise to Dubai South: a modern,
+              <strong className="font-semibold text-ink">BT Properties</strong>, the developer behind
+              Waada, brings the brand&rsquo;s master-planning expertise to Dubai South: a modern,
               integrated community of apartments, townhouses and villas, with a 70/30 payment plan and
               handover from Q4 2028.
             </p>
@@ -212,95 +254,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* ============================= SEO BLOCKS ============================= */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="space-y-10 text-[15px] leading-relaxed text-stone-600">
-          <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Villas for sale in Bahria Town</h3>
-            <p className="mt-2">
-              There are multiple platforms and local agents where you can explore real estate opportunities
-              in Bahria Town Dubai, the most prestigious place to live. These are the most popular websites
-              where anyone can find real estate listings easily with just one click in Dubai.
-            </p>
-            <p className="mt-2">
-              BT Properties Bahria Town Dubai South project has different types of villas available for
-              buying in Dubai including:
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-6">
-              <li>3-Bedroom Villa in Bahria Town Dubai</li>
-              <li>4-Bedroom Villa in Bahria Town</li>
-              <li>5-Bedroom Villa in Bahria Town</li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Plots for sale in Bahria Town</h3>
-            <p className="mt-2">
-              Bahria Town is a well-known and flourishing real estate development company in Dubai. It offers
-              cutting-edge living experiences with luxurious apartments and beautiful villas. BT Properties
-              Bahria Town Dubai South project provides world-class amenities along with serene parks and
-              medical facilities.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Luxury amenities</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-6">
-              <li>Futuristic kitchens and appliances</li>
-              <li>Spacious bedrooms and bathrooms</li>
-              <li>Private gardens</li>
-              <li>Parking spaces</li>
-              <li>24/7 security and maintenance services</li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Properties in Bahria Town Dubai</h3>
-            <p className="mt-2">
-              Bahria Town offers a wide range of homes designed to meet the needs of modern living. Whether
-              you&rsquo;re searching for a stylish apartment, a spacious townhouse, or a luxurious villa,
-              this community has something for everyone.
-            </p>
-          </div>
-          <div>
-            <h3 className="text-[17px] font-semibold text-gold-dark">Apartments in Bahria Town Dubai</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-6">
-              <li>Studio: 440–450 sq ft</li>
-              <li>1 Bedroom: 750–810 sq ft</li>
-              <li>2 Bedrooms: 1150–1300 sq ft (includes maid&rsquo;s room)</li>
-              <li>
-                3 Bedrooms: 1700–1950 sq ft (includes maid&rsquo;s room)
-                {!showMoreSizes && (
-                  <>
-                    ...{" "}
-                    <button
-                      onClick={() => setShowMoreSizes(true)}
-                      className="font-semibold text-gold-dark underline underline-offset-2"
-                    >
-                      show more
-                    </button>
-                  </>
-                )}
-              </li>
-              {showMoreSizes && (
-                <>
-                  <li>3 Bedroom Townhouse: 1,862 sq ft</li>
-                  <li>4 Bedroom Townhouse: 2,605 sq ft</li>
-                  <li>4 Bedroom Villa: 3,606 sq ft</li>
-                  <li>
-                    6 Bedroom Villa: 4,564 sq ft{" "}
-                    <button
-                      onClick={() => setShowMoreSizes(false)}
-                      className="font-semibold text-gold-dark underline underline-offset-2"
-                    >
-                      show less
-                    </button>
-                  </li>
-                </>
-              )}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* ================================ FAQS ================================ */}
+      <FaqSchema faqs={ABOUT_FAQS} />
       <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
           <div className="absolute inset-0 opacity-[0.12]">
@@ -309,40 +264,67 @@ export default function About() {
           <div className="relative">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">/FAQs</span>
+                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
                 <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
-              <a href="#contact" className="rounded-full border border-white/70 px-6 py-2.5 text-[13px] font-medium uppercase tracking-wide text-white hover:bg-white hover:text-bark">
-                View All
-              </a>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {FAQS.map((f, i) => {
-                const open = openFaq === i;
-                return (
-                  <button
-                    key={f.q}
-                    onClick={() => setOpenFaq(open ? -1 : i)}
-                    className="rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
-                  >
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
-                      <span className="shrink-0 text-[20px] leading-none text-gold-dark">{open ? "−" : "+"}</span>
-                    </span>
-                    {open && <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">{f.a}</span>}
-                  </button>
-                );
-              })}
+            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+              <div className="space-y-4">
+                {faqCol1.map((f) => {
+                  const isOpen = openFaqs.includes(f.idx);
+                  return (
+                    <button
+                      type="button"
+                      key={f.q}
+                      onClick={() => toggleFaq(f.idx)}
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                    >
+                      <span className="pointer-events-none flex items-start justify-between gap-3">
+                        <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
+                        <span className="shrink-0 text-[20px] leading-none text-gold-dark">{isOpen ? "−" : "+"}</span>
+                      </span>
+                      {isOpen && (
+                        <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">
+                          {f.a}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="space-y-4">
+                {faqCol2.map((f) => {
+                  const isOpen = openFaqs.includes(f.idx);
+                  return (
+                    <button
+                      type="button"
+                      key={f.q}
+                      onClick={() => toggleFaq(f.idx)}
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                    >
+                      <span className="pointer-events-none flex items-start justify-between gap-3">
+                        <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
+                        <span className="shrink-0 text-[20px] leading-none text-gold-dark">{isOpen ? "−" : "+"}</span>
+                      </span>
+                      {isOpen && (
+                        <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">
+                          {f.a}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
             <a
               href="#contact"
               className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
             >
-              Contact us our expert
+              Contact our Expert
             </a>
           </div>
         </div>

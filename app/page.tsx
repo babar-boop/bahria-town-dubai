@@ -2,18 +2,39 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 import { PROJECTS, FAQS, PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL } from "./data";
+import { LOCAL_FLAG_ISO2 } from "./components/flags";
+import { CONTACT_PHONE_LOCAL } from "./lib/contact";
 import AmenityIcon, { AMENITIES } from "./components/AmenityIcon";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
+import FaqSchema from "./components/FaqSchema";
 import LeadForm from "./components/LeadForm";
+import { buildWhatsAppUrl } from "./lib/contact";
+import { submitLead } from "./lib/submitLead";
+
+/* Internal link used inside the SEO text blocks. */
+function ProjLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} className="text-gold-dark underline-offset-2 transition hover:underline">
+      {children}
+    </a>
+  );
+}
 
 /* ---------------------------------- data ---------------------------------- */
 
+const LOCAL_FLAGS = LOCAL_FLAG_ISO2.map((iso2) => ({
+  iso2: iso2 as "ae",
+  src: `/flags/${iso2}.svg`,
+}));
+
 const EXPLORE = [
-  { name: "Apartment", img: "/images/orig-cascada-exterior-1.jpg", price: "Starting from AED 460,000" },
-  { name: "Villa", img: "/images/orig-villas-5.jpg", price: "Starting from AED 3,900,000" },
-  { name: "Townhouses", img: "/images/orig-waada-park-stream.jpg", price: "Starting from AED 2,691,000" },
+  { name: "Apartment", img: "/images/orig-cascada-exterior-1.jpg", href: "/apartments" },
+  { name: "Villa", img: "/images/orig-villas-5.jpg", href: "/villas" },
+  { name: "Townhouses", img: "/images/orig-waada-park-stream.jpg", href: "/townhouses" },
 ];
 
 const GALLERY = [
@@ -44,12 +65,97 @@ export default function Home() {
   const priceTrackRef = useRef<HTMLDivElement>(null);
   const [priceActive, setPriceActive] = useState(0);
   const reelTrackRef = useRef<HTMLDivElement>(null);
+  const promoVideoRef = useRef<HTMLVideoElement>(null);
   const [reelActive, setReelActive] = useState(0);
   const [projectFilter, setProjectFilter] = useState<string | null>(null);
   const [district, setDistrict] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
   const [search, setSearch] = useState({ type: "Villas & Townhouses", status: "All (Ready, Off-plan, resale)", budget: "Any budget", community: "All Communities" });
   const [searchNote, setSearchNote] = useState("");
+
+  /* Enquiry modal (opened from the Price Overview button). */
+  const enquiryRef = useRef<HTMLDialogElement>(null);
+  const [enquiry, setEnquiry] = useState({ name: "", email: "", phone: "", message: "" });
+  const [enquirySending, setEnquirySending] = useState(false);
+  const [enquirySent, setEnquirySent] = useState(false);
+  const [enquiryError, setEnquiryError] = useState("");
+  const [enquiryMounted, setEnquiryMounted] = useState(false);
+  const [enquiryCountry, setEnquiryCountry] = useState("ae");
+  const [enquiryPhoneValid, setEnquiryPhoneValid] = useState(false);
+  const [enquiryPhoneError, setEnquiryPhoneError] = useState("");
+  const enquiryPhoneEditedRef = useRef(false);
+  useEffect(() => {
+    setEnquiryMounted(true);
+    const apply = (code: string) => {
+      if (!code || enquiryPhoneEditedRef.current) return;
+      setEnquiry((prev) => ({ ...prev, phone: "" }));
+      setEnquiryCountry((prev) => (prev === code ? prev : code));
+    };
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      let detected = "";
+      if (tz.includes("Karachi")) detected = "pk";
+      else if (tz.includes("Riyadh")) detected = "sa";
+      else if (tz.includes("London")) detected = "gb";
+      else if (tz.includes("Kolkata")) detected = "in";
+      else if (tz.includes("Dhaka")) detected = "bd";
+      else if (tz.includes("New_York") || tz.includes("Chicago") || tz.includes("Los_Angeles")) detected = "us";
+      else if (tz.includes("Toronto") || tz.includes("Vancouver")) detected = "ca";
+      if (detected) apply(detected);
+    } catch { }
+    fetch("https://api.country.is")
+      .then((res) => res.json())
+      .then((data) => {
+        const code = data?.country ? String(data.country).toLowerCase() : "";
+        if (code && LOCAL_FLAG_ISO2.includes(code)) apply(code);
+      })
+      .catch(() => { });
+  }, []);
+  const openEnquiry = () => {
+    setEnquiryError("");
+    const d = enquiryRef.current;
+    if (d && !d.open) d.showModal();
+  };
+  const closeEnquiry = () => {
+    const d = enquiryRef.current;
+    if (d && d.open) d.close();
+  };
+  const handleWatchVideo = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    document.getElementById("watch-video")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const v = promoVideoRef.current;
+    if (v) {
+      v.currentTime = 0;
+      v.muted = false;
+      v.play().catch(() => {
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+    }
+  };
+  const submitEnquiry = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (enquirySending) return;
+    if (!enquiryPhoneValid) {
+      setEnquiryPhoneError("Please enter a valid phone number.");
+      document.getElementById("enquiry-phone")?.focus();
+      return;
+    }
+    setEnquiryPhoneError("");
+    setEnquiryError("");
+    setEnquirySending(true);
+    const result = await submitLead({
+      name: enquiry.name,
+      email: enquiry.email,
+      phone: enquiry.phone,
+      key_requirement: "Price Overview Enquiry",
+      activity_description: enquiry.message,
+      formName: "Price Overview Enquiry Modal",
+    });
+    setEnquirySending(false);
+    if (result.ok) setEnquirySent(true);
+    else setEnquiryError(result.error || "Could not submit your request. Please try again.");
+  };
 
   /* Price slider: scrolls one card at a time, wraps at both ends. */
   const scrollPrice = (dir: 1 | -1) => {
@@ -143,10 +249,10 @@ export default function Home() {
             <span className="inline-block h-2 w-2 rounded-full bg-white" />
             DUBAI SOUTH &middot; BT PROPERTIES
           </p>
-          <h1 className="mt-6 max-w-3xl font-display text-[52px] leading-[1.02] text-white sm:text-[76px]">
-            A New Landmark
-            <span className="mt-1 block font-script text-[58px] leading-[1.05] text-white sm:text-[88px]">
-              Community in Dubai
+          <h1 className="mt-6 max-w-4xl font-display text-[40px] leading-[1.08] text-white sm:text-[60px]">
+            BT Properties Dubai:{" "}
+            <span className="mt-1 block">
+              Off-Plan Projects in Dubai South
             </span>
           </h1>
           <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:text-base">
@@ -156,7 +262,17 @@ export default function Home() {
             both worlds &ndash; a calm environment for relaxation and work, with the energy of the city
             just a short drive away. Its prime location near Al Maktoum International Airport ensures
             quick travel connections, while easy access to major highways keeps the vibrant city life
-            within reach.
+            within reach.{" "}
+            <a
+              href="#lifestyle"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("lifestyle")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="font-semibold text-gold-light underline decoration-gold-light/70 underline-offset-4 transition hover:text-white"
+            >
+              See more
+            </a>
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a
@@ -171,7 +287,8 @@ export default function Home() {
               </span>
             </a>
             <a
-              href="#reels"
+              href="#watch-video"
+              onClick={handleWatchVideo}
               className="flex items-center gap-3 rounded-xl bg-white px-6 py-3.5 text-[15px] font-medium text-ink shadow-lg hover:bg-gold-light"
             >
               Watch Video
@@ -181,12 +298,6 @@ export default function Home() {
             </a>
           </div>
         </div>
-
-        <a href="#properties" aria-label="Next" className="absolute right-5 top-1/2 z-10 hidden text-white/90 hover:text-white md:block">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="h-9 w-9">
-            <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </a>
       </header>
 
       {/* ============================= SEARCH BAR ============================= */}
@@ -240,9 +351,8 @@ export default function Home() {
       <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="font-playfair text-[42px] font-medium leading-[1.1] sm:text-[52px]">
-              Bahria Town Dubai
-              <span className="block text-gold">Properties in Dubai</span>
+            <h2 className="font-playfair text-[36px] font-medium leading-[1.1] sm:text-[48px]">
+              BT Properties <span className="text-gold">in Dubai</span>
             </h2>
             <p className="mt-6 text-[15px] leading-relaxed text-stone-600">
               <strong className="font-semibold text-ink">BT Dubai South</strong> is the new master community
@@ -295,7 +405,7 @@ export default function Home() {
         </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {EXPLORE.map((p) => (
-            <a key={p.name} href="#contact" className="group relative block overflow-hidden rounded-xl shadow-md">
+            <a key={p.name} href={p.href} className="group relative block overflow-hidden rounded-xl shadow-md">
               <Image
                 src={p.img}
                 alt={p.name}
@@ -307,7 +417,6 @@ export default function Home() {
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
                 <div>
                   <p className="font-display text-[26px] text-white">{p.name}</p>
-                  <p className="text-[13px] text-white/85">{p.price}</p>
                 </div>
                 <span className="rounded-full border border-white/80 px-4 py-1.5 text-[12px] text-white backdrop-blur-sm group-hover:bg-white group-hover:text-ink">
                   Explore More
@@ -366,7 +475,7 @@ export default function Home() {
                   <div className="p-5 text-center text-white">
                     <p className="font-display text-[16px] uppercase tracking-wide">{c.title}</p>
                     <p className="mt-1 text-[14px] text-white/85">{c.size}</p>
-                    <p className="mt-1.5 text-[15px] font-semibold tracking-wide text-gold-light">{c.price}</p>
+                    <p className="mt-1.5 text-[15px] font-semibold tracking-wide text-gold-light">Ask For Price</p>
                   </div>
                 </article>
               ))}
@@ -396,12 +505,13 @@ export default function Home() {
             Prices and availability change with each launch; confirm the latest with BT Properties.
           </p>
           <div className="mt-8 text-center">
-            <a
-              href="#contact"
-              className="inline-block rounded-lg bg-white px-7 py-3.5 text-[13px] font-medium uppercase tracking-wide text-bark shadow hover:bg-gold-light"
+            <button
+              type="button"
+              onClick={openEnquiry}
+              className="inline-block cursor-pointer rounded-lg bg-white px-7 py-3.5 text-[13px] font-medium uppercase tracking-wide text-bark shadow hover:bg-gold-light"
             >
               Explore apartments, townhouses, &amp; villas by Waada by BT Properties
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -410,8 +520,8 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-12">
           <div className="text-center">
-            <h2 className="font-poppins text-[30px] font-semibold text-navy sm:text-[38px]">
-              Bahria Town Dubai Prices &amp; Payment Plan
+            <h2 className="font-display text-[36px] leading-tight text-ink sm:text-[44px]">
+              Bahria Town Dubai <span className="text-gold">Prices &amp; Payment Plan</span>
             </h2>
           </div>
           <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] leading-relaxed text-stone-600">
@@ -429,18 +539,15 @@ export default function Home() {
           </div>
           <div className="mt-8 divide-y divide-stone-200">
             {[
-              { dot: "bg-gold", title: "On booking", sub: "10% down payment · 10% paid", pct: "10 %", pill: "bg-gold text-white", tag: "On Booking" },
-              { dot: "bg-ink", title: "During construction", sub: "Paid in stages · 65% paid before handover", pct: "55 %", pill: "bg-ink text-white", tag: "During construction" },
-              { dot: "bg-stone-400", title: "On handover", sub: "When you receive the keys · 70% paid", pct: "5 %", pill: "bg-stone-400 text-white", tag: "On Handover" },
-              { dot: "bg-gold-dark", title: "Post-handover · 2 years", sub: "30% over 2 years after completion · 100% paid", pct: "30 %", pill: "bg-gold-dark text-white", tag: "Post-Handover" },
+              { dot: "bg-gold", title: "On Booking", pct: "10 %", pill: "bg-gold text-white", tag: "On Booking" },
+              { dot: "bg-ink", title: "During Construction", pct: "55 %", pill: "bg-ink text-white", tag: "During Construction" },
+              { dot: "bg-stone-400", title: "On Handover", pct: "5 %", pill: "bg-stone-400 text-white", tag: "On Handover" },
+              { dot: "bg-gold-dark", title: "Post-Handover · 2 Years", pct: "30 %", pill: "bg-gold-dark text-white", tag: "Post-Handover" },
             ].map((r) => (
               <div key={r.title} className="flex items-center justify-between gap-4 py-6">
-                <div className="flex items-start gap-4">
-                  <span className={`mt-2 h-4 w-4 shrink-0 rounded-full ${r.dot}`} />
-                  <div>
-                    <p className="text-[17px] font-semibold">{r.title}</p>
-                    <p className="mt-0.5 text-[13px] text-stone-500">{r.sub}</p>
-                  </div>
+                <div className="flex items-center gap-4">
+                  <span className={`h-4 w-4 shrink-0 rounded-full ${r.dot}`} />
+                  <p className="text-[17px] font-semibold">{r.title}</p>
                 </div>
                 <div className="text-right">
                   <span className={`inline-block rounded-lg px-6 py-2 text-[20px] font-bold ${r.pill}`}>{r.pct}</span>
@@ -454,6 +561,46 @@ export default function Home() {
             after completion. Instalments vary slightly by building and release; the sales team confirms the exact
             schedule. A 4% Dubai Land Department fee is paid separately at registration.
           </p>
+        </div>
+      </section>
+
+      {/* =========================== WATCH VIDEO ================================ */}
+      <section id="watch-video" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6">
+        <div className="rounded-3xl border border-stone-200/80 bg-sand/50 p-6 sm:p-10 lg:p-12">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_340px]">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-dark shadow-sm">
+                BT Properties · Dubai South
+              </span>
+              <h2 className="mt-5 font-display text-[36px] leading-[1.12] sm:text-[44px]">
+                Watch Project <span className="text-gold">Overview Video</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-stone-600">
+                Get a quick walkthrough of Waada by BT Properties in Dubai South — covering the
+                master-planned community, residential options, payment plans, and location advantages
+                near Al Maktoum International Airport.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="/properties"
+                  className="rounded-full border border-stone-300 bg-white px-6 py-3 text-[14px] font-semibold text-ink transition hover:border-gold hover:text-gold-dark"
+                >
+                  Explore Properties
+                </a>
+              </div>
+            </div>
+
+            <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-black/10">
+              <video
+                ref={promoVideoRef}
+                src="/BT%20Properties(English).mp4"
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-[9/16] w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -516,16 +663,21 @@ export default function Home() {
             </div>
             <div>
               {DISTRICTS.map((d, i) => (
-                <button
+                <a
                   key={d.name}
-                  onClick={() => setDistrict(i)}
-                  className={`block w-full border-b border-white/25 py-5 text-left transition ${
-                    district === i ? "pl-2" : "opacity-85 hover:opacity-100"
-                  }`}
+                  href={d.href}
+                  onMouseEnter={() => setDistrict(i)}
+                  className={`group flex items-center justify-between border-b border-white/25 py-4 text-left transition ${district === i ? "pl-2" : "opacity-85 hover:opacity-100"
+                    }`}
                 >
-                  <span className="font-display text-[26px] text-white">{d.name}</span>
-                  <span className="mt-1 block text-[12px] uppercase tracking-[0.18em] text-white/75">{d.desc}</span>
-                </button>
+                  <div>
+                    <span className="font-display text-[26px] text-white group-hover:text-gold-light transition">{d.name}</span>
+                    <span className="mt-1 block text-[12px] uppercase tracking-[0.18em] text-white/75">{d.desc}</span>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5 shrink-0 text-white/60 transition group-hover:translate-x-1 group-hover:text-gold-light">
+                    <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
               ))}
               <a
                 href="#contact"
@@ -553,9 +705,8 @@ export default function Home() {
           ].map((c) => (
             <div
               key={c.mins}
-              className={`rounded-2xl border p-7 ${
-                c.active ? "border-gold bg-gold text-white shadow-lg" : "border-stone-200 bg-white shadow-sm"
-              }`}
+              className={`rounded-2xl border p-7 ${c.active ? "border-gold bg-gold text-white shadow-lg" : "border-stone-200 bg-white shadow-sm"
+                }`}
             >
               <p className="font-display text-[44px] leading-none">
                 {c.mins} <span className={`text-[16px] ${c.active ? "text-white/85" : "text-stone-400"}`}>mins</span>
@@ -596,7 +747,7 @@ export default function Home() {
                 1-1 Consultation
               </a>
               <a
-                href="https://wa.me/971500000000"
+                href={buildWhatsAppUrl({ path: "/" })}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 rounded-lg bg-[#25d366] px-6 py-3 text-[14px] font-medium text-white shadow hover:bg-[#1eb856]"
@@ -615,16 +766,10 @@ export default function Home() {
       </section>
 
       {/* ============================ SEO TEXT ================================ */}
-      <section className="bg-cream py-16">
-        <div className="mx-auto max-w-7xl space-y-8 px-4 text-[15px] leading-relaxed text-stone-700 sm:px-6">
+      <section id="lifestyle" className="scroll-mt-4 bg-cream py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl space-y-6 px-4 text-[15px] leading-relaxed text-stone-700 sm:px-6">
           <div>
-            <p className="text-[13px] uppercase tracking-[0.3em] text-gold-dark">Our Blogs</p>
-            <h2 className="mt-2 font-display text-[38px] leading-tight text-ink sm:text-[44px]">
-              Lifestyle For <span className="text-gold">Residents</span>
-            </h2>
-          </div>
-          <div>
-            <h3 className="font-semibold text-gold-dark">Villas for sale in Bahria Town</h3>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Villas for sale in Bahria Town</h2>
             <p className="mt-2">
               There are multiple platforms and local agents where you can explore real estate opportunities
               in Bahria Town Dubai, the most prestigious place to live. These are the most popular websites
@@ -634,14 +779,14 @@ export default function Home() {
               BT Properties Bahria Town Dubai South project has different types of villas available for
               buying in Dubai including:
             </p>
-            <ul className="mt-2 list-disc pl-6">
+            <ul className="mt-2 list-disc space-y-1 pl-6">
               <li>3-bedroom villa in Bahria Town Dubai</li>
               <li>4-bedroom villa in Bahria Town</li>
               <li>5-bedroom villa in Bahria Town</li>
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold text-gold-dark">Plots for sale in Bahria Town</h3>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Plots for sale in Bahria Town</h2>
             <p className="mt-2">
               Bahria Town is a well-known and flourishing real estate development company in Dubai. It
               offers cutting-edge living experiences with luxurious apartments and beautiful villas. BT
@@ -650,8 +795,8 @@ export default function Home() {
             </p>
           </div>
           <div>
-            <h3 className="font-semibold text-gold-dark">Luxury amenities</h3>
-            <ul className="mt-2 list-disc pl-6">
+            <h2 className="text-[20px] font-semibold text-gold-dark">Luxury amenities</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-6">
               <li>Futuristic kitchens and appliances</li>
               <li>Spacious bedrooms and bathrooms</li>
               <li>Private gardens</li>
@@ -660,7 +805,7 @@ export default function Home() {
             </ul>
           </div>
           <div>
-            <h3 className="font-semibold text-gold-dark">Properties in Bahria Town Dubai</h3>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Properties in Bahria Town Dubai</h2>
             <p className="mt-2">
               Bahria Town offers a wide range of homes designed to meet the needs of modern living. Whether
               you&rsquo;re searching for a stylish apartment, a spacious townhouse, or a luxurious villa,
@@ -669,100 +814,168 @@ export default function Home() {
           </div>
           <div>
             <h3 className="font-semibold text-gold-dark">Apartments in Bahria Town Dubai</h3>
-            <ul className="mt-2 list-disc pl-6">
+            <ul className="mt-2 list-disc space-y-1 pl-6">
               <li>Studio: 440–450 sq ft</li>
               <li>1 bedroom: 750–810 sq ft</li>
               <li>2 bedrooms: 1150–1300 sq ft (includes maid&rsquo;s room)</li>
               <li>3 bedrooms: 1700–1950 sq ft (includes maid&rsquo;s room)</li>
             </ul>
-            <div className="mt-8 space-y-8">
-                <div>
-                  <h3 className="font-semibold text-gold-dark">Townhouses &amp; villas in Bahria Town Dubai</h3>
-                  <ul className="mt-2 list-disc pl-6">
-                    <li>3 bedroom townhouse: 2100–2200 sq ft</li>
-                    <li>4 bedroom townhouse: 2200–2400 sq ft</li>
-                    <li>4 bedroom semi-detached villa: 3450–3600 sq ft</li>
-                    <li>5 bedroom standalone villa: 4700–4800 sq ft (G+2 with elevators)</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">Bahria Town projects</h3>
-                  <p className="mt-2">
-                    The plots in Bahria Town Dubai are located in prime areas, ranging from 5 Marla to 1
-                    Kanal, with access to all facilities.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">Waada by BT Properties</h3>
-                  <p className="mt-2">
-                    Waada by BT Properties offers a premium collection of modern residential properties
-                    designed for comfort, luxury, and convenience. Located in a prime area, it features
-                    thoughtfully designed apartments with state-of-the-art amenities, spacious layouts, and
-                    high-end finishes.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">ALTURA</h3>
-                  <ul className="mt-2 list-disc pl-6">
-                    <li>Studio apartments: ~402 sq ft</li>
-                    <li>1 bedroom units: ~740 sq ft</li>
-                    <li>2 bedroom units: ~1,190 sq ft</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">Bahria Town Dubai project location</h3>
-                  <p className="mt-2">
-                    The Bahria Town project at Dubai South is strategically located, offering seamless
-                    connectivity to major highways, business districts, and landmarks. It features modern
-                    residential communities, commercial spaces, and world-class amenities.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">Bahria Town Dubai prices</h3>
-                  <p className="mt-2">
-                    The pricing of villas and plots in Bahria Town varies depending on location and size,
-                    offering value for money for investors in Dubai property.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">Bahria Town Dubai form registration</h3>
-                  <p className="mt-2">
-                    The project offers a transparent and streamlined process for international buyers.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">Bahria Town Dubai infrastructure</h3>
-                  <p className="mt-2">It consists of state-of-the-art infrastructure.</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">
-                    How can I get more information about Bahria Town Dubai bookings?
-                  </h3>
-                  <p className="mt-2">
-                    To get more information about bookings, available properties, or projects, visit the
-                    official website or contact customer service. Real estate agents can also assist.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gold-dark">
-                    Can foreigners buy property in Bahria Town Dubai?
-                  </h3>
-                  <p className="mt-2">
-                    Yes, people from around the world including Pakistan, India, USA, and the UK can buy
-                    property in Bahria Town Dubai by BT Properties and complete registration easily.
-                  </p>
-                </div>
-                <p>
-                  Sizes are indicative and vary by unit and district. For exact layouts, floor plans and
-                  availability for Altura, Cascada, Rayhan and Raiha, request the price list below and our
-                  team will share the current brochure.
-                </p>
-              </div>
           </div>
+          <div>
+            <h3 className="font-semibold text-gold-dark">Townhouses &amp; villas in Bahria Town Dubai</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-6">
+              <li>3 bedroom townhouse: 2100–2200 sq ft</li>
+              <li>4 bedroom townhouse: 2200–2400 sq ft</li>
+              <li>4 bedroom semi-detached villa: 3450–3600 sq ft</li>
+              <li>5 bedroom standalone villa: 4700–4800 sq ft (G+2 with elevators)</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Waada by BT Properties Projects</h2>
+            <p className="mt-2">
+              <ProjLink href="/project/waada">Waada by BT Properties</ProjLink> is a self-contained
+              residential community in Dubai South (Dubai World Central), designed for comfort, luxury,
+              and convenience. It brings together apartments, townhouses, and villas, with thoughtfully
+              planned layouts, high-end finishes, and generous green spaces. The community is made up of
+              several distinct sub-projects, each with its own architectural style and lifestyle focus.
+            </p>
+          </div>
+          <div className="space-y-5">
+            <div>
+              <h3 className="font-semibold text-gold-dark">
+                <ProjLink href="/project/altura">Altura</ProjLink>
+              </h3>
+              <p className="mt-1.5">
+                <ProjLink href="/project/altura">Altura</ProjLink> is a modern apartment community within
+                Waada that combines high-end design with practical living. It offers studio, 1 bedroom, and
+                2 bedroom apartments of approximately 402 sq ft, 740 sq ft, and 1,190 sq ft respectively.
+                Handover is expected in Q4 2028. It is a great fit for buyers looking for compact,
+                well-planned homes.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gold-dark">
+                <ProjLink href="/project/altura-2">Altura Phase 2</ProjLink>
+              </h3>
+              <p className="mt-1.5">
+                <ProjLink href="/project/altura-2">Altura Phase 2</ProjLink> is the next chapter of the{" "}
+                <ProjLink href="/project/altura">Altura</ProjLink> community, offering 1 and 2 bedroom
+                apartments. Residents can enjoy amenities such as landscaped gardens, an indoor swimming
+                pool, and a nearby international school. Handover is expected in Q1 2029. It carries
+                forward the design and lifestyle of the first phase.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gold-dark">
+                <ProjLink href="/project/cascada">Cascada 1</ProjLink>
+              </h3>
+              <p className="mt-1.5">
+                <ProjLink href="/project/cascada">Cascada 1</ProjLink> is a G+16 residential tower offering
+                1, 2, and 3 bedroom apartments. It features a landscaped inner courtyard, and units enjoy
+                views of the BT Eiffel Tower. Located just beyond the main gate of Waada, it offers easy
+                access and a prime position near the central roundabout. Handover is expected in Q4 2028.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gold-dark">
+                <ProjLink href="/project/cascada-2">Cascada 2</ProjLink>
+              </h3>
+              <p className="mt-1.5">
+                <ProjLink href="/project/cascada-2">Cascada 2</ProjLink> is another residential tower within
+                Waada, positioned near the main gate with direct roundabout access. It offers residents both
+                privacy and accessibility, along with views of the iconic BT Eiffel Tower. Like{" "}
+                <ProjLink href="/project/cascada">Cascada 1</ProjLink>, it reflects the nature-inspired,
+                green character of the community. Handover is expected in Q4 2028.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gold-dark">
+                <ProjLink href="/project/rayhan">Rayhan 1</ProjLink>
+              </h3>
+              <p className="mt-1.5">
+                <ProjLink href="/project/rayhan">Rayhan 1</ProjLink> is a gated community of spacious 3 and
+                4 bedroom townhouses designed for families. Each home features generous living areas, a
+                modern kitchen, and a private garden or terrace. The community is protected by 24/7 security
+                and CCTV. Handover is expected in Q4 2028.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gold-dark">
+                <ProjLink href="/project/raiha">Raiha Villas</ProjLink>
+              </h3>
+              <p className="mt-1.5">
+                <ProjLink href="/project/raiha">Raiha</ProjLink> is an upscale villa community of 4 bedroom
+                semi-detached villas, each with a private garden. Amenities include landscaped gardens, a
+                cycle track, a children&rsquo;s play area, and a shared spa. Located in Dubai South, it is
+                close to Expo City Dubai and Al Maktoum International Airport. Delivery is expected in Q4
+                2028.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gold-dark">
+                <ProjLink href="/project/raima">Raima Villas</ProjLink>
+              </h3>
+              <p className="mt-1.5">
+                <ProjLink href="/project/raima">Raima Villas</ProjLink> is one of the villa communities
+                within Waada, offering buyers more space and privacy than apartments or townhouses. Handover
+                is expected in 2028. For exact layouts, floor plans, and availability, please request the
+                current brochure from our team.
+              </p>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Bahria Town Dubai project location</h2>
+            <p className="mt-2">
+              The Bahria Town project at Dubai South is strategically located, offering seamless
+              connectivity to major highways, business districts, and landmarks. It features modern
+              residential communities, commercial spaces, and world-class amenities.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Bahria Town Dubai prices</h2>
+            <p className="mt-2">
+              <ProjLink href="/prices">Bahria Town Dubai prices</ProjLink> of villas and plots in Bahria Town varies depending on location and size,
+              offering value for money for investors in Dubai property.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Bahria Town Dubai form registration</h2>
+            <p className="mt-2">
+              The project offers a transparent and streamlined process for international buyers.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Bahria Town Dubai infrastructure</h2>
+            <p className="mt-2">It consists of state-of-the-art infrastructure.</p>
+          </div>
+          <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">
+              How can I get more information about Bahria Town Dubai bookings?
+            </h2>
+            <p className="mt-2">
+              To get more information about bookings, available properties, or projects, visit the
+              official website or contact customer service. Real estate agents can also assist.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">
+              Can foreigners buy property in Bahria Town Dubai?
+            </h2>
+            <p className="mt-2">
+              Yes, people from around the world including Pakistan, India, USA, and the UK can buy
+              property in Bahria Town Dubai by BT Properties and complete registration easily.
+            </p>
+          </div>
+          <p className="pt-1 text-stone-600">
+            Sizes are indicative and vary by unit and district. For exact layouts, floor plans and
+            availability for Altura, Cascada, Rayhan and Raiha, request the price list below and our
+            team will share the current brochure.
+          </p>
         </div>
       </section>
 
       {/* ================================ FAQS ================================ */}
+      <FaqSchema faqs={FAQS} />
       <section id="faqs" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
           <div className="absolute inset-0 opacity-[0.12]">
@@ -771,16 +984,13 @@ export default function Home() {
           <div className="relative">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">/FAQs</span>
+                <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
                 <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its location,
                   properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
-              <a href="#contact" className="rounded-full border border-white/70 px-6 py-2.5 text-[13px] font-medium uppercase tracking-wide text-white hover:bg-white hover:text-bark">
-                View All
-              </a>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               {FAQS.map((f, i) => {
@@ -804,7 +1014,7 @@ export default function Home() {
               href="#contact"
               className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
             >
-              Contact us our expert
+              Contact our Expert
             </a>
           </div>
         </div>
@@ -877,6 +1087,201 @@ export default function Home() {
       <LeadForm />
 
       <SiteFooter />
+
+      {/* ====================== PRICE OVERVIEW ENQUIRY MODAL ====================== */}
+      <dialog
+        ref={enquiryRef}
+        aria-labelledby="enquiry-title"
+        {...({ closedby: "any" } as Record<string, string>)}
+        className="m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl backdrop:bg-black/50"
+      >
+        <div className="relative p-6 sm:p-7">
+          <button
+            type="button"
+            onClick={closeEnquiry}
+            aria-label="Close enquiry form"
+            className="absolute right-2.5 top-2.5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-stone-400 transition hover:bg-stone-100 hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
+              <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+
+          {enquirySent ? (
+            <div className="py-6 text-center">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-gold-dark">Thank you</p>
+              <h2 id="enquiry-title" className="mt-2 font-display text-[26px] leading-tight text-ink">
+                Enquiry Received
+              </h2>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-stone-600">
+                Thank you, {enquiry.name || "friend"}. Our team will contact you shortly with prices and availability.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setEnquirySent(false);
+                  setEnquiry({ name: "", email: "", phone: "", message: "" });
+                  setEnquiryPhoneValid(false);
+                  enquiryPhoneEditedRef.current = false;
+                  closeEnquiry();
+                }}
+                className="mt-6 w-full cursor-pointer rounded-lg bg-gold py-3 text-[14px] font-bold uppercase tracking-wider text-white hover:bg-gold-dark"
+              >
+                Done
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="pr-8">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
+                  Waada · BT Properties
+                </p>
+                <h2 id="enquiry-title" className="mt-1 font-display text-[26px] leading-tight text-ink">
+                  Ask For Price
+                </h2>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-stone-500">
+                  Leave your details and we&rsquo;ll get back to you with the latest prices.
+                </p>
+              </div>
+              <form className="mt-5 space-y-3.5" onSubmit={submitEnquiry}>
+                <div>
+                  <label htmlFor="enquiry-name" className="mb-1 block text-[13px] font-medium text-stone-700">Full Name</label>
+                  <input
+                    id="enquiry-name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    placeholder="Your full name"
+                    value={enquiry.name}
+                    onChange={(e) => setEnquiry((p) => ({ ...p, name: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="enquiry-email" className="mb-1 block text-[13px] font-medium text-stone-700">Email</label>
+                  <input
+                    id="enquiry-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="Your email address"
+                    value={enquiry.email}
+                    onChange={(e) => setEnquiry((p) => ({ ...p, email: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="enquiry-phone" className="mb-1 block text-[13px] font-medium text-stone-700">Phone Number</label>
+                  {enquiryMounted ? (
+                    <PhoneInput
+                      key={enquiryCountry}
+                      defaultCountry={enquiryCountry}
+                      flags={LOCAL_FLAGS}
+                      value={enquiry.phone}
+                      onChange={(phone, meta) => {
+                        const digits = phone.replace(/\D/g, "");
+                        const dialDigits = meta.country.dialCode || "";
+                        const localDigits = digits.startsWith(dialDigits)
+                          ? digits.slice(dialDigits.length)
+                          : digits;
+                        if (localDigits.length > 0 || meta.country.iso2 !== enquiryCountry) {
+                          enquiryPhoneEditedRef.current = true;
+                        }
+                        const isEntered = localDigits.length >= 4;
+                        setEnquiryPhoneValid(isEntered);
+                        if (isEntered && enquiryPhoneError) setEnquiryPhoneError("");
+                        setEnquiry((p) => ({ ...p, phone }));
+                      }}
+                      placeholder={CONTACT_PHONE_LOCAL}
+                      className="w-full"
+                      inputStyle={{ width: "100%" }}
+                      inputProps={{
+                        id: "enquiry-phone",
+                        name: "phone",
+                        required: true,
+                        autoComplete: "tel",
+                        inputMode: "tel",
+                        enterKeyHint: "done",
+                      }}
+                      countrySelectorStyleProps={{
+                        buttonStyle: { paddingInline: "10px" },
+                        dropdownStyleProps: {
+                          style: {
+                            zIndex: 50,
+                            top: "auto",
+                            bottom: "52px",
+                            maxHeight: "185px",
+                            width: "280px",
+                            borderRadius: "10px",
+                          },
+                        },
+                      }}
+                      style={
+                        {
+                          "--react-international-phone-height": "48px",
+                          "--react-international-phone-border-color": "#e7e5e4",
+                          "--react-international-phone-border-radius": "8px",
+                          "--react-international-phone-background-color": "#fafaf9",
+                          "--react-international-phone-text-color": "#1c1917",
+                          "--react-international-phone-font-size": "max(1rem, 15px)",
+                          "--react-international-phone-selected-dropdown-item-background-color": "#f3efe9",
+                          "--react-international-phone-selected-dropdown-item-text-color": "#1c1917",
+                        } as React.CSSProperties
+                      }
+                    />
+                  ) : (
+                    <div className="flex min-h-[48px] w-full overflow-hidden rounded-lg border border-stone-200 bg-stone-50">
+                      <span
+                        aria-hidden="true"
+                        className="flex shrink-0 items-center gap-1.5 border-r border-stone-200 px-2.5"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/flags/ae.svg" alt="" width={24} height={24} className="h-6 w-6" />
+                        <span className="border-x-4 border-t-4 border-x-transparent border-t-stone-500" />
+                      </span>
+                      <input
+                        id="enquiry-phone"
+                        type="tel"
+                        required
+                        autoComplete="tel"
+                        inputMode="tel"
+                        placeholder={CONTACT_PHONE_LOCAL}
+                        value={enquiry.phone || "+971 "}
+                        onChange={(e) => setEnquiry((p) => ({ ...p, phone: e.target.value }))}
+                        className="w-full bg-transparent px-3 text-[15px] text-ink placeholder:text-stone-400 outline-none"
+                      />
+                    </div>
+                  )}
+                  {enquiryPhoneError && (
+                    <p className="mt-1.5 text-[12.5px] text-red-600" role="alert">
+                      {enquiryPhoneError}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <label htmlFor="enquiry-message" className="mb-1 block text-[13px] font-medium text-stone-700">Message</label>
+                  <textarea
+                    id="enquiry-message"
+                    rows={3}
+                    placeholder="Tell us what you are looking for"
+                    value={enquiry.message}
+                    onChange={(e) => setEnquiry((p) => ({ ...p, message: e.target.value }))}
+                    className="w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                  />
+                </div>
+                {enquiryError && <p className="text-[13px] text-red-600">{enquiryError}</p>}
+                <button
+                  type="submit"
+                  disabled={enquirySending}
+                  className="w-full cursor-pointer rounded-lg bg-gold py-3 text-[14px] font-bold uppercase tracking-wider text-white hover:bg-gold-dark disabled:opacity-60"
+                >
+                  {enquirySending ? "Sending..." : "Submit"}
+                </button>
+              </form>
+            </>
+          )}
+        </div>
+      </dialog>
     </main>
   );
 }

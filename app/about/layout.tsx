@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us | Bahria Town Dubai — BT Properties, Dubai South",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us - Waada Properties for Sale in Dubai South",
   description:
-    "Bahria Town is one of South Asia's leading developers. In Dubai, BT Properties brings its master-planning expertise to Dubai South with Waada — apartments, townhouses and villas.",
-};
+    "Your real estate partner for Waada, Dubai South. Browse off-plan apartments, townhouses and villas by BT Properties with expert guidance and payment plans.",
+  path: "/about",
+  image: "/images/orig-waada-aerial-masterplan.jpg",
+});
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
   return children;

@@ -7,11 +7,20 @@
    in PRICE_CARDS on the home page. Handovers are anticipated dates. */
 export const PROJECTS = [
   {
-    key: "waada",
-    name: "Waada — Master Community",
-    desc: "All residences · Dubai South Golf District",
+    key: "dubai-south-community",
+    name: "Dubai South — Community",
+    desc: "145 sq km Master-Planned City · Dubai South",
     type: "Master Community",
     from: "From AED 460,000",
+    handover: "Q4 2028",
+    cards: [0, 1, 2, 3, 4, 5, 6, 7],
+  },
+  {
+    key: "waada-project",
+    name: "Waada",
+    desc: "Master Community · Apartments, Townhouses & Villas",
+    type: "Master Community",
+    from: "From AED 500,000",
     handover: "Q4 2028",
     cards: [0, 1, 2, 3, 4, 5, 6, 7],
   },
@@ -25,12 +34,30 @@ export const PROJECTS = [
     cards: [0, 1, 2],
   },
   {
+    key: "altura-2",
+    name: "Altura 2",
+    desc: "Second Phase Residential Tower · Studio, 1 & 2 BR",
+    type: "Apartments",
+    from: "From AED 899,000",
+    handover: "Q1 2029",
+    cards: [0, 1, 2],
+  },
+  {
     key: "cascada",
     name: "Cascada",
     desc: "Terraced Sky Residences · G+16 · 1, 2 & 3 BR",
     type: "Apartments",
-    from: "From AED 1,088,000",
-    handover: "Q4 2028 – Q1 2029",
+    from: "From AED 872,000",
+    handover: "Q4 2028",
+    cards: [1, 2, 3],
+  },
+  {
+    key: "cascada-2",
+    name: "Cascada 2",
+    desc: "Second Phase Residences · 1, 2 & 3 BR",
+    type: "Apartments",
+    from: "From AED 872,000",
+    handover: "Q4 2028",
     cards: [1, 2, 3],
   },
   {
@@ -38,7 +65,7 @@ export const PROJECTS = [
     name: "Rayhan 1",
     desc: "Townhome District · 3 & 4 BR townhouses",
     type: "Townhouses",
-    from: "From AED 2,691,000",
+    from: "From AED 2,700,000",
     handover: "Q4 2028",
     cards: [4, 5],
   },
@@ -54,11 +81,11 @@ export const PROJECTS = [
   {
     key: "raiha",
     name: "Raiha",
-    desc: "6 Bedroom Standalone Villas",
+    desc: "4 & 6 Bedroom Standalone & Semi-Detached Villas",
     type: "Villas",
-    from: "From AED 5,909,000",
+    from: "From AED 3,900,000",
     handover: "Q4 2028",
-    cards: [7],
+    cards: [6, 7],
   },
   {
     key: "phase2",
@@ -126,7 +153,7 @@ export const PRICE_CARDS = [
   { img: "/images/orig-altura-living.jpg", title: "Studio Apartment", size: "400 – 442 SQ FT", price: "From AED 460,000", type: "Apartment", handover: "Q1 2029", priceAed: 460000, sizeSqft: 421 },
   { img: "/images/orig-altura-tower-2.jpg", title: "1 Bedroom Apartment", size: "752 SQ FT", price: "From AED 847,000", type: "Apartment", handover: "Q1 2029", priceAed: 847000, sizeSqft: 752 },
   { img: "/images/orig-cascada-living.jpg", title: "2 Bedroom Apartment", size: "1,109 SQ FT", price: "From AED 1,220,000", type: "Apartment", handover: "Q1 2029", priceAed: 1220000, sizeSqft: 1109 },
-  { img: "/images/orig-cascada-bedroom.jpg", title: "3 Bedroom Apartment", size: "1,539 SQ FT", price: "From AED 1,655,000", type: "Apartment", handover: "Q4 2028 – Q1 2029", priceAed: 1655000, sizeSqft: 1539 },
+  { img: "/images/orig-cascada-bedroom.jpg", title: "3 Bedroom Apartment", size: "1,539 SQ FT", price: "From AED 1,655,000", type: "Apartment", handover: "Q4 2028", priceAed: 1655000, sizeSqft: 1539 },
   { img: "/images/orig-rayhan-th-3br.jpg", title: "3 Bedroom Townhouse", size: "1,862 SQ FT", price: "From AED 2,691,000", type: "Townhouse", handover: "Q4 2028", priceAed: 2691000, sizeSqft: 1862 },
   { img: "/images/orig-waada-park-stream.jpg", title: "4 Bedroom Townhouse", size: "2,605 SQ FT", price: "From AED 3,063,000", type: "Townhouse", handover: "Q4 2028", priceAed: 3063000, sizeSqft: 2605 },
   { img: "/images/orig-raima-villa-4br.jpg", title: "4 Bedroom Villa", size: "3,606 SQ FT", price: "From AED 3,900,000", type: "Villa", handover: "Q4 2028", priceAed: 3900000, sizeSqft: 3606 },
@@ -170,45 +197,48 @@ export const LISTING_ANALYTICS = {
 /* Waada districts, as shown on the home page's Interactive Map and the
    Community page's map section. */
 export const DISTRICTS = [
-  { name: "Altura", desc: "Signature Residential Towers" },
-  { name: "Cascada", desc: "Terraced Sky Residences" },
-  { name: "Rayhan", desc: "Townhome District" },
-  { name: "Raiha", desc: "4 & 6 Bedroom Villas" },
+  { name: "Altura", desc: "Signature Residential Towers", href: "/project/altura" },
+  { name: "Cascada", desc: "Terraced Sky Residences", href: "/project/cascada" },
+  { name: "Rayhan", desc: "Townhome District", href: "/project/rayhan" },
+  { name: "Raima", desc: "4 Bedroom Semi-Detached Villas", href: "/project/raima" },
+  { name: "Raiha", desc: "4 & 6 Bedroom Villas", href: "/project/raiha" },
 ];
 
 /* The real Waada 70/30 payment plan (verified 18 Nov 2026): 10% booking,
    55% during construction, 5% on handover, 30% post-handover over 2 years.
    Same 4 stages as the home page's Payment Plan section. */
 export const PAYMENT_PLAN_7030 = [
-  { dot: "bg-gold", title: "On booking", sub: "10% down payment · 10% paid", pct: "10 %", pill: "bg-gold text-white", tag: "On Booking" },
-  { dot: "bg-ink", title: "During construction", sub: "Paid in stages · 65% paid before handover", pct: "55 %", pill: "bg-ink text-white", tag: "During construction" },
-  { dot: "bg-stone-400", title: "On handover", sub: "When you receive the keys · 70% paid", pct: "5 %", pill: "bg-stone-400 text-white", tag: "On Handover" },
-  { dot: "bg-gold-dark", title: "Post-handover · 2 years", sub: "30% over 2 years after completion · 100% paid", pct: "30 %", pill: "bg-gold-dark text-white", tag: "Post-Handover" },
+  { dot: "bg-gold", title: "On Booking", sub: "10% Down payment", pct: "10 %", pill: "bg-gold text-white", tag: "" },
+  { dot: "bg-ink", title: "During Construction", sub: "60% During construction", pct: "60 %", pill: "bg-ink text-white", tag: "" },
+  { dot: "bg-stone-400", title: "On Handover", sub: "30% On handover", pct: "30 %", pill: "bg-stone-400 text-white", tag: "" },
 ];
 
 /* Where each Projects dropdown item goes — every item opens its detail
    page (Babar, 18 Nov 2026). Waada master community → /community. */
 export const PROJECT_DETAIL_URL: Record<string, string> = {
-  waada: "/community",
-  altura: "/properties/altura",
-  cascada: "/properties/cascada",
-  rayhan: "/properties/rayhan",
-  raima: "/properties/raima",
-  raiha: "/properties/raiha",
-  phase2: "/properties/phase-2",
+  "dubai-south-community": "/dubai-south-community",
+  "waada-project": "/project/waada",
+  altura: "/project/altura",
+  "altura-2": "/project/altura-2",
+  cascada: "/project/cascada",
+  "cascada-2": "/project/cascada-2",
+  rayhan: "/project/rayhan",
+  raima: "/project/raima",
+  raiha: "/project/raiha",
+  phase2: "/project/phase-2",
 };
 
 /* Community page sale cards: which detail page each PRICE_CARDS index
    opens (View Project). Indexes match PRICE_CARDS order. */
 export const CARD_DETAIL_URL = [
-  "/properties/altura",
-  "/properties/altura",
-  "/properties/altura",
-  "/properties/cascada",
-  "/properties/rayhan",
-  "/properties/rayhan",
-  "/properties/raima",
-  "/properties/raiha",
+  "/project/altura",
+  "/project/altura",
+  "/project/altura",
+  "/project/cascada",
+  "/project/rayhan",
+  "/project/rayhan",
+  "/project/raima",
+  "/project/raiha",
 ];
 
 /* Which Waada project each PRICE_CARDS index belongs to (same order).
@@ -240,7 +270,7 @@ export const PROJECT_FROM_PRICE: Record<string, number> = {
    the PDF's title was "Altura 2 Dubai South" (unverified), its facts said
    "Villa" and "Handover Q4 2026", its size range was 401–1,289 sq ft, and
    it showed two different payment plans (10/50/40 and 20/40/40). Real:
-   Altura is apartment towers (Studio–2 BR, 400–1,109 sq ft, handover
+   Altura is apartment towers (Studio–2 BR, 400–1277 sq ft, handover
    Q1 2029) on the verified 70/30 plan. Its hero/thumbs are Altura's own
    official renders; the PDF's hero was a villa render. */
 export const PROPERTY_DETAILS: Record<
@@ -248,6 +278,8 @@ export const PROPERTY_DETAILS: Record<
   {
     slug: string;
     name: string;
+    shortName?: string;
+    paymentPlanTitle?: string;
     location: string;
     status: string;
     beds: string;
@@ -260,41 +292,270 @@ export const PROPERTY_DETAILS: Record<
     overview: string;
     features: string[];
     featuresImg: string;
-    floorPlans: { name: string; img: string; size: string; price: string }[];
+    floorPlans: { name: string; type?: string; img: string; size: string; price: string; href?: string }[];
     paymentPlan?: "7030" | "soon";
+    paymentStages?: typeof PAYMENT_PLAN_7030;
+    amenities?: { name: string; icon: string }[];
+    faqs?: { q: string; a: string }[];
   }
 > = {
+  waada: {
+    slug: "waada",
+    name: "Waada",
+    shortName: "Waada",
+    paymentPlanTitle: "BT Properties Waada",
+    location: "Waada, Dubai South · by BT Properties",
+    status: "OFF-PLAN",
+    beds: "Studio-6 Beds",
+    size: "400-4,564 sq ft",
+    type: "Apartments, Townhouses and Villas",
+    handover: "Q4 2028",
+    from: "From AED 500,000",
+    hero: "/BT/waada/23.jpg",
+    gallery: [
+      { img: "/BT/waada/83.jpg", alt: "Waada community pool and twilight lounge" },
+      { img: "/BT/waada/95.jpg", alt: "Waada residential towers and courtyard pools" },
+      { img: "/BT/waada/106.jpg", alt: "Waada modern townhouses" },
+      { img: "/BT/waada/117.jpg", alt: "Waada luxury villas" },
+    ],
+    overview:
+      "Waada by BT Properties is a master-planned community in Dubai South, offering apartments, townhouses and standalone villas in one connected neighbourhood. One of the most talked-about new launches Dubai South has seen, Waada is off-plan from AED 500,000, with handover in Q4 2028.",
+    features: [
+      "Integrated Master Community in Dubai South",
+      "Apartments, Townhouses and Standalone Villas",
+      "Over 10 km of Walking, Cycling and Jogging Trails",
+      "Landscaped Parks and Open Green Spaces",
+      "Schools, Healthcare, Retail and Mosques Within the Community",
+      "Close to Al Maktoum International Airport and Expo City Dubai",
+      "Flexible Post-Handover Payment Plan",
+    ],
+    featuresImg: "/BT/waada/37.jpg",
+    paymentStages: [
+      { dot: "bg-gold", title: "On Booking", sub: "10% Down payment", pct: "10 %", pill: "bg-gold text-white", tag: "" },
+      { dot: "bg-ink", title: "During Construction", sub: "55% During construction", pct: "55 %", pill: "bg-ink text-white", tag: "" },
+      { dot: "bg-bark", title: "On Handover", sub: "5% On handover", pct: "5 %", pill: "bg-bark text-white", tag: "" },
+      { dot: "bg-stone-400", title: "Post-Handover", sub: "30% Post-handover over 24 months", pct: "30 %", pill: "bg-stone-400 text-white", tag: "" },
+    ],
+    amenities: [
+      { name: "Swimming pools, infinity pools and kids’ pools", icon: "pool" },
+      { name: "Gymnasiums and fitness centers", icon: "fitness" },
+      { name: "Yoga and meditation areas", icon: "yoga" },
+      { name: "Sports courts and running tracks", icon: "sports" },
+      { name: "Jogging and cycling trails", icon: "cycling" },
+      { name: "Landscaped gardens and parks", icon: "gardens" },
+      { name: "Children’s play areas and kids’ parks", icon: "play" },
+      { name: "Amphitheatre and community hall", icon: "cultural" },
+      { name: "Restaurants, cafes and retail outlets", icon: "restaurant" },
+      { name: "Supermarket and shopping areas", icon: "retail" },
+      { name: "Health care center", icon: "hospital" },
+      { name: "Schools and day care", icon: "school" },
+      { name: "Mosques and religious places", icon: "mosque" },
+      { name: "24/7 security and ample parking", icon: "security" },
+    ],
+    floorPlans: [
+      { name: "Studio, 1, 2 and 3 Beds", type: "Apartments", img: "/BT/waada/109.jpg", size: "400-2,325 sq ft", price: "From AED 500K" },
+      { name: "3 and 4 Beds", type: "Townhouses", img: "/BT/waada/107.jpg", size: "1,882-2,605 sq ft", price: "Update soon" },
+      { name: "6 Beds (Standalone)", type: "Villas", img: "/BT/waada/116.jpg", size: "4,564 sq ft", price: "Update soon" },
+    ],
+    faqs: [
+      {
+        q: "What is Waada Dubai South price?",
+        a: "The Waada Dubai South price starts from AED 500,000 for apartments. Townhouse and villa prices: Update soon.",
+      },
+      {
+        q: "What is BT Properties Waada payment plan?",
+        a: "The BT Properties Waada payment plan is 10% on booking, 55% during construction, 5% on handover and 30% post-handover over 24 months. A 4% government fee applies separately. Confirm in writing which plan applies to your unit.",
+      },
+      {
+        q: "What are Waada floor plans?",
+        a: "Waada floor plans include studio to 3-bedroom apartments of 400-2,325 sq ft, 3 and 4-bedroom townhouses of 1,882-2,605 sq ft, and 6-bedroom villas of around 4,564 sq ft.",
+      },
+      {
+        q: "What is Waada handover date?",
+        a: "Waada handover date is Q4 2028. Exact completion date: Update soon.",
+      },
+      {
+        q: "Where is Waada located?",
+        a: "Waada is located in Dubai South, next to the Expo City Dubai legacy site and close to Al Maktoum International Airport.",
+      },
+      {
+        q: "What types of homes are available at Waada?",
+        a: "Waada offers studio, 1, 2 and 3-bedroom apartments, 3 and 4-bedroom townhouses, and 6-bedroom standalone villas.",
+      },
+      {
+        q: "Are there Waada townhouses in Dubai South?",
+        a: "Yes, Waada has 3 and 4-bedroom townhouses in Dubai South, sized 1,882 to 2,605 sq ft. Rayhan 1 is the townhouse cluster within the Waada master community.",
+      },
+      {
+        q: "Is Waada one of the new launches in Dubai South?",
+        a: "Yes, Waada is a BT Properties new launch in Dubai South. Phase 1 sold out within the first week of launch.",
+      },
+      {
+        q: "Is Waada an off-plan project?",
+        a: "Yes, Waada is a Dubai South off-plan master community, with handover in Q4 2028.",
+      },
+      {
+        q: "Who is developing Waada?",
+        a: "BT Properties, also listed as BT Holdings, is the developer of Waada.",
+      },
+    ],
+  },
   altura: {
     slug: "altura",
     name: "Altura at Waada",
     location: "Waada, Dubai South · by BT Properties",
     status: "OFF-PLAN",
     beds: "Studio–2 Beds",
-    size: "400–1,109 sq ft",
+    size: "400–1277 sq ft",
     type: "Apartment",
     handover: "Q1 2029",
     from: "From AED 460,000",
-    hero: "/images/orig-altura-tower-2.jpg",
+    hero: "/BT/Altura/original (2).webp",
     gallery: [
-      { img: "/images/orig-altura-living.jpg", alt: "Altura apartment living room" },
-      { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada" },
-      { img: "/images/orig-altura-kitchen.jpg", alt: "Altura apartment kitchen" },
-      { img: "/images/orig-altura-lobby.jpg", alt: "Altura lobby" },
+      { img: "/BT/Altura/original (1).webp", alt: "Altura signature residential towers at golden hour" },
+      { img: "/BT/Altura/original (10).webp", alt: "Altura luxury lobby and concierge reception" },
+      { img: "/BT/Altura/original (7).webp", alt: "Landscaped parks and green trails at Waada" },
+      { img: "/BT/Altura/original (6).webp", alt: "Aerial view of Altura within Waada Dubai South" },
     ],
     overview:
-      "BT Dubai South is the new master community that's quickly becoming the favourite option for buyers looking for great value and a family-friendly community. Developed by Bahria at is a self-sufficient community with a vast range of lifestyle amenities, educational options, healthcare services, and retail outlets.",
+      "Altura at Waada offers modern studio to 2-bedroom apartments in a self-sufficient Dubai South community, with schools, healthcare, retail and green spaces on your doorstep. Off-plan from AED 460,000, with handover in Q1 2029. ",
     features: [
-      "Modern architectural design",
-      "Spacious living & dining areas",
-      "Private terrace and balcony",
-      "Family friendly community",
-      "Access to pools, parks and clubhouse",
+      "Signature Tower Design",
+      "Flexible Layouts",
+      "Private Terrace & Balcony",
+      "Flexible Payment Plan",
+      "Self-Sufficient Community",
     ],
-    featuresImg: "/images/orig-altura-tower-3.jpg",
+    featuresImg: "/BT/Altura/original (9).webp",
     floorPlans: [
-      { name: "Studio Apartment", img: "/images/orig-altura-living.jpg", size: "400–442 sq ft", price: "From AED 460,000" },
-      { name: "1 Bedroom Apartment", img: "/images/orig-bedroom-master.jpg", size: "752 sq ft", price: "From AED 847,000" },
-      { name: "2 Bedroom Apartment", img: "/images/orig-altura-kitchen.jpg", size: "1,109 sq ft", price: "From AED 1,220,000" },
+      { name: "Studio Apartment", img: "/Floor plan images (2)/Altura floor plan/Studio.png", size: "400–442 sq ft", price: "From AED 460,000" },
+      { name: "1 BR Waada Altura - Hot Offer", img: "/Floor plan images (2)/Altura floor plan/1 bedroom.png", size: "from 750 sq.ft", price: "From AED 1,050,000", href: "/properties/waada-altura-1br-hot-offer" },
+      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Altura floor plan/2 bedroom.png", size: "1130–1277 sq ft", price: "From AED 1.2M" },
+    ],
+    faqs: [
+      {
+        q: "What is Altura at Waada price?",
+        a: "Altura at Waada price starts from AED 460,000. lists a price range of AED 460,000 to AED 1,244,000. Separate starting prices for 1-bedroom and 2-bedroom apartments are not listed on the page, so they should be confirmed in writing.",
+      },
+      {
+        q: "What is Altura at Waada payment plan?",
+        a: "The Altura at Waada payment plan on is 10% on booking, 60% during construction and 30% on handover. A 4% government fee applies separately. This differs from the developer’s project page plan of 10% booking, 55% during construction, 5% on handover and 30% post-handover over 2 years, so confirm in writing which plan applies.",
+      },
+      {
+        q: "What are Altura at Waada floor plans?",
+        a: "Altura at Waada floor plans include a studio apartment of 400-442 sq ft, a 1-bedroom apartment of 744-757 sq ft, and a 2-bedroom apartment of 1,130-1,277 sq ft.",
+      },
+      {
+        q: "What is Altura at Waada handover date?",
+        a: "Altura at Waada handover date is April 2029, with expected completion on 12 April 2029. Altura at Waada is an off-plan project.",
+      },
+      {
+        q: "Where is Altura at Waada located?",
+        a: "Altura at Waada is located in Waada, Dubai South, in the Waada by Bahria Town master community.",
+      },
+      {
+        q: "What types of apartments are available at Altura at Waada?",
+        a: "Altura at Waada offers studio, 1-bedroom and 2-bedroom apartments, sized 400 to 1,277 sq ft.",
+      },
+      {
+        q: "Is Altura at Waada an off-plan project?",
+        a: "Yes, Altura at Waada is an off-plan apartment project in Waada, Dubai South, with handover in April 2029.",
+      },
+      {
+        q: "Who is developing Altura at Waada?",
+        a: "lists BT Holdings as the developer of Altura at Waada. The project is also searched as Altura by BT Properties.",
+      },
+    ],
+  },
+  "altura-2": {
+    slug: "altura-2",
+    name: "Altura 2 at Waada",
+    shortName: "Altura 2",
+    location: "Waada, Dubai South · by BT Properties",
+    status: "OFF-PLAN",
+    beds: "Studio-2 Beds",
+    size: "745-1,252 sq ft",
+    type: "Apartment",
+    handover: "Q1 2029",
+    from: "From AED 899,000",
+    hero: "/BT/altura 2/original (12).webp",
+    gallery: [
+      { img: "/BT/altura 2/original (1).webp", alt: "Altura 2 geometric residential towers" },
+      { img: "/BT/altura 2/original (3).webp", alt: "Altura 2 apartment living and dining room" },
+      { img: "/BT/altura 2/original (2).webp", alt: "Altura 2 luxury lobby and reception" },
+      { img: "/BT/altura 2/original.webp", alt: "Altura 2 aerial community view in Waada" },
+    ],
+    overview:
+      "Altura 2 at Waada offers modern studio, 1 and 2-bedroom apartments in the second phase of the Altura development, within the master-planned Waada Dubai South community. Off-plan from AED 899,000, with handover in Q1 2029.",
+    features: [
+      "Clean Geometric Tower Design",
+      "Studio, 1 and 2 Bedroom Layouts",
+      "Large Windows with Natural Light",
+      "Balconies and Open Views",
+      "Flexible Post-Handover Payment Plan",
+      "Walkable, Green Master Community",
+      "Second Phase of Altura",
+    ],
+    featuresImg: "/BT/altura 2/original (1).webp",
+    paymentStages: [
+      { dot: "bg-gold", title: "On Booking", sub: "10% Down payment on booking", pct: "10 %", pill: "bg-gold text-white", tag: "" },
+      { dot: "bg-ink", title: "During Construction", sub: "60% During construction", pct: "60 %", pill: "bg-ink text-white", tag: "" },
+      { dot: "bg-stone-400", title: "Post-Handover", sub: "30% Post-handover over 24 months", pct: "30 %", pill: "bg-stone-400 text-white", tag: "" },
+    ],
+    amenities: [
+      { name: "Swimming pool and infinity pool", icon: "pool" },
+      { name: "Kids’ pool and kids’ play area", icon: "water-play" },
+      { name: "Gymnasium and fitness center", icon: "fitness" },
+      { name: "Spa and sauna", icon: "spa" },
+      { name: "Yoga court", icon: "yoga" },
+      { name: "Sports court", icon: "sports" },
+      { name: "Jogging and cycling trails", icon: "trails" },
+      { name: "Landscaped garden", icon: "gardens" },
+      { name: "Multi-purpose lounge and club house", icon: "lounge" },
+      { name: "Supermarket and retail outlets", icon: "retail" },
+      { name: "Restaurants and dining outlets", icon: "restaurant" },
+      { name: "Health care center", icon: "hospital" },
+      { name: "Indoor parking", icon: "parking" },
+      { name: "24/7 security and power backup", icon: "security" },
+    ],
+    floorPlans: [
+      { name: "Studio Apartment", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "Update soon", price: "Update soon" },
+      { name: "1 Bedroom Apartment", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "From 745 sq ft", price: "Update soon" },
+      { name: "2 Bedroom Apartment", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "Up to 1,252 sq ft", price: "Update soon" },
+    ],
+    faqs: [
+      {
+        q: "What is Altura 2 at Dubai South price?",
+        a: "The Altura 2 at Dubai South price starts from AED 899,000. Separate starting prices for studio, 1-bedroom and 2-bedroom apartments: Update soon.",
+      },
+      {
+        q: "What is Altura 2 at Dubai South payment plan?",
+        a: "The Altura 2 at Dubai South payment plan is 10% on booking, 60% during construction and 30% post-handover over 24 months. A 4% government fee applies separately. Confirm in writing which plan applies to your unit.",
+      },
+      {
+        q: "What are Altura 2 at Dubai South floor plans?",
+        a: "Altura 2 at Dubai South floor plans include studio, 1-bedroom and 2-bedroom apartments, sized from 745 sq ft to 1,252 sq ft. Detailed layouts are available on request.",
+      },
+      {
+        q: "What is Altura 2 at Dubai South handover date?",
+        a: "The Altura 2 at Dubai South handover date is Q1 2029. Exact completion date: Update soon.",
+      },
+      {
+        q: "Where is Altura 2 at Waada located?",
+        a: "Altura 2 at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community.",
+      },
+      {
+        q: "What types of apartments are available at Altura 2 at Waada?",
+        a: "Altura 2 at Waada offers studio, 1-bedroom and 2-bedroom apartments. Buyers looking for a 1 bedroom apartment Dubai South or a 2 bedroom apartment Dubai South will find both options in this project.",
+      },
+      {
+        q: "Is Altura 2 at Waada an off-plan project?",
+        a: "Yes, Altura 2 at Waada is an off-plan apartment project in Waada Dubai South, with handover in Q1 2029.",
+      },
+      {
+        q: "Who is developing Altura 2 at Waada?",
+        a: "BT Holdings is the developer of Altura 2 at Waada. The project is also searched as Altura 2 by BT Properties.",
+      },
     ],
   },
   cascada: {
@@ -302,126 +563,443 @@ export const PROPERTY_DETAILS: Record<
     name: "Cascada at Waada",
     location: "Waada, Dubai South · by BT Properties",
     status: "OFF-PLAN",
-    beds: "1–3 Beds",
-    size: "752–1,539 sq ft",
+    beds: "1-3 Beds",
+    size: "760-2,812 sq ft",
     type: "Apartment",
-    handover: "Q4 2028 – Q1 2029",
-    from: "From AED 1,088,000",
-    hero: "/images/orig-cascada-exterior-3.jpg",
+    handover: "Q4 2028",
+    from: "From AED 872,000",
+    hero: "/BT/Cascada/original (13).webp",
     gallery: [
-      { img: "/images/orig-cascada-living.jpg", alt: "Cascada apartment living room" },
-      { img: "/images/orig-cascada-bedroom.jpg", alt: "Cascada bedroom" },
-      { img: "/images/orig-cascada-dining.jpg", alt: "Cascada dining area" },
-      { img: "/images/orig-cascada-kitchen.jpg", alt: "Cascada kitchen" },
+      { img: "/BT/Cascada/original (1).webp", alt: "Cascada apartment living and dining room" },
+      { img: "/BT/Cascada/original (5).webp", alt: "Cascada luxury bedroom suite" },
+      { img: "/BT/Cascada/original (2).webp", alt: "Cascada terraced towers and pool courtyard" },
+      { img: "/BT/Cascada/original.webp", alt: "Aerial view of Cascada within Waada" },
     ],
     overview:
-      "BT Dubai South is the new master community that's quickly becoming the favourite option for buyers looking for great value and a family-friendly community. Developed by Bahria at is a self-sufficient community with a vast range of lifestyle amenities, educational options, healthcare services, and retail outlets.",
+      "Cascada at Waada offers modern 1 to 3-bedroom apartments in a 16-floor mid-rise tower with cascading architecture, in the master-planned Waada Dubai South community. Off-plan from AED 872,000, with handover in Q4 2028.",
     features: [
-      "Terraced sky residences",
-      "Dancing fountain in the inner yard",
-      "Adult & kids' pools",
-      "Fitness centre & outdoor lounge",
-      "Lawn with cabanas",
+      "Cascading Tower Design",
+      "16-Floor Mid-Rise Building",
+      "Floor-to-Ceiling Windows",
+      "Smart Home Technology",
+      "Resort-Style Pools and Cabanas",
+      "Flexible Payment Plan",
+      "Freehold Ownership",
     ],
-    featuresImg: "/images/orig-cascada-fountain.jpg",
+    featuresImg: "/BT/Cascada/original (4).webp",
+    amenities: [
+      { name: "Leisure pool and kids’ pool", icon: "pool" },
+      { name: "Outdoor lounge and cabanas", icon: "lounge" },
+      { name: "Landscaped walkways and recreational lawns", icon: "gardens" },
+      { name: "State-of-the-art fitness center", icon: "fitness" },
+      { name: "Yoga and meditation areas", icon: "yoga" },
+      { name: "Children’s play zones", icon: "play" },
+      { name: "Multi-purpose community room", icon: "cultural" },
+      { name: "BBQ and picnic areas", icon: "bbq" },
+      { name: "24/7 security and concierge services", icon: "security" },
+      { name: "Smart parking", icon: "parking" },
+      { name: "Retail outlets and community cafes", icon: "retail" },
+    ],
     floorPlans: [
-      { name: "1 Bedroom Apartment", img: "/images/orig-cascada-bedroom.jpg", size: "752 sq ft", price: "From AED 1,088,000" },
-      { name: "2 Bedroom Apartment", img: "/images/orig-cascada-living.jpg", size: "1,109 sq ft", price: "From AED 1,220,000" },
-      { name: "3 Bedroom Apartment", img: "/images/orig-cascada-dining.jpg", size: "1,539 sq ft", price: "From AED 1,655,000" },
+      { name: "1 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 1/1 bedroom .png", size: "760 sq ft", price: "872K AED" },
+      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 1/2 bedroom.png", size: "1,084-1,753 sq ft", price: "1.2M AED" },
+      { name: "3 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 1/3 bedroom.png", size: "1,534-2,812 sq ft", price: "1.7M AED" },
+    ],
+    faqs: [
+      {
+        q: "What is Cascada at Dubai South price?",
+        a: "The Cascada at Dubai South price starts from AED 872,000 for a 1-bedroom apartment. 2-bedroom apartments start from AED 1.2M and 3-bedroom apartments from AED 1.7M.",
+      },
+      {
+        q: "What is Cascada at Dubai South payment plan?",
+        a: "The Cascada at Dubai South payment plan is 10% on booking, 60% during construction and 30% on handover. A 4% government fee applies separately. Confirm in writing which plan applies to your unit.",
+      },
+      {
+        q: "What are Cascada at Dubai South floor plans?",
+        a: "Cascada at Dubai South floor plans include a 1-bedroom apartment of 760 sq ft, 2-bedroom apartments of 1,084-1,753 sq ft, and 3-bedroom apartments of 1,534-2,812 sq ft.",
+      },
+      {
+        q: "What is Cascada at Dubai South handover date?",
+        a: "The Cascada at Dubai South handover date is Q4 2028, with expected completion on 31 October 2028. Cascada at Waada is an off-plan project.",
+      },
+      {
+        q: "Where is Cascada at Waada located?",
+        a: "Cascada at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community.",
+      },
+      {
+        q: "What types of apartments are available at Cascada at Waada?",
+        a: "Cascada at Waada offers 1-bedroom, 2-bedroom and 3-bedroom apartments, sized 760 to 2,812 sq ft. Buyers looking for a 1 bedroom apartment Dubai South or a 2 bedroom apartment Dubai South will find both options in this project.",
+      },
+      {
+        q: "Is Cascada at Waada an off-plan project?",
+        a: "Yes, Cascada at Waada is an off-plan apartment project in Waada Dubai South, with handover in Q4 2028.",
+      },
+      {
+        q: "Is Cascada at Waada freehold?",
+        a: "Yes, Cascada at Waada is freehold, so local and international buyers can own their units outright.",
+      },
+      {
+        q: "Who is developing Cascada at Waada?",
+        a: "BT Holdings is the developer of Cascada at Waada. The project is also searched as Cascada by BT Properties.",
+      },
+    ],
+  },
+  "cascada-2": {
+    slug: "cascada-2",
+    name: "Cascada 2 at Waada",
+    shortName: "Cascada 2",
+    location: "Waada, Dubai South · by BT Properties",
+    status: "OFF-PLAN",
+    beds: "1-3 Beds",
+    size: "760-2,813 sq ft",
+    type: "Apartment",
+    handover: "Q4 2028",
+    from: "From AED 872,000",
+    hero: "/BT/Cascada/original (4).webp",
+    gallery: [
+      { img: "/BT/Cascada/original (3).webp", alt: "Cascada 2 resort pools and landscaped courtyard" },
+      { img: "/BT/Cascada/original (1).webp", alt: "Cascada 2 apartment living and dining room" },
+      { img: "/BT/Cascada/original (5).webp", alt: "Cascada 2 luxury bedroom suite" },
+      { img: "/BT/Cascada/original (13).webp", alt: "Cascada 2 sunset tower facade" },
+    ],
+    overview:
+      "Cascada 2 at Waada offers modern 1 to 3-bedroom apartments in the master-planned Waada Dubai South community, by BT Holdings. Off-plan from AED 872,000, with handover in Q4 2028.",
+    features: [
+      "1, 2 and 3 Bedroom Layouts",
+      "Contemporary Floor Plans with Premium Fixtures",
+      "Landscaped Parks and Play Areas",
+      "Retail and Commercial Zone Near the Entrance",
+      "Flexible Post-Handover Payment Plan",
+      "Gated Entrances and Modern Security",
+      "Second Phase of Cascada",
+    ],
+    featuresImg: "/BT/Cascada/original (2).webp",
+    paymentStages: [
+      { dot: "bg-gold", title: "On Booking", sub: "10% Down payment on booking", pct: "10 %", pill: "bg-gold text-white", tag: "" },
+      { dot: "bg-ink", title: "During Construction", sub: "60% During construction", pct: "60 %", pill: "bg-ink text-white", tag: "" },
+      { dot: "bg-stone-400", title: "Post-Handover", sub: "30% Post-handover over 24 months", pct: "30 %", pill: "bg-stone-400 text-white", tag: "" },
+    ],
+    amenities: [
+      { name: "Swimming pool and infinity pool", icon: "pool" },
+      { name: "Kids’ pool and kids’ play area", icon: "water-play" },
+      { name: "Gymnasium and fitness center", icon: "fitness" },
+      { name: "Spa and sauna", icon: "spa" },
+      { name: "Yoga court", icon: "yoga" },
+      { name: "Sports court", icon: "sports" },
+      { name: "Jogging and cycling trails", icon: "trails" },
+      { name: "Landscaped garden and parks", icon: "gardens" },
+      { name: "Multi-purpose lounge and club house", icon: "lounge" },
+      { name: "Supermarket and retail outlets", icon: "retail" },
+      { name: "Restaurants and dining outlets", icon: "restaurant" },
+      { name: "Health care center", icon: "hospital" },
+      { name: "Indoor parking", icon: "parking" },
+      { name: "24/7 security and power backup", icon: "security" },
+    ],
+    floorPlans: [
+      { name: "1 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/1 bedroom.png", size: "From 760 sq ft", price: "From AED 872K" },
+      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/2 bedroom.png", size: "Update soon", price: "Update soon" },
+      { name: "3 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/3 bedroom.png", size: "Up to 2,813 sq ft", price: "Update soon" },
+    ],
+    faqs: [
+      {
+        q: "What is Cascada 2 at Dubai South price?",
+        a: "The Cascada 2 at Dubai South price starts from AED 872,000. Separate starting prices for 2-bedroom and 3-bedroom apartments: Update soon.",
+      },
+      {
+        q: "What is Cascada 2 at Dubai South payment plan?",
+        a: "The Cascada 2 at Dubai South payment plan is 10% on booking, 60% during construction and 30% post-handover over 24 months. A 4% government fee applies separately. Confirm in writing which plan applies to your unit.",
+      },
+      {
+        q: "What are Cascada 2 at Dubai South floor plans?",
+        a: "Cascada 2 at Dubai South floor plans include 1-bedroom, 2-bedroom and 3-bedroom apartments, sized from 760 sq ft to 2,813 sq ft. Detailed layouts are available on request.",
+      },
+      {
+        q: "What is Cascada 2 at Dubai South handover date?",
+        a: "The Cascada 2 at Dubai South handover date is Q4 2028. Exact completion date: Update soon.",
+      },
+      {
+        q: "Where is Cascada 2 at Waada located?",
+        a: "Cascada 2 at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community.",
+      },
+      {
+        q: "What types of apartments are available at Cascada 2 at Waada?",
+        a: "Cascada 2 at Waada offers 1-bedroom, 2-bedroom and 3-bedroom apartments. Buyers looking for a 1 bedroom apartment Dubai South or a 2 bedroom apartment Dubai South will find both options in this project.",
+      },
+      {
+        q: "Is Cascada 2 at Waada an off-plan project?",
+        a: "Yes, Cascada 2 at Waada is an off-plan apartment project in Waada Dubai South, currently under construction, with handover in Q4 2028.",
+      },
+      {
+        q: "Who is developing Cascada 2 at Waada?",
+        a: "BT Holdings is the developer of Cascada 2 at Waada. The project is also searched as Cascada 2 by BT Properties.",
+      },
     ],
   },
   rayhan: {
     slug: "rayhan",
     name: "Rayhan 1 at Waada",
+    shortName: "Rayhan 1",
     location: "Waada, Dubai South · by BT Properties",
     status: "OFF-PLAN",
-    beds: "3–4 Beds",
-    size: "1,862–2,605 sq ft",
+    beds: "3-4 Beds",
+    size: "2,731-2,943 sq ft",
     type: "Townhouse",
     handover: "Q4 2028",
-    from: "From AED 2,691,000",
-    hero: "/images/orig-waada-park-stream.jpg",
+    from: "From AED 2,700,000",
+    hero: "/BT/rayhan/original (6).webp",
     gallery: [
-      { img: "/images/orig-rayhan-th-3br.jpg", alt: "Rayhan 3 bedroom townhouse" },
-      { img: "/images/orig-rayhan-th-10.jpg", alt: "Rayhan townhouse living room" },
-      { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada" },
-      { img: "/images/orig-cascada-dining.jpg", alt: "Dining area at Waada" },
+      { img: "/BT/rayhan/original (5).webp", alt: "Rayhan 1 townhouse front facade" },
+      { img: "/BT/rayhan/original (3).webp", alt: "Rayhan 1 townhouse living and dining room" },
+      { img: "/BT/rayhan/original (4).webp", alt: "Rayhan 1 master bedroom with terrace" },
+      { img: "/BT/rayhan/original (1).webp", alt: "Rayhan 1 sunlit fitted kitchen" },
     ],
     overview:
-      "BT Dubai South is the new master community that's quickly becoming the favourite option for buyers looking for great value and a family-friendly community. Developed by Bahria at is a self-sufficient community with a vast range of lifestyle amenities, educational options, healthcare services, and retail outlets.",
+      "Rayhan 1 at Waada offers modern 3 and 4-bedroom townhouses in a family-focused cluster within the Waada Dubai South master community. Off-plan from AED 2,700,000, with handover in Q4 2028.",
     features: [
-      "Townhome district",
-      "Private garden and terrace",
-      "Water canal views",
-      "Family friendly community",
-      "Access to parks, lakes and clubhouse",
+      "3 and 4 Bedroom Townhouses",
+      "Maid’s Room Included",
+      "Mediterranean-Inspired Landscaping",
+      "End-of-Cluster 4 Bedroom Units",
+      "Private Outdoor Space",
+      "Flexible Payment Plan",
+      "Walking, Cycling and Jogging Networks",
     ],
-    featuresImg: "/images/orig-rayhan-th-3br.jpg",
+    featuresImg: "/BT/rayhan/original (7).webp",
+    amenities: [
+      { name: "Fully equipped gym", icon: "fitness" },
+      { name: "Swimming pool", icon: "pool" },
+      { name: "Safe children’s play areas", icon: "play" },
+      { name: "Pedestrian, cycling and jogging networks", icon: "cycling" },
+      { name: "Forest-inspired trails", icon: "trails" },
+      { name: "Landscaped open green spaces", icon: "gardens" },
+      { name: "School and nursery within the wider Waada community", icon: "school" },
+      { name: "Community cultural center within the wider Waada community", icon: "cultural" },
+    ],
     floorPlans: [
-      { name: "3 Bedroom Townhouse", img: "/images/orig-rayhan-th-3br.jpg", size: "1,862 sq ft", price: "From AED 2,691,000" },
-      { name: "4 Bedroom Townhouse", img: "/images/orig-waada-park-stream.jpg", size: "2,605 sq ft", price: "From AED 3,063,000" },
+      { name: "3 Bedroom Townhouse", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "2,731 sq ft", price: "From AED 2.7M" },
+      { name: "4 Bedroom Townhouse", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "2,934-2,943 sq ft", price: "Update soon" },
+    ],
+    faqs: [
+      {
+        q: "What is Rayhan 1 at Dubai South price?",
+        a: "The Rayhan 1 at Dubai South price starts from AED 2,700,000 for a 3-bedroom townhouse. 4-bedroom starting price: Update soon.",
+      },
+      {
+        q: "What is Rayhan 1 at Dubai South payment plan?",
+        a: "The Rayhan 1 at Dubai South payment plan is 10% on booking, 60% during construction and 30% on handover. A 4% government fee applies separately. Confirm in writing which plan applies to your unit.",
+      },
+      {
+        q: "What are Rayhan 1 at Dubai South floor plans?",
+        a: "Rayhan 1 at Dubai South floor plans include 3-bedroom townhouses of 2,731 sq ft and 4-bedroom townhouses of 2,934-2,943 sq ft.",
+      },
+      {
+        q: "What is Rayhan 1 at Dubai South handover date?",
+        a: "The Rayhan 1 at Dubai South handover date is Q4 2028. Exact completion date: Update soon.",
+      },
+      {
+        q: "Where is Rayhan 1 at Waada located?",
+        a: "Rayhan 1 at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community.",
+      },
+      {
+        q: "What types of townhouses are available at Rayhan 1 at Waada?",
+        a: "Rayhan 1 at Waada offers 3-bedroom and 4-bedroom townhouses. Buyers looking for a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South will find both options in this project.",
+      },
+      {
+        q: "Is Rayhan 1 at Waada an off-plan project?",
+        a: "Yes, Rayhan 1 at Waada is an off-plan townhouse project in Waada Dubai South, with handover in Q4 2028.",
+      },
+      {
+        q: "Who is developing Rayhan 1 at Waada?",
+        a: "BT Holdings is the developer of Rayhan 1 at Waada. The project is also searched as Rayhan 1 by BT Properties.",
+      },
     ],
   },
   raima: {
     slug: "raima",
     name: "Raima at Waada",
+    shortName: "Raima",
     location: "Waada, Dubai South · by BT Properties",
     status: "OFF-PLAN",
     beds: "4 Beds",
-    size: "3,606 sq ft",
+    size: "Update Soon",
     type: "Villa",
     handover: "Q4 2028",
-    from: "From AED 3,900,000",
-    hero: "/images/orig-raima-villa-4br.jpg",
+    from: "Ask for Price",
+    hero: "/BT/raima/1784016077_9297_raima-by-bt-properties-villas.jpg",
     gallery: [
-      { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada" },
-      { img: "/images/orig-cascada-bedroom.jpg", alt: "Bedroom at Waada" },
-      { img: "/images/orig-cascada-dining.jpg", alt: "Dining area at Waada" },
-      { img: "/images/orig-cascada-kitchen.jpg", alt: "Kitchen at Waada" },
+      { img: "/BT/raima/1784016077_7904_raima-by-bt-properties-villas-img1.jpg", alt: "Raima at Waada double-height living and dining room" },
+      { img: "/BT/raima/1784016077_6454_raima-by-bt-properties-villas-img2.jpg", alt: "Raima at Waada master bedroom with terrace" },
+      { img: "/BT/raima/1784016077_1371_raima-by-bt-properties-villas-img3.jpg", alt: "Raima at Waada modern fitted kitchen" },
+      { img: "/BT/raima/1784016077_4659_raima-by-bt-properties-villas-img4.jpg", alt: "Raima at Waada travertine bathroom" },
     ],
     overview:
-      "BT Dubai South is the new master community that's quickly becoming the favourite option for buyers looking for great value and a family-friendly community. Developed by Bahria at is a self-sufficient community with a vast range of lifestyle amenities, educational options, healthcare services, and retail outlets.",
+      "Raima at Waada offers semi-detached 4-bedroom villas in the master-planned Waada community of Dubai South, by BT Properties. Each villa comes with a private garden and terrace, with spacious living and dining areas designed for family life. Off-plan, with handover in Q4 2028. Ask for price.",
     features: [
-      "Semi-detached 4 bedroom villas",
-      "Private garden and terrace",
-      "Spacious living & dining areas",
-      "Family friendly community",
-      "Access to pools, parks and clubhouse",
+      "Semi-Detached 4 Bedroom Villas",
+      "Private Garden and Terrace",
+      "Spacious Living and Dining Areas",
+      "Family-Friendly Community",
+      "Access to Pools, Parks and Clubhouse",
+      "Flexible Post-Handover Payment Plan",
     ],
-    featuresImg: "/images/about-villa-dusk.jpg",
+    featuresImg: "/BT/raima/1784016077_5762_raima-by-bt-properties-villas-img5.jpg",
+    paymentStages: [
+      { dot: "bg-gold", title: "On Booking", sub: "10% Down payment on booking", pct: "10 %", pill: "bg-gold text-white", tag: "" },
+      { dot: "bg-ink", title: "During Construction", sub: "55% During construction", pct: "55 %", pill: "bg-ink text-white", tag: "" },
+      { dot: "bg-bark", title: "On Handover", sub: "5% On handover", pct: "5 %", pill: "bg-bark text-white", tag: "" },
+      { dot: "bg-stone-400", title: "Post-Handover", sub: "30% Post-handover over 2 years", pct: "30 %", pill: "bg-stone-400 text-white", tag: "" },
+    ],
+    amenities: [
+      { name: "International school", icon: "school" },
+      { name: "Nursery and kindergartens", icon: "nursery" },
+      { name: "Hospital", icon: "hospital" },
+      { name: "Community mosque", icon: "mosque" },
+      { name: "Retail centres", icon: "retail" },
+      { name: "5-star hotel", icon: "hotel" },
+      { name: "Cultural centre", icon: "cultural" },
+      { name: "Parks and linear parks", icon: "parks" },
+      { name: "Walking and cycling paths", icon: "cycling" },
+      { name: "Sports courts", icon: "sports" },
+      { name: "Eiffel Tower and fountain", icon: "eiffel" },
+      { name: "150,000+ m² of green space", icon: "green" },
+    ],
     floorPlans: [
-      { name: "4 Bedroom Villa", img: "/images/orig-raima-villa-4br.jpg", size: "3,606 sq ft", price: "From AED 3,900,000" },
+      {
+        name: "4 Bed",
+        type: "Villa",
+        img: "/Blurred L-Shaped Apartment Floor Plan.png",
+        size: "3,606 sq ft",
+        price: "Ask for Price",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is Raima at Waada price?",
+        a: "Contact the sales team for the latest price and availability.",
+      },
+      {
+        q: "What is Raima at Waada payment plan?",
+        a: "The Raima at Waada payment plan is 10% on booking, 55% during construction, 5% on handover and 30% post-handover over 2 years. A 4% DLD registration fee applies separately. Instalments can vary by release, so confirm in writing which plan applies to your unit.",
+      },
+      {
+        q: "What are Raima at Waada floor plans?",
+        a: "Raima at Waada floor plans include 4-bedroom semi-detached villas of 3,606 sq ft. Detailed layouts are available on request.",
+      },
+      {
+        q: "What is Raima at Waada handover date?",
+        a: "Raima at Waada handover date is Q4 2028. Exact completion date: Update soon.",
+      },
+      {
+        q: "Where is Raima at Waada located?",
+        a: "Raima at Waada is located in Waada, Dubai South, in the Waada by Bahria Town master community.",
+      },
+      {
+        q: "What types of villas are available at Raima at Waada?",
+        a: "Raima at Waada offers 4-bedroom semi-detached villas with a private garden and terrace. Buyers looking for a 4 bedroom villa Dubai South will find this option in the project.",
+      },
+      {
+        q: "Is Raima at Waada an off-plan project?",
+        a: "Yes, Raima at Waada is an off-plan villa project in Waada, Dubai South, with handover in Q4 2028.",
+      },
+      {
+        q: "Who is developing Raima at Waada?",
+        a: "BT Properties, also listed as BT Holdings, is the developer of Raima at Waada.",
+      },
     ],
   },
   raiha: {
     slug: "raiha",
-    name: "Raiha at Waada",
+    name: "Raiha Villas at Waada",
+    shortName: "Raiha",
     location: "Waada, Dubai South · by BT Properties",
     status: "OFF-PLAN",
-    beds: "6 Beds",
-    size: "4,564 sq ft",
+    beds: "4-6 Beds",
+    size: "3,638-5,053 sq ft",
     type: "Villa",
     handover: "Q4 2028",
-    from: "From AED 5,909,000",
-    hero: "/images/orig-raiha-villa-6br.jpg",
+    from: "From AED 3,900,000",
+    hero: "/BT/raiha villas/original (9).webp",
     gallery: [
-      { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada" },
-      { img: "/images/orig-cascada-bedroom.jpg", alt: "Bedroom at Waada" },
-      { img: "/images/orig-cascada-dining.jpg", alt: "Dining area at Waada" },
-      { img: "/images/orig-cascada-kitchen.jpg", alt: "Kitchen at Waada" },
+      { img: "/BT/raiha villas/original (2).webp", alt: "Raiha Villas overlooking landscaped gardens" },
+      { img: "/BT/raiha villas/original.webp", alt: "Double-height living and dining room at Raiha Villas" },
+      { img: "/BT/raiha villas/original (3).webp", alt: "Master bedroom with terrace at Raiha Villas" },
+      { img: "/BT/raiha villas/original (6).webp", alt: "Contemporary bedroom suite at Raiha Villas" },
     ],
     overview:
-      "BT Dubai South is the new master community that's quickly becoming the favourite option for buyers looking for great value and a family-friendly community. Developed by Bahria at is a self-sufficient community with a vast range of lifestyle amenities, educational options, healthcare services, and retail outlets.",
+      "Raiha Villas at Waada is an exclusive enclave of 4-bedroom villas in Dubai South, and the range also includes 6-bedroom standalone and semi-detached homes. Off-plan from AED 3,900,000, with handover in Q4 2028.",
     features: [
-      "Standalone 6 bedroom villas",
-      "Private garden and terrace",
-      "Spacious living & dining areas",
-      "Family friendly community",
-      "Access to pools, parks and clubhouse",
+      "Villa-only community in Waada",
+      "4 and 6 Bedroom Layouts",
+      "Standalone and Semi-Detached Options",
+      "Flexible Payment Plan",
+      "Near Waada Retail Centre, Central Park, School and Hospital",
+      "Freehold Ownership",
     ],
-    featuresImg: "/images/about-villa-front.jpg",
+    featuresImg: "/BT/raiha villas/original (5).webp",
+    amenities: [
+      { name: "Gym and fitness area", icon: "fitness" },
+      { name: "Basketball court", icon: "basketball" },
+      { name: "Football pitch", icon: "football" },
+      { name: "Jogging track", icon: "trails" },
+      { name: "Cycling track", icon: "cycling" },
+      { name: "Children’s pool", icon: "water-play" },
+      { name: "BBQ area", icon: "bbq" },
+      { name: "Entertainment room", icon: "lounge" },
+      { name: "Business center", icon: "business" },
+      { name: "Healthcare center", icon: "hospital" },
+      { name: "Mosque and school within the wider Waada community", icon: "mosque" },
+    ],
     floorPlans: [
-      { name: "6 Bedroom Villa", img: "/images/orig-raiha-villa-6br.jpg", size: "4,564 sq ft", price: "From AED 5,909,000" },
+      {
+        name: "4 Bedroom Villa",
+        img: "/Floor plan images (2)/Raiha/4 bedroom.png",
+        size: "From 3,638 sq ft (upper range: Update soon)",
+        price: "From AED 3.9M",
+      },
+      {
+        name: "6 Bedroom Villa",
+        img: "/Floor plan images (2)/Raiha/blurred_l-shaped_apartment_floor_plan_1024.png",
+        size: "Up to 5,053 sq ft",
+        price: "Update soon",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is Raiha at Dubai South price?",
+        a: "The Raiha at Dubai South price starts from AED 3,900,000 for a 4-bedroom villa. The 6-bedroom starting price should be confirmed in writing.",
+      },
+      {
+        q: "What is Raiha at Dubai South payment plan?",
+        a: "The Raiha at Dubai South payment plan is 10% on booking, 60% during construction and 30% on handover. A 4% government fee applies separately. Confirm in writing which plan applies to your unit.",
+      },
+      {
+        q: "What are Raiha at Dubai South floor plans?",
+        a: "Raiha at Dubai South floor plans include 4-bedroom villas from 3,638 sq ft and 6-bedroom villas of around 5,053 sq ft.",
+      },
+      {
+        q: "What is Raiha at Dubai South handover date?",
+        a: "The Raiha at Dubai South handover date is Q4 2028. Exact completion date: Update soon.",
+      },
+      {
+        q: "Where is Raiha Villas located?",
+        a: "Raiha Villas is located in Waada, Dubai South, in the Waada by Bahria Town master community.",
+      },
+      {
+        q: "What types of villas are available at Raiha Villas at Waada?",
+        a: "Raiha Villas at Waada offers 4-bedroom and 6-bedroom villas, in semi-detached and standalone layouts. Buyers looking for a 4 bedroom villa Dubai South or a 6 bedroom villa Dubai South will find both options in this project.",
+      },
+      {
+        q: "Is Raiha Villas an off-plan project?",
+        a: "Yes, Raiha Villas is an off-plan villa project in Waada, Dubai South, with handover in Q4 2028.",
+      },
+      {
+        q: "Is Raiha Villas freehold?",
+        a: "Yes, Raiha Villas is freehold, so local and international buyers can own their villas outright.",
+      },
+      {
+        q: "Who is developing Raiha Villas at Waada?",
+        a: "BT Holdings is the developer of Raiha Villas at Waada. The project is also searched as Raiha by BT Properties.",
+      },
     ],
   },
   "phase-2": {
@@ -434,12 +1012,12 @@ export const PROPERTY_DETAILS: Record<
     type: "",
     handover: "",
     from: "Announcing soon",
-    hero: "/images/orig-waada-aerial-masterplan.jpg",
+    hero: "/BT/waada/82.jpg",
     gallery: [
-      { img: "/images/orig-waada-community-pool.jpg", alt: "Waada community pool" },
-      { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada" },
-      { img: "/images/orig-cascada-bedroom.jpg", alt: "Bedroom at Waada" },
-      { img: "/images/orig-cascada-dining.jpg", alt: "Dining area at Waada" },
+      { img: "/BT/waada/118.jpg", alt: "Waada Phase 2 double-height living room" },
+      { img: "/BT/waada/127.jpg", alt: "Waada Phase 2 villa exterior" },
+      { img: "/BT/waada/128.jpg", alt: "Waada Phase 2 lounge and dining interior" },
+      { img: "/BT/waada/121.jpg", alt: "Waada Phase 2 master bedroom suite" },
     ],
     overview:
       "BT Dubai South is the new master community that's quickly becoming the favourite option for buyers looking for great value and a family-friendly community. Developed by Bahria at is a self-sufficient community with a vast range of lifestyle amenities, educational options, healthcare services, and retail outlets.",
@@ -450,7 +1028,7 @@ export const PROPERTY_DETAILS: Record<
       "Family friendly community",
       "Eiffel Tower & dancing fountain",
     ],
-    featuresImg: "/images/orig-waada-community-pool.jpg",
+    featuresImg: "/BT/waada/15.jpg",
     floorPlans: [],
     paymentPlan: "soon",
   },
