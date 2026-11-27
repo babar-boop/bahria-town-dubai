@@ -15,6 +15,7 @@ import Logo from "./Logo";
    ink-wordmark version. Default is the dark glass pill. */
 const PROPERTY_TYPES = [
   { label: "Properties", href: "/properties" },
+  { label: "Apartments", href: "/apartments" },
   { label: "Villas", href: "/villas" },
   { label: "Townhouses", href: "/townhouses" },
 ];

@@ -180,8 +180,7 @@ export default function PropertyDetailClient({
                 ))}
               </ul>
             )}
-            <p className="mt-6 text-[20px] font-semibold text-gold-dark">{p.from}</p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="#contact"
                 className="rounded-lg bg-gold px-6 py-3 text-[14px] font-semibold text-white shadow hover:bg-gold-dark"

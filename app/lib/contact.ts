@@ -1,13 +1,13 @@
 import { PROPERTY_DETAILS } from "../data";
 
-export const SITE_LIVE_ORIGIN = "https://bahria-town-dubai.vercel.app";
+export const SITE_LIVE_ORIGIN = "https://bahriatown-dubai.com";
 export const CONTACT_PHONE_DISPLAY = "+971 52 447 4422";
 export const CONTACT_PHONE_LOCAL = "52 447 4422";
 export const CONTACT_PHONE_TEL = "tel:+971524474422";
 export const CONTACT_WHATSAPP_NUMBER = "971524474422";
 
 /**
- * Always builds the live production URL (https://bahria-town-dubai.vercel.app<path>),
+ * Always builds the live production URL (https://bahriatown-dubai.com<path>),
  * never localhost or 127.0.0.1.
  */
 export function buildLivePageUrl(path?: string): string {

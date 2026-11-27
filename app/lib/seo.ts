@@ -14,7 +14,9 @@ export function buildPageMetadata({
 }): Metadata {
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = cleanPath === "/" ? SITE_LIVE_ORIGIN : `${SITE_LIVE_ORIGIN}${cleanPath}`;
-  const ogImageUrl = `${SITE_LIVE_ORIGIN}${encodeURI(image.startsWith("/") ? image : `/${image}`)}`;
+  const ogImageUrl = /^https?:\/\//i.test(image)
+    ? image
+    : `${SITE_LIVE_ORIGIN}${encodeURI(image.startsWith("/") ? image : `/${image}`)}`;
 
   return {
     title,
@@ -22,12 +24,12 @@ export function buildPageMetadata({
     robots: {
       index: true,
       follow: true,
+      "max-snippet": -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
       googleBot: {
         index: true,
         follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
       },
     },
     alternates: {

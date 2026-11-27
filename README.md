@@ -35,6 +35,44 @@ Viewing form, footer.
 
 ## Content & SEO Text Updates Log
 
+- **Removed Hero Sidebar Price (`p.from`) on Project Detail Pages**: Removed `<p ...>{p.from}</p>` (e.g. `From AED 500,000`) above the `Register Interest` / `Download Brochure` buttons in `app/project/[slug]/PropertyDetailClient.tsx`.
+
+- **Added `Apartments` to Navbar `Property Type` Dropdown**: Added `{ label: "Apartments", href: "/apartments" }` to `PROPERTY_TYPES` in `app/components/SiteHeader.tsx` (desktop & mobile menus).
+
+- **Added `Apartments` to Navbar `Property Type` Dropdown**: Added `{ label: "Apartments", href: "/apartments" }` to `PROPERTY_TYPES` in `app/components/SiteHeader.tsx` (desktop & mobile menus).
+
+- **Added Legacy SEO URL Redirects**: Added permanent redirects in `next.config.ts` for `/why-invest-in-dubai-bahria-town` → `/why-invest`, `/apartments-for-sale-in-bharia-town` → `/apartments`, `/townhouses-for-sale-in-bharia-town` → `/townhouses`, and `/villas-for-sale-in-bharia-town` → `/villas`.
+
+- **Global Twitter / X Card & Dynamic Cover Image Metadata**: Updated `app/lib/seo.ts` (supporting external cover URLs and aligning `robots`/`googlebot` tags), `app/blog/[slug]/page.tsx`, and `app/properties/waada-altura-1br-hot-offer/layout.tsx` to use `buildPageMetadata` so every page outputs dynamic `twitter:card` (`summary_large_image`), `twitter:title`, `twitter:description`, and `twitter:image`.
+
+- **Removed Phone Number from Global Footer**: Removed `+971 52 447 4422` (`CONTACT_PHONE_DISPLAY` / `CONTACT_PHONE_TEL`) from `app/components/SiteFooter.tsx`.
+
+- **Updated Townhouses & Villas Copy on Home Page**: Replaced the 4 bullet items under `Townhouses & villas in Bahria Town Dubai` in `app/page.tsx` with the Rayhan 1 & Raiha paragraph copy.
+
+- **Updated Home Page FAQs (`HOME_FAQS`)**: Replaced the Home page FAQs and `FaqSchema` in `app/page.tsx` with the 7 Waada-specific FAQs (escrow/Oqood safety, construction/handover, buying from abroad, payment plan, total cost/DLD fee, Golden Visa, resale before handover), keeping `FAQS` in `app/data.ts` unchanged for all other pages.
+
+- **Added `See more` Toggle to Al Maktoum Airport Section**: Updated `app/page.tsx` so the Al Maktoum International Airport block shows the first paragraph with a `See more` button that expands the remaining two paragraphs (and `See less` to collapse), and adjusted the heading sizing (`sm:text-[27px] text-balance`) so it wraps cleanly without an orphan line.
+
+- **Added `Construction Has Started: Your Money and Your Registration` Block**: Added the new heading and two-paragraph DLD escrow & Oqood registration block between `Raima Villas` and `Bahria Town Dubai project location` in `app/page.tsx`.
+
+- **Updated `Why Buyers Choose Waada in Dubai South` 5 Bullets**: Replaced the 5 uppercase bullet labels in `app/page.tsx` (`#why-invest`) with the 5 detailed freehold, DLD escrow, tax-free, post-handover, and Golden Visa bullets with clean sentence formatting.
+
+- **Updated Home `BT Properties in Dubai` Section Copy**: Replaced the two paragraphs in `#about` (`app/page.tsx`) with the new BT Properties / Waada / DLD escrow / Golden Visa copy and linked `"About page"` internally to `/about`.
+
+- **Updated Home Hero Paragraph**: Replaced the hero paragraph text in `app/page.tsx` with the new BT Properties / Waada Dubai South freehold copy (keeping the `See more` jump link intact).
+
+- **Added Geo, PWA & Googlebot Meta Tags**: Added `geo.region` (`AE-AZ`), `geo.placename` (`Dubai, UAE`), `mobile-web-app-capable` (`yes`), `apple-mobile-web-app-capable` (`yes`), and `<meta name="googlebot" content="index, follow">` in `app/layout.tsx`.
+
+- **Added Google Tag (`G-1STXSCW80Z`) & Homepage `@graph` Schema**: Added the Google Tag Manager / `gtag` script (`G-1STXSCW80Z`) to `<head>` in `app/layout.tsx`, and added the full `@graph` JSON-LD schema from `schema.html` exclusively on the Home page (`app/page.tsx`).
+
+- **Renamed `/project/phase-2` to `/project/waada-phase-2`**: Updated `PROPERTY_DETAILS` and `PROJECT_DETAIL_URL` in `app/data.ts`, metadata in `app/project/[slug]/page.tsx`, all sidebar/navigation links (`/apartments`, `/villas`, `/townhouses`, `ListingAlertsSidebar.tsx`, `StudioPropertyClient.tsx`), and added a permanent redirect `/project/phase-2` → `/project/waada-phase-2` in `next.config.ts`.
+
+- **Updated Global `robots` Meta Tag Directives**: Added `"max-snippet": -1`, `"max-video-preview": -1`, and `"max-image-preview": "large"` directly to `robots` in `app/layout.tsx` so `<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />` renders across all pages.
+
+- **Updated Global Live Domain to `https://bahriatown-dubai.com`**: Updated `SITE_LIVE_ORIGIN` in `app/lib/contact.ts` from `https://bahria-town-dubai.vercel.app` to `https://bahriatown-dubai.com` (updating canonical tags, `metadataBase`, `/robots.txt`, `/sitemap.xml`, child sitemaps, and WhatsApp page links globally).
+
+- **Added Google & Bing Verification Meta Tags**: Added `verification.google` (`google-site-verification`) and `verification.other["msvalidate.01"]` (Bing Webmaster verification) to `app/layout.tsx`.
+
 - **Added `/properties/waada-altura-1br-hot-offer` to `page-sitemap.xml`**: Added `/properties/waada-altura-1br-hot-offer` to `PAGE_ENTRIES` in `app/sitemap/[file]/route.ts`.
 
 - **Enabled `/properties/waada-altura-1br-hot-offer` for Live Production**: Removed the `NODE_ENV === "production"` `notFound()` guard from `app/properties/waada-altura-1br-hot-offer/page.tsx` so the page is accessible on both local and live production builds.

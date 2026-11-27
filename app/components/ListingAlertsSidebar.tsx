@@ -27,7 +27,7 @@ const INVEST_OFF_PLAN = [
   { label: "Rayhan 1 Townhouses", href: "/project/rayhan" },
   { label: "Raima Villas", href: "/project/raima" },
   { label: "Raiha Villas", href: "/project/raiha" },
-  { label: "Waada Phase 2", href: "/project/phase-2" },
+  { label: "Waada Phase 2", href: "/project/waada-phase-2" },
 ];
 
 export default function ListingAlertsSidebar() {

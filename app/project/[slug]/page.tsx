@@ -53,7 +53,7 @@ const PROPERTY_SEO: Record<string, { title: string; description: string; h1?: st
       "Waada by BT Properties in Dubai South: studios, apartments, townhouses and villas from AED 500,000 with a 70/30 plan. Handover Q4 2028, prices and floor plans.",
     h1: "Waada by BT Properties in Dubai South",
   },
-  "phase-2": {
+  "waada-phase-2": {
     title: "Waada Phase 2 by BT Properties Dubai South: Coming Soon",
     description:
       "Waada Phase 2 by BT Properties in Dubai South: new apartments, townhouses and villas coming soon. Register interest for prices, payment plans and launch dates.",

@@ -34,18 +34,30 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    "max-snippet": -1,
+    "max-video-preview": -1,
+    "max-image-preview": "large",
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
     },
   },
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
     shortcut: "/favicon.ico",
     apple: "/favicon.ico",
+  },
+  verification: {
+    google: "zKiUZ8oYd384RyxQqjGcwp6I0hbRBTXq8qFHC4RL324",
+    other: {
+      "msvalidate.01": "E65C761395C7D12E4A6CFCB1B51CD0E8",
+    },
+  },
+  other: {
+    "geo.region": "AE-AZ",
+    "geo.placename": "Dubai, UAE",
+    "mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-capable": "yes",
   },
 };
 
@@ -60,6 +72,16 @@ const ORGANIZATION_SCHEMA = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=G-1STXSCW80Z" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${inria.variable} ${kapakana.variable} ${playfair.variable} ${poppins.variable} antialiased max-md:pb-[74px]`}>
         <script
           type="application/ld+json"

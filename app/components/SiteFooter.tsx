@@ -2,11 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
-import {
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_TEL,
-  buildWhatsAppUrl,
-} from "../lib/contact";
+import { buildWhatsAppUrl } from "../lib/contact";
 
 const EXPLORE_LINKS: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
@@ -49,12 +45,7 @@ export default function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo dark />
-          <p className="mt-6 max-w-md text-[13.5px] leading-relaxed text-white/60">
-            &copy; 2026 Bahria Town Dubai. All rights reserved. Property information is provided for
-            general informational purposes only. Prices, availability, payment plans, specifications,
-            and other details are subject to change without prior notice. Images are for illustrative
-            purposes only. Please contact Bahria Town Dubai for the latest information.
-          </p>
+
         </div>
         <div>
           <h3 className="font-display text-[18px] text-gold-light">Explore</h3>
@@ -71,7 +62,6 @@ export default function SiteFooter() {
         <div>
           <h3 className="font-display text-[18px] text-gold-light">Contact</h3>
           <ul className="mt-5 space-y-2.5 text-[14px] text-white/75">
-            <li><a href={CONTACT_PHONE_TEL} className="inline-block cursor-pointer transition hover:text-white">{CONTACT_PHONE_DISPLAY}</a></li>
             <li>
               <a
                 href={waHref}

@@ -225,7 +225,7 @@ export const PROJECT_DETAIL_URL: Record<string, string> = {
   rayhan: "/project/rayhan",
   raima: "/project/raima",
   raiha: "/project/raiha",
-  phase2: "/project/phase-2",
+  phase2: "/project/waada-phase-2",
 };
 
 /* Community page sale cards: which detail page each PRICE_CARDS index
@@ -1002,8 +1002,8 @@ export const PROPERTY_DETAILS: Record<
       },
     ],
   },
-  "phase-2": {
-    slug: "phase-2",
+  "waada-phase-2": {
+    slug: "waada-phase-2",
     name: "Waada Phase 2",
     location: "Waada, Dubai South · by BT Properties",
     status: "COMING SOON",

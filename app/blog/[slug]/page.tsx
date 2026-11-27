@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getBlogDetail, getBlogList } from "../../lib/blogApi";
+import { buildPageMetadata } from "../../lib/seo";
 import BlogArticleClient from "./BlogArticleClient";
 
 export async function generateStaticParams() {
@@ -15,13 +16,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = await getBlogDetail(slug);
+  const title =
+    article?.metaTitle ||
+    (article ? `${article.title} | Bahria Town Dubai Blog` : "Blog Article | Bahria Town Dubai");
+  const description =
+    article?.metaDescription ||
+    article?.excerpt ||
+    "Read the latest insights and updates about Bahria Town Dubai and Waada at Dubai South.";
+
   return {
-    title: article?.metaTitle || (article ? `${article.title} | Bahria Town Dubai Blog` : "Blog Article | Bahria Town Dubai"),
-    description: article?.metaDescription || article?.excerpt,
+    ...buildPageMetadata({
+      title,
+      description,
+      path: `/blog/${slug}`,
+      image: article?.image,
+    }),
     keywords: article?.metaKeywords,
-    alternates: {
-      canonical: `/blog/${slug}`,
-    },
   };
 }
 

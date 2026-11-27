@@ -32,8 +32,33 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/properties/:slug(waada|altura|altura-2|cascada|cascada-2|rayhan|raima|raiha|phase-2)",
+        source: "/properties/:slug(waada|altura|altura-2|cascada|cascada-2|rayhan|raima|raiha|waada-phase-2)",
         destination: "/project/:slug",
+        permanent: true,
+      },
+      {
+        source: "/project/phase-2",
+        destination: "/project/waada-phase-2",
+        permanent: true,
+      },
+      {
+        source: "/why-invest-in-dubai-bahria-town",
+        destination: "/why-invest",
+        permanent: true,
+      },
+      {
+        source: "/apartments-for-sale-in-bharia-town",
+        destination: "/apartments",
+        permanent: true,
+      },
+      {
+        source: "/townhouses-for-sale-in-bharia-town",
+        destination: "/townhouses",
+        permanent: true,
+      },
+      {
+        source: "/villas-for-sale-in-bharia-town",
+        destination: "/villas",
         permanent: true,
       },
       {

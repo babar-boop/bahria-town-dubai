@@ -814,7 +814,7 @@ export default function StudioPropertyClient({
                   </a>
                 </li>
                 <li>
-                  <a href="/project/phase-2" className="hover:text-gold-dark hover:underline">
+                  <a href="/project/waada-phase-2" className="hover:text-gold-dark hover:underline">
                     Waada Phase 2
                   </a>
                 </li>

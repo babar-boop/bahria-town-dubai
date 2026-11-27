@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
-import { PROJECTS, FAQS, PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL } from "./data";
+import { PROJECTS, PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL } from "./data";
 import { LOCAL_FLAG_ISO2 } from "./components/flags";
 import { CONTACT_PHONE_LOCAL } from "./lib/contact";
 import AmenityIcon, { AMENITIES } from "./components/AmenityIcon";
@@ -58,10 +58,286 @@ const REELS = [
   { img: "/images/reel-fs-6.jpg", alt: "Reel — Invest Smart. Grow Your Wealth.", title: "Invest Smart. Grow Your Wealth.", date: "29 Sep 2026", href: "https://www.instagram.com/reel/Dd30T-2iHfx/?hl=en" },
 ];
 
+const HOME_FAQS = [
+  {
+    q: "Is it safe to buy at Waada, and how is my money protected?",
+    a: "Yes, when you buy through the proper process. Every payment you make goes into the Waada project escrow account, which is registered with the Dubai Land Department. The developer can only take money out of that account against construction progress that the regulator has certified, and your purchase is registered on the Oqood system in your name as soon as you sign. Never pay into a personal account or an agent account; off plan payments in Dubai go to the project escrow account only.",
+  },
+  {
+    q: "Has construction started at Waada, and when will my home be handed over?",
+    a: "Construction has started. The groundbreaking took place in August 2025 and the main construction contracts were signed in June 2026. The first homes at Waada are planned for handover in Q4 2028, and the later districts follow into early 2029. Your sale agreement carries the completion date for your own home, and that contract date is the one that governs your purchase.",
+  },
+  {
+    q: "Can I buy at Waada from Pakistan or from another country, and how do I pay?",
+    a: "Yes. You do not need to live in the UAE or hold a UAE visa to buy, and the whole purchase can be completed from your own country with your passport. You reserve the home, sign the sale agreement, receive your Oqood registration, and then pay each instalment by bank transfer into the project escrow account as it falls due. If you cannot travel for any step, a power of attorney can complete it for you. Follow your own country banking rules for sending the money abroad, and keep every transfer receipt with your contract papers.",
+  },
+  {
+    q: "What is the payment plan at Waada?",
+    a: "The Waada plan is 10 percent on booking, 55 percent during construction, 5 percent on handover and 30 percent over the two years after handover. On a home at AED 980,000 the booking payment is AED 98,000. Waada does not offer a 1 percent monthly plan; its post handover share works out at about AED 12,250 a month on that same home, which is the figure to compare. Raiha and Altura 2 sell on a 10/60/30 plan with the final 30 percent due on handover. The Dubai Land Department fee of 4 percent is extra on every home.",
+  },
+  {
+    q: "What is the total cost of buying a home at Waada?",
+    a: "On top of the price, the government cost is the Dubai Land Department registration fee of 4 percent of the price. On a home at AED 980,000 that fee is AED 39,200, so the total cost of that home is AED 1,019,200 before any furniture or moving costs. Dubai charges no annual property tax afterwards, and there is no tax on rental income or capital gains for individual owners.",
+  },
+  {
+    q: "Does a Waada home qualify for the UAE Golden Visa?",
+    a: "A home priced at AED 2,000,000 or more qualifies its owner to apply for the ten year UAE Golden Visa and to sponsor their family. At Waada that means the Rayhan 1 townhouses and the Raiha villas at their current prices. An apartment below AED 2,000,000 does not qualify on its own.",
+  },
+  {
+    q: "Can I sell my home before handover?",
+    a: "Yes. Homes at Waada are already changing hands on the resale market. To sell before handover you need the developer no objection certificate for the transfer, and your contract sets out how much of the price must be paid before a transfer is approved. The buyer then takes over the remaining instalments on the same payment plan.",
+  },
+];
+
+const HOME_PAGE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["RealEstateAgent", "Organization"],
+      "@id": "https://bahriatown-dubai.com/#organization",
+      name: "BT Properties Dubai",
+      alternateName: "Bahria Town Dubai",
+      url: "https://bahriatown-dubai.com/",
+      logo: {
+        "@type": "ImageObject",
+        "@id": "https://bahriatown-dubai.com/#logo",
+        url: "https://bahriatown-dubai.com/images/logo.svg",
+        caption: "Bahria Town Dubai",
+      },
+      image: "https://bahriatown-dubai.com/images/orig-waada-aerial-masterplan.jpg",
+      description:
+        "Off-plan apartments, townhouses and villas in Dubai South with easy payment plans. Prices, floor plans and booking for buyers worldwide.",
+      telephone: "+971524474422",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dubai",
+        addressCountry: "AE",
+      },
+      areaServed: "Worldwide",
+      knowsAbout: [
+        "Off-plan property in Dubai South",
+        "Apartments in Dubai",
+        "Townhouses in Dubai",
+        "Villas in Dubai",
+        "Property payment plans",
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          telephone: "+971524474422",
+          availableLanguage: ["English"],
+          areaServed: "Worldwide",
+          url: "https://wa.me/971524474422",
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bahriatown-dubai.com/#website",
+      url: "https://bahriatown-dubai.com/",
+      name: "Bahria Town Dubai",
+      description:
+        "BT Properties Dubai: off-plan apartments, townhouses and villas in Dubai South with easy payment plans.",
+      inLanguage: "en-AE",
+      publisher: { "@id": "https://bahriatown-dubai.com/#organization" },
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bahriatown-dubai.com/#webpage",
+      url: "https://bahriatown-dubai.com/",
+      name: "BT Properties Dubai: Off-Plan Projects, Apartments & Villas",
+      description:
+        "BT Properties Dubai: off-plan apartments, townhouses and villas in Dubai South with easy payment plans. Prices, floor plans and booking for buyers worldwide",
+      inLanguage: "en-AE",
+      isPartOf: { "@id": "https://bahriatown-dubai.com/#website" },
+      about: { "@id": "https://bahriatown-dubai.com/#waada" },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: "https://bahriatown-dubai.com/images/orig-waada-aerial-masterplan.jpg",
+      },
+      breadcrumb: { "@id": "https://bahriatown-dubai.com/#breadcrumb" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bahriatown-dubai.com/#breadcrumb",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://bahriatown-dubai.com/" },
+      ],
+    },
+    {
+      "@type": "Place",
+      "@id": "https://bahriatown-dubai.com/#waada",
+      name: "Waada by BT Properties",
+      description:
+        "A self-contained residential community in Dubai South (Dubai World Central) with apartments, townhouses and villas, made up of the Altura, Cascada, Rayhan, Raima and Raiha sub-projects.",
+      url: "https://bahriatown-dubai.com/project/waada",
+      image: "https://bahriatown-dubai.com/images/orig-waada-aerial-masterplan.jpg",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dubai South",
+        addressRegion: "Dubai",
+        addressCountry: "AE",
+      },
+      amenityFeature: [
+        { "@type": "LocationFeatureSpecification", name: "State-of-the-art fitness center", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Outdoor gym and yoga studio", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Adult infinity pool", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Children's pool and water play zone", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Rooftop terrace with panoramic views", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Landscaped gardens", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Games court and multi-use sports area", value: true },
+        { "@type": "LocationFeatureSpecification", name: "BBQ areas", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Children's play zone", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Concierge and 24/7 security", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Smart parking", value: true },
+        { "@type": "LocationFeatureSpecification", name: "High-speed elevators", value: true },
+      ],
+      containsPlace: [
+        { "@id": "https://bahriatown-dubai.com/project/altura#project" },
+        { "@id": "https://bahriatown-dubai.com/project/altura-2#project" },
+        { "@id": "https://bahriatown-dubai.com/project/cascada#project" },
+        { "@id": "https://bahriatown-dubai.com/project/cascada-2#project" },
+        { "@id": "https://bahriatown-dubai.com/project/rayhan#project" },
+        { "@id": "https://bahriatown-dubai.com/project/raiha#project" },
+        { "@id": "https://bahriatown-dubai.com/project/raima#project" },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://bahriatown-dubai.com/#projects",
+      name: "Waada by BT Properties projects",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          item: {
+            "@type": "ApartmentComplex",
+            "@id": "https://bahriatown-dubai.com/project/altura#project",
+            name: "Altura",
+            url: "https://bahriatown-dubai.com/project/altura",
+            description:
+              "Modern apartment community within Waada offering studio, 1 bedroom and 2 bedroom apartments of approximately 402, 740 and 1,190 sq ft. Handover expected Q4 2028.",
+            containedInPlace: { "@id": "https://bahriatown-dubai.com/#waada" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          item: {
+            "@type": "ApartmentComplex",
+            "@id": "https://bahriatown-dubai.com/project/altura-2#project",
+            name: "Altura Phase 2",
+            url: "https://bahriatown-dubai.com/project/altura-2",
+            description:
+              "Next phase of Altura with 1 and 2 bedroom apartments, landscaped gardens and an indoor swimming pool. Handover expected Q1 2029.",
+            containedInPlace: { "@id": "https://bahriatown-dubai.com/#waada" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          item: {
+            "@type": "ApartmentComplex",
+            "@id": "https://bahriatown-dubai.com/project/cascada#project",
+            name: "Cascada 1",
+            url: "https://bahriatown-dubai.com/project/cascada",
+            description:
+              "G+16 residential tower with 1, 2 and 3 bedroom apartments and a landscaped inner courtyard. Handover expected Q4 2028.",
+            containedInPlace: { "@id": "https://bahriatown-dubai.com/#waada" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          item: {
+            "@type": "ApartmentComplex",
+            "@id": "https://bahriatown-dubai.com/project/cascada-2#project",
+            name: "Cascada 2",
+            url: "https://bahriatown-dubai.com/project/cascada-2",
+            description:
+              "Residential tower near the main gate of Waada with direct roundabout access. Handover expected Q4 2028.",
+            containedInPlace: { "@id": "https://bahriatown-dubai.com/#waada" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 5,
+          item: {
+            "@type": "Place",
+            "@id": "https://bahriatown-dubai.com/project/rayhan#project",
+            name: "Rayhan 1",
+            url: "https://bahriatown-dubai.com/project/rayhan",
+            description:
+              "Gated community of 3 and 4 bedroom townhouses with 24/7 security and CCTV. Handover expected Q4 2028.",
+            containedInPlace: { "@id": "https://bahriatown-dubai.com/#waada" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 6,
+          item: {
+            "@type": "Place",
+            "@id": "https://bahriatown-dubai.com/project/raiha#project",
+            name: "Raiha Villas",
+            url: "https://bahriatown-dubai.com/project/raiha",
+            description:
+              "Villa community of 4 bedroom semi-detached villas with private gardens, a cycle track, children's play area and shared spa. Delivery expected Q4 2028.",
+            containedInPlace: { "@id": "https://bahriatown-dubai.com/#waada" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 7,
+          item: {
+            "@type": "Place",
+            "@id": "https://bahriatown-dubai.com/project/raima#project",
+            name: "Raima Villas",
+            url: "https://bahriatown-dubai.com/project/raima",
+            description:
+              "Villa community within Waada offering more space and privacy than apartments or townhouses. Handover expected 2028.",
+            containedInPlace: { "@id": "https://bahriatown-dubai.com/#waada" },
+          },
+        },
+      ],
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://bahriatown-dubai.com/#navigation",
+      name: [
+        "About us",
+        "Why Invest",
+        "Properties",
+        "Villas",
+        "Apartments",
+        "Townhouses",
+        "Master Plan",
+        "Prices",
+        "Payment Plan",
+        "Blogs",
+        "Contact",
+      ],
+      url: [
+        "https://bahriatown-dubai.com/about",
+        "https://bahriatown-dubai.com/why-invest",
+        "https://bahriatown-dubai.com/properties",
+        "https://bahriatown-dubai.com/villas",
+        "https://bahriatown-dubai.com/apartments",
+        "https://bahriatown-dubai.com/townhouses",
+        "https://bahriatown-dubai.com/master-plan",
+        "https://bahriatown-dubai.com/prices",
+        "https://bahriatown-dubai.com/payment-plan",
+        "https://bahriatown-dubai.com/blog",
+        "https://bahriatown-dubai.com/contact",
+      ],
+    },
+  ],
+};
+
 /* ---------------------------------- page ---------------------------------- */
 
 export default function Home() {
-  const [showMoreWaada, setShowMoreWaada] = useState(false);
+  const [showMoreAirport, setShowMoreAirport] = useState(false);
   const priceTrackRef = useRef<HTMLDivElement>(null);
   const [priceActive, setPriceActive] = useState(0);
   const reelTrackRef = useRef<HTMLDivElement>(null);
@@ -129,7 +405,7 @@ export default function Home() {
       v.muted = false;
       v.play().catch(() => {
         v.muted = true;
-        v.play().catch(() => {});
+        v.play().catch(() => { });
       });
     }
   };
@@ -229,6 +505,10 @@ export default function Home() {
 
   return (
     <main className="bg-white text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_PAGE_SCHEMA) }}
+      />
       {/* ================================ HERO ================================ */}
       <header className="relative">
         <div className="absolute inset-0">
@@ -256,13 +536,11 @@ export default function Home() {
             </span>
           </h1>
           <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:text-base">
-            Bahria Town by BT Properties, perfectly located in the heart of Dubai South, offering a
-            unique mix of peaceful suburban living and the excitement of city life. As Bahria Town
-            development grows into the city&rsquo;s main economic hub, residents can enjoy the best of
-            both worlds &ndash; a calm environment for relaxation and work, with the energy of the city
-            just a short drive away. Its prime location near Al Maktoum International Airport ensures
-            quick travel connections, while easy access to major highways keeps the vibrant city life
-            within reach.{" "}
+            BT Properties is a Dubai developer building Waada, a new master community in Dubai South
+            with apartments, townhouses and villas for sale off plan. The payment plan runs for two
+            years after handover, and the first handovers are planned for Q4 2028. Everything for
+            sale on this website is in Dubai South, Dubai, and every buyer, resident or overseas,
+            buys freehold in their own name.{" "}
             <a
               href="#lifestyle"
               onClick={(e) => {
@@ -355,36 +633,24 @@ export default function Home() {
               BT Properties <span className="text-gold">in Dubai</span>
             </h2>
             <p className="mt-6 text-[15px] leading-relaxed text-stone-600">
-              <strong className="font-semibold text-ink">BT Dubai South</strong> is the new master community
-              that&rsquo;s quickly becoming the favourite option for buyers looking for great value and a
-              family-friendly community. Developed by Bahria at is a self-sufficient community with a vast
-              range of lifestyle amenities, educational options, healthcare services, and retail outlets.
+              Many visitors reach this website through a name they already know. BT Properties is the
+              Dubai company of the group that built Bahria Town in Pakistan, and Waada in Dubai
+              South is that group&rsquo;s first master community in the UAE. The homes on this page
+              are not in Pakistan. Every home here stands in Dubai South, Dubai, beside the growing
+              Al Maktoum International Airport, and every price is in dirhams for a Dubai home held
+              freehold in your own name.
             </p>
             <p className="mt-5 text-[15px] leading-relaxed text-stone-600">
-              The Bahria Town Dubai location features beautifully designed villas in addition to world-class
-              amenities, all designed with a community spirit and connection in mind. The project master
-              plan will also enjoy a town square along with a huge range of retail, entertainment,
-              educational, and health facilities. Properties in Bahria Town Dubai offer a unique
-              combination of luxury and modern living in a highly sought-after location. A city within a
-              city, Bahria Town Dubai is well on its way to becoming a fully integrated mixed-use master
-              community offering a truly world-class quality of life.
-              {!showMoreWaada && (
-                <button onClick={() => setShowMoreWaada(true)} className="ml-1 font-semibold text-gold-dark underline-offset-2 hover:underline">
-                  Show more
-                </button>
-              )}
+              If you are reading this in Saudi Arabia, the United Kingdom or the United States, you
+              can buy from where you live. There is no need to move to the UAE first. You reserve
+              the home, sign the sale agreement, and pay each instalment into the project&rsquo;s
+              escrow account, which is registered with the Dubai Land Department and holds buyer
+              money for this project only. A home priced at AED 2,000,000 or more also opens the UAE
+              Golden Visa for you and your family. When your home is handed over, a local management
+              company can rent it out and look after it for you, so it earns while you stay where
+              you live. The group&rsquo;s full record is on the{" "}
+              <ProjLink href="/about">About page</ProjLink>. The homes themselves are below.
             </p>
-            {showMoreWaada && (
-              <p className="mt-5 text-[15px] leading-relaxed text-stone-600">
-                Bahria Town Dubai project in terms of lifestyle amenities will be home to a sports village
-                and a community beach. This along with facilities such as a pavilion and an amphitheatre
-                further cements BT Properties&rsquo; commitment to making this one of the very best family
-                communities in Dubai.
-                <button onClick={() => setShowMoreWaada(false)} className="ml-1 font-semibold text-gold-dark underline-offset-2 hover:underline">
-                  Show less
-                </button>
-              </p>
-            )}
             <a
               href="#contact"
               className="mt-8 inline-block rounded-lg border border-gold px-7 py-3 text-[14px] font-medium text-gold-dark hover:bg-gold hover:text-white"
@@ -715,6 +981,57 @@ export default function Home() {
             </div>
           ))}
         </div>
+
+        <div className="mt-12 rounded-3xl border border-stone-200/80 bg-sand/40 p-6 sm:p-10">
+          <h2 className="font-display text-[28px] leading-tight text-ink sm:text-[34px]">
+            Al Maktoum International Airport: AED 56.5 Billion in New Contracts for Dubai South
+          </h2>
+          <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-stone-600">
+            <p>
+              On 26 November 2026, Dubai awarded AED 56.5 billion in new construction contracts for
+              Al Maktoum International Airport, taking the contracts awarded so far past AED 80
+              billion within the AED 128 billion airport programme. The works cover the West
+              Terminal building, the first four concourses and the airport power infrastructure, and
+              the project has entered large scale construction.{" "}
+              {!showMoreAirport && (
+                <button
+                  type="button"
+                  onClick={() => setShowMoreAirport(true)}
+                  className="cursor-pointer font-semibold text-gold-dark underline decoration-gold-dark/70 underline-offset-4 transition hover:text-gold"
+                >
+                  See more
+                </button>
+              )}
+            </p>
+            {showMoreAirport && (
+              <>
+                <p>
+                  The airport stands in <ProjLink href="/dubai-south-community">Dubai South</ProjLink>,
+                  about seven minutes from <ProjLink href="/project/waada">Waada</ProjLink>. Its first
+                  phase is due to open in 2032 with capacity for 150 million passengers a year, and the
+                  completed airport is planned to handle more than 260 million passengers a year, which
+                  would make it the largest airport in the world. A Dubai Metro extension to the
+                  airport city has also been approved, with services due to begin in 2031.
+                </p>
+                <p>
+                  For buyers, the meaning is simple. Waada is a new master community beside the airport
+                  site, and its homes are still selling at early district prices, with apartments from
+                  AED 980,000, while the infrastructure that usually lifts an area over time is already
+                  funded and under construction. As the airport builds toward its first phase, the
+                  people who work at the airport and for the airlines will need homes in this district,
+                  which is the residential area being built around it.{" "}
+                  <button
+                    type="button"
+                    onClick={() => setShowMoreAirport(false)}
+                    className="cursor-pointer font-semibold text-gold-dark underline decoration-gold-dark/70 underline-offset-4 transition hover:text-gold"
+                  >
+                    See less
+                  </button>
+                </p>
+              </>
+            )}
+          </div>
+        </div>
       </section>
 
       {/* ============================ WHY INVEST ============================== */}
@@ -722,8 +1039,8 @@ export default function Home() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-[42px] leading-[1.1] sm:text-[50px]">
-              Why Invest In
-              <span className="block text-gold">Bahria Town Dubai?</span>
+              Why Buyers Choose
+              <span className="block text-gold">Waada in Dubai South</span>
             </h2>
             <p className="mt-6 text-[15px] leading-relaxed text-stone-600">
               BT Dubai South is the new master community that&rsquo;s quickly becoming the favourite option
@@ -731,11 +1048,34 @@ export default function Home() {
               a self-sufficient community with a vast range of lifestyle amenities, educational options,
               healthcare services, and retail outlets.
             </p>
-            <ul className="mt-6 space-y-2 text-[14px] font-medium uppercase tracking-wide text-stone-700">
-              {["High Demand", "Extraord Brand", "Long-Term Growth", "High Profit Potential", "Strong Market Presence"].map((b) => (
-                <li key={b} className="flex items-center gap-2.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                  {b}
+            <ul className="mt-6 space-y-3.5 text-[14.5px] leading-relaxed text-stone-600">
+              {[
+                {
+                  title: "Freehold ownership for every nationality.",
+                  body: "Dubai South is a freehold district. A buyer of any nationality owns the home and the land share in their own name, with the title registered at the Dubai Land Department.",
+                },
+                {
+                  title: "Escrow protection on every payment.",
+                  body: "Off plan payments in Dubai go into a project escrow account registered with the Dubai Land Department. The developer draws that money against certified construction progress, which is the protection an overseas buyer needs when paying from another country.",
+                },
+                {
+                  title: "No property tax and no income tax.",
+                  body: "Dubai charges no annual property tax and no tax on rental income or capital gains for individual owners. The government cost of buying is the one time registration fee of 4 percent of the price, paid to the Dubai Land Department.",
+                },
+                {
+                  title: "A plan that continues after the keys.",
+                  body: "On Waada homes the final 30 percent of the price is paid over the two years after handover, so a buyer can be earning rent from the home while the last instalments run.",
+                },
+                {
+                  title: "The Golden Visa line.",
+                  body: "Any Waada home priced at AED 2,000,000 or more, which today means the Rayhan 1 townhouses and the Raiha villas, qualifies its owner to apply for the ten year UAE Golden Visa and to sponsor their family.",
+                },
+              ].map((b) => (
+                <li key={b.title} className="flex items-start gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                  <span>
+                    <strong className="font-semibold text-ink">{b.title}</strong> {b.body}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -786,13 +1126,7 @@ export default function Home() {
             </ul>
           </div>
           <div>
-            <h2 className="text-[20px] font-semibold text-gold-dark">Plots for sale in Bahria Town</h2>
-            <p className="mt-2">
-              Bahria Town is a well-known and flourishing real estate development company in Dubai. It
-              offers cutting-edge living experiences with luxurious apartments and beautiful villas. BT
-              Properties Bahria Town Dubai South project provides world-class amenities along with serene
-              parks and medical facilities.
-            </p>
+
           </div>
           <div>
             <h2 className="text-[20px] font-semibold text-gold-dark">Luxury amenities</h2>
@@ -924,6 +1258,24 @@ export default function Home() {
             </div>
           </div>
           <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">
+              Construction Has Started: Your Money and Your Registration
+            </h2>
+            <p className="mt-2">
+              The groundbreaking at Waada took place in August 2025, and the main construction
+              contracts were signed in June 2026. The community is being built now, in phases, and
+              the first handovers are planned for Q4 2028.
+            </p>
+            <p className="mt-3">
+              Your money is protected by Dubai law. Every payment you make goes into the
+              project&rsquo;s escrow account, which is registered with the Dubai Land Department.
+              The developer can only draw that money against construction progress certified by the
+              regulator, and your purchase is registered on the Oqood system in your name. That
+              registration is your proof of ownership from the day you sign, years before the keys
+              are handed over.
+            </p>
+          </div>
+          <div>
             <h2 className="text-[20px] font-semibold text-gold-dark">Bahria Town Dubai project location</h2>
             <p className="mt-2">
               The Bahria Town project at Dubai South is strategically located, offering seamless
@@ -975,7 +1327,7 @@ export default function Home() {
       </section>
 
       {/* ================================ FAQS ================================ */}
-      <FaqSchema faqs={FAQS} />
+      <FaqSchema faqs={HOME_FAQS} />
       <section id="faqs" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
           <div className="absolute inset-0 opacity-[0.12]">
@@ -993,7 +1345,7 @@ export default function Home() {
               </div>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {FAQS.map((f, i) => {
+              {HOME_FAQS.map((f, i) => {
                 const open = openFaq === i;
                 return (
                   <button
