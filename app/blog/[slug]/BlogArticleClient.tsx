@@ -12,7 +12,7 @@ import {
   fetchLiveBlogDetailClient,
   fetchLiveBlogListClient,
   type BlogPost,
-} from "../../lib/blogApi";
+} from "../../lib/blogClientApi";
 
 export default function BlogArticleClient({
   slug,

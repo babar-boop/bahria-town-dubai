@@ -7,7 +7,7 @@ import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
 import { PROJECT_DETAIL_URL } from "../data";
-import { fetchLiveBlogListClient, type BlogPost } from "../lib/blogApi";
+import { fetchLiveBlogListClient, type BlogPost } from "../lib/blogClientApi";
 
 const BLOG_FAQS = [
   {
