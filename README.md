@@ -35,6 +35,8 @@ Viewing form, footer.
 
 ## Content & SEO Text Updates Log
 
+- **Fixed Case-Sensitive `/BT/Waada/` Image Paths for Linux/Vercel**: Replaced all 15 lowercase `/BT/waada/` paths in `app/data.ts` with `/BT/Waada/` to match `public/BT/Waada/` on case-sensitive Linux/Vercel servers.
+
 - **Removed Hero Sidebar Price (`p.from`) on Project Detail Pages**: Removed `<p ...>{p.from}</p>` (e.g. `From AED 500,000`) above the `Register Interest` / `Download Brochure` buttons in `app/project/[slug]/PropertyDetailClient.tsx`.
 
 - **Added `Apartments` to Navbar `Property Type` Dropdown**: Added `{ label: "Apartments", href: "/apartments" }` to `PROPERTY_TYPES` in `app/components/SiteHeader.tsx` (desktop & mobile menus).

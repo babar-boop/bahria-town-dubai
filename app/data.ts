@@ -311,12 +311,12 @@ export const PROPERTY_DETAILS: Record<
     type: "Apartments, Townhouses and Villas",
     handover: "Q4 2028",
     from: "From AED 500,000",
-    hero: "/BT/waada/23.jpg",
+    hero: "/BT/Waada/23.jpg",
     gallery: [
-      { img: "/BT/waada/83.jpg", alt: "Waada community pool and twilight lounge" },
-      { img: "/BT/waada/95.jpg", alt: "Waada residential towers and courtyard pools" },
-      { img: "/BT/waada/106.jpg", alt: "Waada modern townhouses" },
-      { img: "/BT/waada/117.jpg", alt: "Waada luxury villas" },
+      { img: "/BT/Waada/83.jpg", alt: "Waada community pool and twilight lounge" },
+      { img: "/BT/Waada/95.jpg", alt: "Waada residential towers and courtyard pools" },
+      { img: "/BT/Waada/106.jpg", alt: "Waada modern townhouses" },
+      { img: "/BT/Waada/117.jpg", alt: "Waada luxury villas" },
     ],
     overview:
       "Waada by BT Properties is a master-planned community in Dubai South, offering apartments, townhouses and standalone villas in one connected neighbourhood. One of the most talked-about new launches Dubai South has seen, Waada is off-plan from AED 500,000, with handover in Q4 2028.",
@@ -329,7 +329,7 @@ export const PROPERTY_DETAILS: Record<
       "Close to Al Maktoum International Airport and Expo City Dubai",
       "Flexible Post-Handover Payment Plan",
     ],
-    featuresImg: "/BT/waada/37.jpg",
+    featuresImg: "/BT/Waada/37.jpg",
     paymentStages: [
       { dot: "bg-gold", title: "On Booking", sub: "10% Down payment", pct: "10 %", pill: "bg-gold text-white", tag: "" },
       { dot: "bg-ink", title: "During Construction", sub: "55% During construction", pct: "55 %", pill: "bg-ink text-white", tag: "" },
@@ -353,9 +353,9 @@ export const PROPERTY_DETAILS: Record<
       { name: "24/7 security and ample parking", icon: "security" },
     ],
     floorPlans: [
-      { name: "Studio, 1, 2 and 3 Beds", type: "Apartments", img: "/BT/waada/109.jpg", size: "400-2,325 sq ft", price: "From AED 500K" },
-      { name: "3 and 4 Beds", type: "Townhouses", img: "/BT/waada/107.jpg", size: "1,882-2,605 sq ft", price: "Update soon" },
-      { name: "6 Beds (Standalone)", type: "Villas", img: "/BT/waada/116.jpg", size: "4,564 sq ft", price: "Update soon" },
+      { name: "Studio, 1, 2 and 3 Beds", type: "Apartments", img: "/BT/Waada/109.jpg", size: "400-2,325 sq ft", price: "From AED 500K" },
+      { name: "3 and 4 Beds", type: "Townhouses", img: "/BT/Waada/107.jpg", size: "1,882-2,605 sq ft", price: "Update soon" },
+      { name: "6 Beds (Standalone)", type: "Villas", img: "/BT/Waada/116.jpg", size: "4,564 sq ft", price: "Update soon" },
     ],
     faqs: [
       {
@@ -1012,12 +1012,12 @@ export const PROPERTY_DETAILS: Record<
     type: "",
     handover: "",
     from: "Announcing soon",
-    hero: "/BT/waada/82.jpg",
+    hero: "/BT/Waada/82.jpg",
     gallery: [
-      { img: "/BT/waada/118.jpg", alt: "Waada Phase 2 double-height living room" },
-      { img: "/BT/waada/127.jpg", alt: "Waada Phase 2 villa exterior" },
-      { img: "/BT/waada/128.jpg", alt: "Waada Phase 2 lounge and dining interior" },
-      { img: "/BT/waada/121.jpg", alt: "Waada Phase 2 master bedroom suite" },
+      { img: "/BT/Waada/118.jpg", alt: "Waada Phase 2 double-height living room" },
+      { img: "/BT/Waada/127.jpg", alt: "Waada Phase 2 villa exterior" },
+      { img: "/BT/Waada/128.jpg", alt: "Waada Phase 2 lounge and dining interior" },
+      { img: "/BT/Waada/121.jpg", alt: "Waada Phase 2 master bedroom suite" },
     ],
     overview:
       "BT Dubai South is the new master community that's quickly becoming the favourite option for buyers looking for great value and a family-friendly community. Developed by Bahria at is a self-sufficient community with a vast range of lifestyle amenities, educational options, healthcare services, and retail outlets.",
@@ -1028,7 +1028,7 @@ export const PROPERTY_DETAILS: Record<
       "Family friendly community",
       "Eiffel Tower & dancing fountain",
     ],
-    featuresImg: "/BT/waada/15.jpg",
+    featuresImg: "/BT/Waada/15.jpg",
     floorPlans: [],
     paymentPlan: "soon",
   },
