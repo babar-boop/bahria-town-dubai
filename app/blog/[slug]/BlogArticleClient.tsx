@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
@@ -8,10 +8,78 @@ import FaqSchema from "../../components/FaqSchema";
 import LeadForm from "../../components/LeadForm";
 import ListingAlertsSidebar from "../../components/ListingAlertsSidebar";
 import { PROJECT_DETAIL_URL } from "../../data";
-import type { BlogPost } from "../../lib/blogApi";
+import {
+  fetchLiveBlogDetailClient,
+  fetchLiveBlogListClient,
+  type BlogPost,
+} from "../../lib/blogApi";
 
-export default function BlogArticleClient({ a, related }: { a: BlogPost; related: BlogPost[] }) {
+export default function BlogArticleClient({
+  slug,
+  initialArticle,
+  initialRelated,
+}: {
+  slug: string;
+  initialArticle: BlogPost | null;
+  initialRelated: BlogPost[];
+}) {
+  const [a, setA] = useState<BlogPost | null>(initialArticle);
+  const [related, setRelated] = useState<BlogPost[]>(initialRelated);
+  const [loading, setLoading] = useState(!initialArticle);
   const [openFaq, setOpenFaq] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([fetchLiveBlogDetailClient(slug), fetchLiveBlogListClient()])
+      .then(([freshDetail, freshList]) => {
+        if (!active) return;
+        if (freshDetail) {
+          setA(freshDetail);
+          if (freshDetail.metaTitle) document.title = freshDetail.metaTitle;
+        }
+        if (freshList) {
+          setRelated(freshList.filter((x) => x.slug !== slug).slice(0, 3));
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  if (!a) {
+    return (
+      <main className="min-h-screen bg-white text-ink">
+        <SiteHeader
+          homePrefix="/"
+          onProjectSelect={(key) => {
+            if (key) window.location.href = PROJECT_DETAIL_URL[key];
+          }}
+        />
+        <div className="mx-auto max-w-2xl px-4 py-28 text-center">
+          {loading ? (
+            <p className="text-[16px] text-stone-600">Loading article...</p>
+          ) : (
+            <>
+              <h1 className="font-display text-[36px] text-ink">Article not found</h1>
+              <p className="mt-3 text-[15px] text-stone-600">
+                The blog post you are looking for could not be loaded.
+              </p>
+              <a
+                href="/blog"
+                className="mt-6 inline-block rounded-full bg-gold px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-gold-dark"
+              >
+                Back to Blog
+              </a>
+            </>
+          )}
+        </div>
+        <SiteFooter />
+      </main>
+    );
+  }
 
   return (
     <main className="bg-white text-ink">

@@ -697,23 +697,30 @@ export default function Community() {
                 </p>
               </div>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {FAQS.map((f, i) => {
-                const open = openFaq === i;
-                return (
-                  <button
-                    key={f.q}
-                    onClick={() => setOpenFaq(open ? -1 : i)}
-                    className="rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
-                  >
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
-                      <span className="shrink-0 text-[20px] leading-none text-gold-dark">{open ? "−" : "+"}</span>
-                    </span>
-                    {open && <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">{f.a}</span>}
-                  </button>
-                );
-              })}
+            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+              {[0, 1].map((col) => (
+                <div key={col} className="space-y-4">
+                  {FAQS.map((f, i) => ({ ...f, i }))
+                    .filter((_, i) => i % 2 === col)
+                    .map((f) => {
+                      const open = openFaq === f.i;
+                      return (
+                        <button
+                          type="button"
+                          key={f.q}
+                          onClick={() => setOpenFaq(open ? -1 : f.i)}
+                          className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                        >
+                          <span className="pointer-events-none flex items-start justify-between gap-3">
+                            <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
+                            <span className="shrink-0 text-[20px] leading-none text-gold-dark">{open ? "−" : "+"}</span>
+                          </span>
+                          {open && <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">{f.a}</span>}
+                        </button>
+                      );
+                    })}
+                </div>
+              ))}
             </div>
             <a
               href="#contact"

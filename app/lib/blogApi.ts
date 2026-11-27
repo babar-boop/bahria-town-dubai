@@ -150,3 +150,34 @@ export async function getBlogDetail(slug: string): Promise<BlogPost | null> {
   return staticMatch ? fallbackArticleToBlogPost(staticMatch) : null;
 }
 
+export async function fetchLiveBlogListClient(): Promise<BlogPost[] | null> {
+  try {
+    const res = await fetch(BLOG_LIST_URL, { cache: "no-store" });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { blogs?: ApiBlogRaw[] };
+    const items = Array.isArray(data?.blogs) ? data.blogs : [];
+    const mapped = items.filter((b) => b.slug && b.page_title).map(mapRawToBlogPost);
+    return mapped.length > 0 ? mapped : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchLiveBlogDetailClient(slug: string): Promise<BlogPost | null> {
+  try {
+    const res = await fetch(
+      `${BLOG_DETAIL_BASE}/${encodeURIComponent(slug)}?X-API-KEY=${BLOG_API_KEY}`,
+      { cache: "no-store" },
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as { blogs?: ApiBlogRaw | ApiBlogRaw[] };
+    const item = Array.isArray(data?.blogs) ? data.blogs[0] : data?.blogs;
+    if (item && item.page_title) {
+      return mapRawToBlogPost({ ...item, slug: item.slug || slug });
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+

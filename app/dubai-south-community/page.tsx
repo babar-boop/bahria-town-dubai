@@ -63,10 +63,6 @@ const PROPERTY_TYPES = [
     title: "Villas",
     desc: "Dubai South villas for sale suit families wanting space, privacy and green surroundings. Buyers can compare Dubai South property prices and browse Properties for sale in Dubai South through BT Properties, whose Bahria Town Dubai South project offers villas in various sizes.",
   },
-  {
-    title: "Mansions",
-    desc: "Mansions appear in select premium schemes. South Bay offers over 200 waterfront mansions with 5 to 7 bedrooms around its lagoon, and Hayat plans more. Dubai South off plan projects reward early buyers.",
-  },
 ];
 
 const COMMUNITY_HIGHLIGHTS = [
@@ -209,9 +205,7 @@ export default function Community() {
   const whyTrackRef = useRef<HTMLDivElement>(null);
 
   const toggleFaq = (idx: number) => {
-    setOpenFaqs((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
-    );
+    setOpenFaqs((prev) => (prev.includes(idx) ? [] : [idx]));
   };
 
   const indexedFaqs = COMMUNITY_FAQS.map((f, idx) => ({ ...f, idx }));
@@ -748,7 +742,7 @@ export default function Community() {
               compact studio to a family townhouse or a large villa.
             </p>
 
-            <h3 className="font-display mt-4 text-[17px] font-semibold text-gold-dark">Waada Dubai Price and Waada Dubai South Price</h3>
+            <h3 className="font-display mt-4 text-[17px] font-semibold text-gold-dark">Waada Dubai South Price</h3>
             <p className="mt-1">
               Pricing is the first question buyers ask about{" "}
               <a
@@ -834,7 +828,7 @@ export default function Community() {
             </p>
 
             <h3 className="font-display mt-4 text-[17px] font-semibold text-gold-dark">
-              Waada Dubai Townhouses and Waada Townhouses Dubai South
+              Waada Townhouses in Dubai South
             </h3>
             <p className="mt-1">
               Families searching for Waada townhouses will mostly be looking at Rayhan 1. Rayhan 1 offers three-

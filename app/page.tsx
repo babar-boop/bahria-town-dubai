@@ -787,7 +787,7 @@ export default function Home() {
         <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-12">
           <div className="text-center">
             <h2 className="font-display text-[36px] leading-tight text-ink sm:text-[44px]">
-              Bahria Town Dubai <span className="text-gold">Prices &amp; Payment Plan</span>
+              Prices and the Waada <span className="text-gold">Payment Plan</span>
             </h2>
           </div>
           <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] leading-relaxed text-stone-600">
@@ -1109,27 +1109,17 @@ export default function Home() {
       <section id="lifestyle" className="scroll-mt-4 bg-cream py-14 sm:py-16">
         <div className="mx-auto max-w-7xl space-y-6 px-4 text-[15px] leading-relaxed text-stone-700 sm:px-6">
           <div>
-            <h2 className="text-[20px] font-semibold text-gold-dark">Villas for sale in Bahria Town</h2>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Townhouses and Villas at Waada</h2>
             <p className="mt-2">
-              There are multiple platforms and local agents where you can explore real estate opportunities
-              in Bahria Town Dubai, the most prestigious place to live. These are the most popular websites
-              where anyone can find real estate listings easily with just one click in Dubai.
+              Waada&apos;s townhouses and villas stand in the Rayhan 1 and Raiha districts. Rayhan 1
+              offers three and four bedroom townhouses from AED 3,800,000, and Raiha offers four to
+              six bedroom villas from AED 4,900,000, with handover planned in Q4 2028 for both.
+              Every home is freehold and can be bought by a resident or an overseas buyer in the
+              same way.
             </p>
-            <p className="mt-2">
-              BT Properties Bahria Town Dubai South project has different types of villas available for
-              buying in Dubai including:
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-6">
-              <li>3-bedroom villa in Bahria Town Dubai</li>
-              <li>4-bedroom villa in Bahria Town</li>
-              <li>5-bedroom villa in Bahria Town</li>
-            </ul>
           </div>
           <div>
-
-          </div>
-          <div>
-            <h2 className="text-[20px] font-semibold text-gold-dark">Luxury amenities</h2>
+            <h2 className="text-[20px] font-semibold text-gold-dark">Amenities &amp; Facilities</h2>
             <ul className="mt-2 list-disc space-y-1 pl-6">
               <li>Futuristic kitchens and appliances</li>
               <li>Spacious bedrooms and bathrooms</li>
@@ -1344,23 +1334,30 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {HOME_FAQS.map((f, i) => {
-                const open = openFaq === i;
-                return (
-                  <button
-                    key={f.q}
-                    onClick={() => setOpenFaq(open ? -1 : i)}
-                    className="rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
-                  >
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
-                      <span className="shrink-0 text-[20px] leading-none text-gold-dark">{open ? "−" : "+"}</span>
-                    </span>
-                    {open && <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">{f.a}</span>}
-                  </button>
-                );
-              })}
+            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+              {[0, 1].map((col) => (
+                <div key={col} className="space-y-4">
+                  {HOME_FAQS.map((f, i) => ({ ...f, i }))
+                    .filter((_, i) => i % 2 === col)
+                    .map((f) => {
+                      const open = openFaq === f.i;
+                      return (
+                        <button
+                          type="button"
+                          key={f.q}
+                          onClick={() => setOpenFaq(open ? -1 : f.i)}
+                          className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                        >
+                          <span className="pointer-events-none flex items-start justify-between gap-3">
+                            <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
+                            <span className="shrink-0 text-[20px] leading-none text-gold-dark">{open ? "−" : "+"}</span>
+                          </span>
+                          {open && <span className="mt-3 block text-[13.5px] normal-case leading-relaxed tracking-normal text-stone-600">{f.a}</span>}
+                        </button>
+                      );
+                    })}
+                </div>
+              ))}
             </div>
             <a
               href="#contact"

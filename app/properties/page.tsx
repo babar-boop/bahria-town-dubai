@@ -81,9 +81,7 @@ export default function PropertiesListingPage() {
   const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
 
   const toggleFaq = (idx: number) => {
-    setOpenFaqs((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
-    );
+    setOpenFaqs((prev) => (prev.includes(idx) ? [] : [idx]));
   };
 
   const indexedFaqs = PROPERTIES_FAQS.map((f, idx) => ({ ...f, idx }));

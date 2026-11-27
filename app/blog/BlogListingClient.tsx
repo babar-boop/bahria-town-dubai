@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
 import { PROJECT_DETAIL_URL } from "../data";
-import type { BlogPost } from "../lib/blogApi";
+import { fetchLiveBlogListClient, type BlogPost } from "../lib/blogApi";
 
 const BLOG_FAQS = [
   {
@@ -53,17 +53,28 @@ const BLOG_FAQS = [
 ];
 
 export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
+  const [livePosts, setLivePosts] = useState<BlogPost[]>(posts);
   const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
 
+  useEffect(() => {
+    let active = true;
+    fetchLiveBlogListClient().then((fresh) => {
+      if (active && fresh && fresh.length > 0) {
+        setLivePosts(fresh);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const toggleFaq = (idx: number) => {
-    setOpenFaqs((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
-    );
+    setOpenFaqs((prev) => (prev.includes(idx) ? [] : [idx]));
   };
 
-  const featured = posts[0];
-  const side = posts.slice(1, 4);
-  const latest = posts.slice(4, 10);
+  const featured = livePosts[0];
+  const side = livePosts.slice(1, 4);
+  const latest = livePosts.slice(4, 10);
 
   const indexedFaqs = BLOG_FAQS.map((f, idx) => ({ ...f, idx }));
   const faqCol1 = indexedFaqs.filter((_, idx) => idx % 2 === 0);
