@@ -1043,10 +1043,10 @@ export default function Home() {
               <span className="block text-gold">Waada in Dubai South</span>
             </h2>
             <p className="mt-6 text-[15px] leading-relaxed text-stone-600">
-              BT Dubai South is the new master community that&rsquo;s quickly becoming the favourite option
-              for buyers looking for great value and a family-friendly community, developed by Bahria at is
-              a self-sufficient community with a vast range of lifestyle amenities, educational options,
-              healthcare services, and retail outlets.
+              BT Dubai South is the new master community that is quickly becoming the favourite option
+              for buyers looking for great value and a family friendly community. Developed by BT
+              Properties, it is a self sufficient community with a vast range of lifestyle amenities,
+              educational options, healthcare services and retail outlets.
             </p>
             <ul className="mt-6 space-y-3.5 text-[14.5px] leading-relaxed text-stone-600">
               {[
