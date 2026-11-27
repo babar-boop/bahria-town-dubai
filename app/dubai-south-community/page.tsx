@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL, CARD_DETAIL_URL } from "../data";
+import { PROPERTY_DETAILS, DISTRICTS, PROJECT_DETAIL_URL } from "../data";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
@@ -152,7 +152,19 @@ const GALLERY = [
   { img: "/images/orig-cascada-kitchen.jpg", alt: "Kitchen and dining at Cascada, Waada", span: "" },
 ];
 
-const SALE_TABS = ["Apartment", "Villa", "Townhouse"] as const;
+const SALE_TABS = ["All", "Apartment", "Villa", "Townhouse"] as const;
+
+const SALE_PROJECTS_BY_TAB: Record<(typeof SALE_TABS)[number], string[]> = {
+  All: ["waada", "altura", "altura-2", "cascada", "cascada-2", "raima", "raiha", "rayhan"],
+  Apartment: ["waada", "altura", "altura-2", "cascada", "cascada-2"],
+  Villa: ["raima", "raiha"],
+  Townhouse: ["rayhan"],
+};
+
+function formatPlanLabel(plan?: string) {
+  if (plan === "soon") return "Update Soon";
+  return "70/30";
+}
 
 function WhyIcon({ kind }: { kind: string }) {
   const common = "h-12 w-12 text-gold-dark";
@@ -191,7 +203,7 @@ function WhyIcon({ kind }: { kind: string }) {
 export default function Community() {
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<string>("overview");
-  const [saleTab, setSaleTab] = useState<(typeof SALE_TABS)[number]>("Apartment");
+  const [saleTab, setSaleTab] = useState<(typeof SALE_TABS)[number]>("All");
   const [district, setDistrict] = useState(0);
   const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
   const whyTrackRef = useRef<HTMLDivElement>(null);
@@ -213,7 +225,9 @@ export default function Community() {
   const scrollWhy = (dir: 1 | -1) => {
     whyTrackRef.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
   };
-  const visibleSale = PRICE_CARDS.filter((c) => c.type === saleTab);
+  const visibleSale = SALE_PROJECTS_BY_TAB[saleTab]
+    .map((slug) => PROPERTY_DETAILS[slug])
+    .filter(Boolean);
 
   return (
     <main className="bg-white text-ink">
@@ -415,16 +429,20 @@ export default function Community() {
           ))}
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleSale.map((c) => (
-            <article key={c.title} className="group relative overflow-hidden rounded-xl shadow-lg">
+          {visibleSale.map((p) => (
+            <a
+              key={p.slug}
+              href={`/project/${p.slug}`}
+              className="group relative block overflow-hidden rounded-xl shadow-lg"
+            >
               <Image
-                src={c.img}
-                alt={c.title}
+                src={p.hero}
+                alt={p.name}
                 width={1200}
                 height={800}
                 className="h-[460px] w-full object-cover transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#8a6d4b]/95 via-[#8a6d4b]/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent" />
               <span className="absolute left-4 top-4 rounded-md bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-ink">
                 Offplan Project
               </span>
@@ -432,31 +450,27 @@ export default function Community() {
                 BT PROPERTIES
               </span>
               <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">Featured Developer</p>
-                <p className="mt-1 font-display text-[26px] uppercase leading-tight">{c.title}</p>
-                <p className="mt-1 text-[13px] text-white/85">&bull; Waada, Dubai South</p>
+                <p className="font-display text-[26px] uppercase leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">{p.name}</p>
+                <p className="mt-1 text-[13px] text-white/85">&bull; Dubai South</p>
                 <div className="mt-4 flex items-end justify-between border-t border-white/40 pt-4 text-[13px]">
                   <span>
                     <span className="block text-white/75">Plan</span>
-                    <strong className="mt-0.5 block text-[16px]">70/30</strong>
+                    <strong className="mt-0.5 block text-[16px]">{formatPlanLabel(p.paymentPlan)}</strong>
                   </span>
                   <span>
                     <span className="block text-white/75">Handover</span>
-                    <strong className="mt-0.5 block text-[16px]">Q4 2028</strong>
+                    <strong className="mt-0.5 block text-[16px]">{p.handover || "TBA"}</strong>
                   </span>
                   <span className="text-right">
                     <span className="block text-white/75">Price</span>
                     <strong className="mt-0.5 block text-[16px]">Ask For Price</strong>
                   </span>
                 </div>
-                <a
-                  href={CARD_DETAIL_URL[PRICE_CARDS.indexOf(c)]}
-                  className="mt-4 block rounded-lg bg-white py-3 text-center text-[14px] font-semibold text-gold-dark transition hover:bg-gold-light"
-                >
+                <span className="mt-4 block rounded-lg bg-white py-3 text-center text-[14px] font-semibold text-gold-dark transition group-hover:bg-gold-light">
                   View Project
-                </a>
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
 

@@ -35,6 +35,8 @@ Viewing form, footer.
 
 ## Content & SEO Text Updates Log
 
+- **Updated `/dubai-south-community` Properties Cards to Project Detail Cards**: Updated `app/dubai-south-community/page.tsx` so `Apartment`, `Villa`, and `Townhouse` tabs display the respective `PROPERTY_DETAILS` projects (cover image, project name, plan, handover, `Ask For Price`), removed the `Featured Developer` eyebrow text, and made each full card link directly to `/project/<slug>`.
+
 - **Fixed Case-Sensitive `/BT/Waada/` Image Paths for Linux/Vercel**: Replaced all 15 lowercase `/BT/waada/` paths in `app/data.ts` with `/BT/Waada/` to match `public/BT/Waada/` on case-sensitive Linux/Vercel servers.
 
 - **Removed Hero Sidebar Price (`p.from`) on Project Detail Pages**: Removed `<p ...>{p.from}</p>` (e.g. `From AED 500,000`) above the `Register Interest` / `Download Brochure` buttons in `app/project/[slug]/PropertyDetailClient.tsx`.
