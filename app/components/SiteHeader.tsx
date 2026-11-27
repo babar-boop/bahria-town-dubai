@@ -24,10 +24,12 @@ export default function SiteHeader({
   homePrefix,
   onProjectSelect,
   light = false,
+  hideAppointment = false,
 }: {
   homePrefix: string;
   onProjectSelect?: (key: string | null) => void;
   light?: boolean;
+  hideAppointment?: boolean;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
@@ -171,14 +173,16 @@ export default function SiteHeader({
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <a
-            href={`${homePrefix}#contact`}
-            onClick={(e) => handleContactClick(e)}
-            className={`hidden rounded-full px-5 py-2 text-[13px] font-medium shadow sm:block ${light ? "bg-gold text-white hover:bg-gold-dark" : "bg-white text-ink hover:bg-gold-light"
-              }`}
-          >
-            Make an Appointment
-          </a>
+          {!hideAppointment && (
+            <a
+              href={`${homePrefix}#contact`}
+              onClick={(e) => handleContactClick(e)}
+              className={`hidden rounded-full px-5 py-2 text-[13px] font-medium shadow sm:block ${light ? "bg-gold text-white hover:bg-gold-dark" : "bg-white text-ink hover:bg-gold-light"
+                }`}
+            >
+              Make an Appointment
+            </a>
+          )}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className={`rounded-full border p-2 lg:hidden ${light ? "border-stone-300 text-ink" : "border-white/40 text-white"}`}
@@ -264,13 +268,15 @@ export default function SiteHeader({
                 </div>
               )}
             </div>
-            <a
-              href={`${homePrefix}#contact`}
-              onClick={(e) => handleContactClick(e, true)}
-              className={`rounded-full px-5 py-2.5 text-center font-medium ${light ? "bg-gold text-white" : "bg-white text-ink"}`}
-            >
-              Make an Appointment
-            </a>
+            {!hideAppointment && (
+              <a
+                href={`${homePrefix}#contact`}
+                onClick={(e) => handleContactClick(e, true)}
+                className={`rounded-full px-5 py-2.5 text-center font-medium ${light ? "bg-gold text-white" : "bg-white text-ink"}`}
+              >
+                Make an Appointment
+              </a>
+            )}
           </div>
         </div>
       )}

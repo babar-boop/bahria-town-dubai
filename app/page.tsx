@@ -833,7 +833,7 @@ export default function Home() {
       {/* =========================== WATCH VIDEO ================================ */}
       <section id="watch-video" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6">
         <div className="rounded-3xl border border-stone-200/80 bg-sand/50 p-6 sm:p-10 lg:p-12">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_340px]">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_520px]">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-dark shadow-sm">
                 BT Properties · Dubai South
@@ -856,14 +856,14 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-black/10">
-              <video
-                ref={promoVideoRef}
-                src="/BT%20Properties(English).mp4"
-                controls
-                playsInline
-                preload="metadata"
-                className="aspect-[9/16] w-full object-cover"
+            <div className="w-full overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-black/10">
+              <iframe
+                src="https://www.youtube.com/embed/YILnnufPRsk?autoplay=1&mute=1&playsinline=1&rel=0"
+                title="Inside Cascada by BT Properties | 3BR Model Apartment Tour in Dubai South"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="aspect-video w-full border-0"
               />
             </div>
           </div>

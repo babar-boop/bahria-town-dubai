@@ -96,6 +96,9 @@ export async function submitLead(input: LeadSubmissionInput): Promise<{ ok: bool
     if (!res.ok || !data.ok) {
       return { ok: false, error: data.error || "Unable to submit right now. Please try again." };
     }
+    if (typeof window !== "undefined") {
+      window.location.assign("/thank-you");
+    }
     return { ok: true };
   } catch {
     return { ok: false, error: "Network error. Please check your connection and try again." };
