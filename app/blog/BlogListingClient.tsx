@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import Breadcrumb from "../components/Breadcrumb";
 import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
 import { PROJECT_DETAIL_URL } from "../data";
@@ -115,9 +116,11 @@ export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
         </div>
       </header>
 
+      <Breadcrumb items={[{ label: "Blogs" }]} />
+
       {/* ====================== FEATURED + SIDE ARTICLES ====================== */}
       {featured && (
-        <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10">
           <div className="grid items-start gap-6 lg:grid-cols-[1.7fr_1fr]">
             <a
               href={`/blog/${featured.slug}`}

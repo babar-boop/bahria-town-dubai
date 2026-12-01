@@ -18,7 +18,6 @@ import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
-import DisclaimerSection from "../components/DisclaimerSection";
 import { LOCAL_FLAG_ISO2 } from "../components/flags";
 import { PROJECT_DETAIL_URL } from "../data";
 import { submitLead } from "../lib/submitLead";
@@ -421,8 +420,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      <DisclaimerSection />
 
       {/* =============================== FOOTER =============================== */}
       <SiteFooter />

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { FAQS, PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL, CARD_DETAIL_URL } from "../data";
+import { FAQS, PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL, CARD_DETAIL_URL, getCardPriceLabel } from "../data";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
@@ -389,8 +389,8 @@ export default function Community() {
                     <strong className="mt-0.5 block text-[16px]">Q4 2028</strong>
                   </span>
                   <span className="text-right">
-                    <span className="block text-white/75">From</span>
-                    <strong className="mt-0.5 block text-[16px]">{c.price.replace("From ", "")}</strong>
+                    <span className="block text-white/75">Price</span>
+                    <strong className="mt-0.5 block text-[16px]">{getCardPriceLabel(c.title)}</strong>
                   </span>
                 </div>
                 <a
@@ -545,8 +545,7 @@ export default function Community() {
           <Image src="/images/orig-waada-masterplan-plan.jpg" alt="" fill className="object-cover" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-[13px] uppercase tracking-[0.25em] text-white/80">Interactive Map</p>
-          <h2 className="mt-3 max-w-xl font-display text-[38px] leading-tight text-white sm:text-[46px]">
+          <h2 className="max-w-xl font-display text-[38px] leading-tight text-white sm:text-[46px]">
             Find Your District Within The Masterplan
           </h2>
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]">

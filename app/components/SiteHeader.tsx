@@ -59,7 +59,7 @@ export default function SiteHeader({
   };
 
   return (
-    <div className="relative z-30 mx-auto max-w-7xl px-4 pt-5 sm:px-6">
+    <div className="relative z-30 mx-auto w-full max-w-7xl px-4 pt-5 sm:px-6">
       <nav
         className={`flex items-center justify-between gap-4 rounded-full px-4 py-2.5 sm:px-6 ${light
           ? "border border-stone-200 bg-white shadow-[0_2px_24px_rgba(0,0,0,0.07)]"
@@ -84,9 +84,12 @@ export default function SiteHeader({
             onMouseEnter={() => setProjectsOpen(true)}
             onMouseLeave={() => setProjectsOpen(false)}
           >
-            <button
-              type="button"
-              onClick={() => setProjectsOpen(!projectsOpen)}
+            <a
+              href="/projects"
+              onClick={() => {
+                setProjectsOpen(false);
+                setMenuOpen(false);
+              }}
               aria-expanded={projectsOpen}
               aria-haspopup="true"
               className={`flex items-center gap-1 cursor-pointer ${btnCls}`}
@@ -99,7 +102,7 @@ export default function SiteHeader({
               >
                 <path d="M6 9l6 6 6-6z" />
               </svg>
-            </button>
+            </a>
             <div
               className={`absolute left-0 top-full z-50 pt-1 w-72 ${projectsOpen ? "block" : "hidden group-hover:block"
                 }`}
@@ -203,16 +206,26 @@ export default function SiteHeader({
             <a href="/about" onClick={() => setMenuOpen(false)}>About us</a>
             <a href="/why-invest" onClick={() => setMenuOpen(false)}>Why Invest</a>
             <div>
-              <button
-                onClick={() => setMobileProjectsOpen(!mobileProjectsOpen)}
-                aria-expanded={mobileProjectsOpen}
-                className="flex w-full items-center justify-between"
-              >
-                Projects
-                <svg viewBox="0 0 24 24" fill="currentColor" className={`h-4 w-4 transition-transform ${mobileProjectsOpen ? "rotate-180" : ""}`}>
-                  <path d="M6 9l6 6 6-6z" />
-                </svg>
-              </button>
+              <div className="flex w-full items-center justify-between">
+                <a
+                  href="/projects"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex-1"
+                >
+                  Projects
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setMobileProjectsOpen(!mobileProjectsOpen)}
+                  aria-expanded={mobileProjectsOpen}
+                  aria-label="Toggle projects menu"
+                  className="p-1"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className={`h-4 w-4 transition-transform ${mobileProjectsOpen ? "rotate-180" : ""}`}>
+                    <path d="M6 9l6 6 6-6z" />
+                  </svg>
+                </button>
+              </div>
               {mobileProjectsOpen && (
                 <div className={`mt-2 flex flex-col gap-1 rounded-2xl p-2 text-[14px] ${light ? "bg-sand" : "bg-white/10"}`}>
                   {PROJECTS.map((p) => {

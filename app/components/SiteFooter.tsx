@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
+import DisclaimerSection from "./DisclaimerSection";
 import { buildWhatsAppUrl } from "../lib/contact";
 
 const EXPLORE_LINKS: { label: string; href: string }[] = [
@@ -24,6 +25,8 @@ const EXPLORE_LINKS: { label: string; href: string }[] = [
 
 export default function SiteFooter() {
   const pathname = usePathname() || "/";
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  const showDisclaimer = normalizedPath !== "/thank-you";
   const waHref = buildWhatsAppUrl({ path: pathname });
 
   const syncWhatsAppHref = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
@@ -41,11 +44,15 @@ export default function SiteFooter() {
   };
 
   return (
-    <footer className="relative z-10 bg-[#141210] text-white">
+    <>
+      {showDisclaimer && <DisclaimerSection />}
+      <footer className="relative z-10 bg-[#141210] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo dark />
-
+          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-white/75">
+            BT Properties is the international arm of Bahria Town, founded in 1995.
+          </p>
         </div>
         <div>
           <h3 className="font-display text-[18px] text-gold-light">Explore</h3>
@@ -107,5 +114,6 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

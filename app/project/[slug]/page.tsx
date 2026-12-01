@@ -9,9 +9,9 @@ import PropertyDetailClient from "./PropertyDetailClient";
 
 const PROPERTY_SEO: Record<string, { title: string; description: string; h1?: string }> = {
   raiha: {
-    title: "Raiha Villas at Waada by BT Properties: Prices & Plans",
+    title: "Raiha at Waada by BT Properties: Prices & Payment Plans",
     description:
-      "Raiha Villas at Waada by BT Properties: 4 and 6 bed villas in Dubai South from AED 3,900,000, 70/30 plan, handover Q4 2028. Prices and floor plans.",
+      "Raiha Villas at Waada by BT Properties: 4 and 6 bed villas in Dubai South from AED 4,900,000, 70/30 plan, handover Q4 2028. Prices and floor plans.",
     h1: "Raiha Villas at Waada by BT Properties",
   },
   cascada: {

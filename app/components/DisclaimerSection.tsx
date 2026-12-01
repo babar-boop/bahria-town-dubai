@@ -14,12 +14,13 @@ export default function DisclaimerSection() {
               DISCLAIMER
             </h2>
             <p className="mt-2 text-[14.5px] leading-[1.75] text-stone-700">
-              Its not official Bahria Town Dubai website. We inform that all property information
-              provided on this website is for general guidance only and does not constitute a
-              formal offer. Prices, availability, and property details may change at any time
-              without prior notice. Images are for illustrative purposes and may not reflect
-              actual properties. For the most accurate and up-to-date information, please contact
-              us directly through the details provided on the website.
+              This is not the official website of BT Properties. All property information is
+              provided for guidance and is confirmed in writing before any booking. We inform that
+              all property information provided on this website is for general guidance only and
+              does not constitute a formal offer. Prices, availability, and property details may
+              change at any time without prior notice. Images are for illustrative purposes and may
+              not reflect actual properties. For the most accurate and up-to-date information, please
+              contact us directly through the details provided on the website.
             </p>
           </div>
         </div>

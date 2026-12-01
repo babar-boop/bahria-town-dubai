@@ -15,7 +15,7 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
-import { PRICE_CARDS, CARD_DETAIL_URL, PROJECT_DETAIL_URL, LISTING_ANALYTICS } from "../data";
+import { PRICE_CARDS, CARD_DETAIL_URL, PROJECT_DETAIL_URL, LISTING_ANALYTICS, getCardPriceLabel } from "../data";
 
 type SortKey = "name" | "price-asc" | "price-desc" | "size";
 type TypeFilter = "All" | "Apartment" | "Townhouse" | "Villa";
@@ -255,8 +255,8 @@ export default function PropertiesListingPage() {
                         <strong className="mt-0.5 block text-[16px]">{c.handover}</strong>
                       </span>
                       <span className="text-right">
-                        <span className="block text-white/75">From</span>
-                        <strong className="mt-0.5 block text-[16px]">{c.price.replace("From ", "")}</strong>
+                        <span className="block text-white/75">Price</span>
+                        <strong className="mt-0.5 block text-[16px]">{getCardPriceLabel(c.title)}</strong>
                       </span>
                     </div>
                     <a

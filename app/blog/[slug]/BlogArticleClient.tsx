@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
+import Breadcrumb from "../../components/Breadcrumb";
 import FaqSchema from "../../components/FaqSchema";
 import LeadForm from "../../components/LeadForm";
 import ListingAlertsSidebar from "../../components/ListingAlertsSidebar";
@@ -97,21 +98,16 @@ export default function BlogArticleClient({
         />
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 pb-24 pt-14 text-center sm:px-6">
-          <p className="text-[13px] uppercase tracking-[0.2em] text-white/80">
-            <a href="/" className="hover:text-white">Home</a>
-            {"  /  "}
-            <a href="/blog" className="hover:text-white">Blog</a>
-            {"  /  "}
-            <span className="text-white">{a.category}</span>
-          </p>
-          <h1 className="mt-6 font-display text-[40px] leading-[1.1] text-white sm:text-[56px]">{a.title}</h1>
+          <h1 className="font-display text-[40px] leading-[1.1] text-white sm:text-[56px]">{a.title}</h1>
           <p className="mt-5 text-[17px] leading-relaxed text-white/90">{a.excerpt}</p>
           <p className="mt-4 text-[13px] uppercase tracking-[0.16em] text-white/70">{a.date}</p>
         </div>
       </header>
 
+      <Breadcrumb items={[{ label: "Blogs", href: "/blog" }, { label: a.title }]} />
+
       {/* ============================== ARTICLE =============================== */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
           <article className="min-w-0">
             {a.fullHtml ? (

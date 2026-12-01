@@ -3,7 +3,7 @@ import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import LeadForm from "../components/LeadForm";
-import { CARD_PROJECT, PRICE_CARDS } from "../data";
+import { CARD_PROJECT, PRICE_CARDS, getCardPriceLabel } from "../data";
 import { buildPageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -28,7 +28,7 @@ const PRICE_ROWS = PRICE_CARDS.map((card, idx) => ({
   unit: card.title,
   project: CARD_PROJECT[idx],
   size: card.size,
-  price: "Ask For Price",
+  price: getCardPriceLabel(card.title),
   handover: card.handover,
 }));
 

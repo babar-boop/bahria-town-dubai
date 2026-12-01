@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
-import DisclaimerSection from "../components/DisclaimerSection";
 import { buildPageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -288,7 +287,6 @@ export default function TermsAndConditionsPage() {
       </section>
 
       {/* =============================== FOOTER =============================== */}
-      <DisclaimerSection />
       <SiteFooter />
     </main>
   );

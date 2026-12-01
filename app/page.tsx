@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
-import { PROJECTS, PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL } from "./data";
+import { PROJECTS, PRICE_CARDS, DISTRICTS, PROJECT_DETAIL_URL, getCardPriceLabel } from "./data";
 import { LOCAL_FLAG_ISO2 } from "./components/flags";
 import { CONTACT_PHONE_LOCAL } from "./lib/contact";
 import AmenityIcon, { AMENITIES } from "./components/AmenityIcon";
@@ -38,10 +38,10 @@ const EXPLORE = [
 ];
 
 const GALLERY = [
-  { img: "/images/orig-waada-community-pool.jpg", alt: "Community pool at Waada", span: "row-span-2" },
+  { img: "/images/orig-waada-community-pool.jpg", alt: "Community pool at Waada", span: "col-span-2 md:col-span-1 md:row-span-2" },
   { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom", span: "col-span-2" },
   { img: "/images/orig-cascada-bedroom.jpg", alt: "Bedroom", span: "" },
-  { img: "/images/orig-cascada-dining.jpg", alt: "Dining area", span: "row-span-2" },
+  { img: "/images/orig-cascada-dining.jpg", alt: "Dining area", span: "md:row-span-2" },
   { img: "/images/orig-rayhan-th-10.jpg", alt: "Living room", span: "" },
   { img: "/images/orig-cascada-kitchen.jpg", alt: "Dining and kitchen", span: "" },
 ];
@@ -741,7 +741,7 @@ export default function Home() {
                   <div className="p-5 text-center text-white">
                     <p className="font-display text-[16px] uppercase tracking-wide">{c.title}</p>
                     <p className="mt-1 text-[14px] text-white/85">{c.size}</p>
-                    <p className="mt-1.5 text-[15px] font-semibold tracking-wide text-gold-light">Ask For Price</p>
+                    <p className="mt-1.5 text-[15px] font-semibold tracking-wide text-gold-light">{getCardPriceLabel(c.title)}</p>
                   </div>
                 </article>
               ))}
@@ -774,7 +774,7 @@ export default function Home() {
             <button
               type="button"
               onClick={openEnquiry}
-              className="inline-block cursor-pointer rounded-lg bg-white px-7 py-3.5 text-[13px] font-medium uppercase tracking-wide text-bark shadow hover:bg-gold-light"
+              className="inline-block cursor-pointer rounded-lg bg-white px-5 py-3 text-[12.5px] font-medium uppercase tracking-wide text-bark shadow hover:bg-gold-light sm:px-7 sm:py-3.5 sm:text-[13px]"
             >
               Explore apartments, townhouses, &amp; villas by Waada by BT Properties
             </button>
@@ -783,14 +783,14 @@ export default function Home() {
       </section>
 
       {/* ============================ PAYMENT PLAN ============================ */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-12">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="rounded-3xl border border-stone-200 bg-white p-5 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-12">
           <div className="text-center">
-            <h2 className="font-display text-[36px] leading-tight text-ink sm:text-[44px]">
+            <h2 className="font-display text-[32px] leading-tight text-ink sm:text-[44px]">
               Prices and the Waada <span className="text-gold">Payment Plan</span>
             </h2>
           </div>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] leading-relaxed text-stone-600">
+          <p className="mx-auto mt-5 max-w-3xl text-center text-[14.5px] leading-relaxed text-stone-600 sm:mt-6 sm:text-[15px]">
             Bahria Town Dubai by BT Properties at Dubai South offers a flexible and affordable payment plan
             designed to meet the needs of all buyers. With a low booking amount and easy installments spread
             across the construction period, owning your dream home is now within reach. This buyer-friendly
@@ -805,19 +805,21 @@ export default function Home() {
           </div>
           <div className="mt-8 divide-y divide-stone-200">
             {[
-              { dot: "bg-gold", title: "On Booking", pct: "10 %", pill: "bg-gold text-white", tag: "On Booking" },
-              { dot: "bg-ink", title: "During Construction", pct: "55 %", pill: "bg-ink text-white", tag: "During Construction" },
-              { dot: "bg-stone-400", title: "On Handover", pct: "5 %", pill: "bg-stone-400 text-white", tag: "On Handover" },
-              { dot: "bg-gold-dark", title: "Post-Handover · 2 Years", pct: "30 %", pill: "bg-gold-dark text-white", tag: "Post-Handover" },
+              { dot: "bg-gold", title: "On Booking", pct: "10%", pill: "bg-gold text-white", tag: "On Booking" },
+              { dot: "bg-ink", title: "During Construction", pct: "55%", pill: "bg-ink text-white", tag: "During Construction" },
+              { dot: "bg-stone-400", title: "On Handover", pct: "5%", pill: "bg-stone-400 text-white", tag: "On Handover" },
+              { dot: "bg-gold-dark", title: "Post-Handover · 2 Years", pct: "30%", pill: "bg-gold-dark text-white", tag: "Post-Handover" },
             ].map((r) => (
-              <div key={r.title} className="flex items-center justify-between gap-4 py-6">
-                <div className="flex items-center gap-4">
-                  <span className={`h-4 w-4 shrink-0 rounded-full ${r.dot}`} />
-                  <p className="text-[17px] font-semibold">{r.title}</p>
+              <div key={r.title} className="flex items-center justify-between gap-3 py-5 sm:gap-4 sm:py-6">
+                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                  <span className={`h-3.5 w-3.5 shrink-0 rounded-full sm:h-4 sm:w-4 ${r.dot}`} />
+                  <p className="text-[15px] font-semibold leading-snug sm:text-[17px]">{r.title}</p>
                 </div>
-                <div className="text-right">
-                  <span className={`inline-block rounded-lg px-6 py-2 text-[20px] font-bold ${r.pill}`}>{r.pct}</span>
-                  <p className="mt-1 text-[12px] text-stone-400">{r.tag}</p>
+                <div className="shrink-0 text-right">
+                  <span className={`inline-block min-w-[82px] whitespace-nowrap rounded-lg px-4 py-2 text-center text-[17px] font-bold sm:min-w-[104px] sm:px-6 sm:text-[20px] ${r.pill}`}>
+                    {r.pct}
+                  </span>
+                  <p className="mt-1 whitespace-nowrap text-[11px] text-stone-400 sm:text-[12px]">{r.tag}</p>
                 </div>
               </div>
             ))}
@@ -876,14 +878,14 @@ export default function Home() {
           <h2 className="font-display text-[40px] sm:text-[46px]">
             Amenities &amp; <span className="text-gold">Facilities</span>
           </h2>
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {AMENITIES.map((a) => (
               <div
                 key={a.name}
-                className="flex items-center gap-4 rounded-xl border border-gold/50 bg-white px-5 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-gold/50 bg-white px-3.5 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-4 sm:px-5 sm:py-6"
               >
                 <AmenityIcon kind={a.icon} />
-                <span className="text-[14px] font-medium leading-snug">{a.name}</span>
+                <span className="min-w-0 text-[13px] font-medium leading-snug sm:text-[14px]">{a.name}</span>
               </div>
             ))}
           </div>
@@ -910,8 +912,7 @@ export default function Home() {
           <Image src="/images/orig-waada-masterplan-plan.jpg" alt="" fill className="object-cover" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-[13px] uppercase tracking-[0.25em] text-white/80">Interactive Map</p>
-          <h2 className="mt-3 max-w-xl font-display text-[38px] leading-tight text-white sm:text-[46px]">
+          <h2 className="max-w-xl font-display text-[38px] leading-tight text-white sm:text-[46px]">
             Find Your District Within The Masterplan
           </h2>
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]">

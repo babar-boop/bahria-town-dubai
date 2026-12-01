@@ -15,7 +15,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { FAQS, DISTRICTS, PAYMENT_PLAN_7030, PROPERTY_DETAILS, PROJECT_DETAIL_URL } from "../../data";
+import { FAQS, DISTRICTS, PAYMENT_PLAN_7030, PROPERTY_DETAILS, PROJECT_DETAIL_URL, getCardPriceLabel } from "../../data";
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
 import LeadForm from "../../components/LeadForm";
@@ -37,9 +37,10 @@ export default function PropertyDetailClient({
   h1?: string;
 }) {
 
+  const defaultDistrictIdx = DISTRICTS.findIndex((d) => p.slug.startsWith(d.name.toLowerCase()));
   const [heroImg, setHeroImg] = useState(p.hero);
   const [activeTab, setActiveTab] = useState("overview");
-  const [district, setDistrict] = useState(0);
+  const [district, setDistrict] = useState(defaultDistrictIdx >= 0 ? defaultDistrictIdx : 0);
   const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
   const [showMoreSizes, setShowMoreSizes] = useState(false);
 
@@ -53,7 +54,12 @@ export default function PropertyDetailClient({
   const faqCol1 = allFaqs.filter((_, idx) => idx % 2 === 0);
   const faqCol2 = allFaqs.filter((_, idx) => idx % 2 === 1);
   const shortName = p.shortName || p.name.split(" ")[0];
-  const visibleTabs = p.slug === "waada" ? TABS.filter((t) => t.key !== "floor-plan") : TABS;
+  const visibleTabs =
+    p.slug === "waada-phase-2"
+      ? TABS.filter((t) => t.key !== "floor-plan" && t.key !== "payment-plan")
+      : p.slug === "waada"
+        ? TABS.filter((t) => t.key !== "floor-plan")
+        : TABS;
   const paymentPlanTitle = p.paymentPlanTitle || shortName;
   const paymentStages = p.paymentStages || PAYMENT_PLAN_7030;
   const amenitiesList = p.amenities || AMENITIES;
@@ -129,7 +135,7 @@ export default function PropertyDetailClient({
             Home
           </a>
           <span>&gt;</span>
-          <a href="/properties" className="hover:text-gold-dark">BT Properties</a>
+          <a href="/projects" className="hover:text-gold-dark">Projects</a>
           <span>&gt;</span>
           <span className="text-stone-600">{p.name}</span>
         </nav>
@@ -289,7 +295,9 @@ export default function PropertyDetailClient({
             )}
           </div>
           <div className="rounded-2xl border border-stone-200 p-8 shadow-[0_10px_40px_rgba(0,0,0,0.04)]">
-            <h3 className="font-display text-[26px]">Payment plan</h3>
+            <h3 className="font-display text-[26px]">
+              {p.paymentPlan === "soon" ? "Launch status" : "Payment plan"}
+            </h3>
             {p.paymentPlan === "soon" ? (
               <p className="mt-3 text-[15px] leading-relaxed text-stone-600">
                 Prices and the payment plan for Waada Phase 2 are announcing soon. Register your interest below
@@ -317,7 +325,7 @@ export default function PropertyDetailClient({
           href="#contact"
           className="mt-6 inline-block rounded-lg bg-gold px-7 py-3 text-[14px] font-semibold text-white shadow hover:bg-gold-dark"
         >
-          BT Payment Plan Offer
+          {p.paymentPlan === "soon" ? "Register Interest" : "BT Payment Plan Offer"}
         </a>
       </section>
 
@@ -342,7 +350,15 @@ export default function PropertyDetailClient({
           <div className="overflow-hidden rounded-2xl shadow-lg">
             <Image
               src={p.featuresImg}
-              alt={`${p.name} residential towers`}
+              alt={
+                p.slug === "rayhan"
+                  ? "Rayhan 1 townhouses at Waada"
+                  : p.slug === "raiha"
+                    ? "Raiha Villas at Waada villa exterior"
+                    : p.slug === "waada-phase-2"
+                      ? "Waada community park and green spaces"
+                      : `${p.name} residential towers`
+              }
               width={1600}
               height={1000}
               className="aspect-[16/10] w-full object-cover"
@@ -352,6 +368,7 @@ export default function PropertyDetailClient({
       </section>
 
       {/* =========================== PAYMENT PLAN ============================ */}
+      {p.paymentPlan !== "soon" && (
       <section id="payment-plan" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 sm:px-6">
         <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -362,37 +379,30 @@ export default function PropertyDetailClient({
               Get Payment Plan
             </a>
           </div>
-          {p.paymentPlan === "soon" ? (
-            <p className="mt-8 text-[15px] leading-relaxed text-stone-600">
-              Prices and the payment plan for Waada Phase 2 are announcing soon. Register your interest below
-              and our team will share the launch details first.
-            </p>
-          ) : (
-            <>
-              <div className="mt-8 divide-y divide-stone-200">
-                {paymentStages.map((r) => (
-                  <div key={r.title} className="flex items-center justify-between gap-4 py-6">
-                    <div className="flex items-center gap-4">
-                      <span className={`h-4 w-4 shrink-0 rounded-full ${r.dot}`} />
-                      <p className="text-[18px] font-bold">{r.title}</p>
-                    </div>
-                    <div className="text-right">
-                      <span className={`inline-block min-w-[92px] rounded-lg px-4 py-2.5 text-center text-[18px] font-bold ${r.pill}`}>
-                        {r.pct}
-                      </span>
-                      <span className="mt-1.5 block text-[12.5px] text-stone-400">{r.tag}</span>
-                    </div>
-                  </div>
-                ))}
+          <div className="mt-8 divide-y divide-stone-200">
+            {paymentStages.map((r) => (
+              <div key={r.title} className="flex items-center justify-between gap-4 py-6">
+                <div className="flex items-center gap-4">
+                  <span className={`h-4 w-4 shrink-0 rounded-full ${r.dot}`} />
+                  <p className="text-[18px] font-bold">{r.title}</p>
+                </div>
+                <div className="text-right">
+                  <span className={`inline-block min-w-[92px] rounded-lg px-4 py-2.5 text-center text-[18px] font-bold ${r.pill}`}>
+                    {r.pct}
+                  </span>
+                  <span className="mt-1.5 block text-[12.5px] text-stone-400">{r.tag}</span>
+                </div>
               </div>
-              <p className="mt-4 text-[12.5px] text-stone-500">
-                Phase-1 launch plan for Waada by BT Properties. Instalments vary by building and release; a 4% DLD
-                registration fee applies separately.
-              </p>
-            </>
-          )}
+            ))}
+          </div>
+          <p className="mt-4 text-[12.5px] text-stone-500">
+            Phase-1 launch plan for Waada by BT Properties. Instalments vary by{" "}
+            {p.slug === "raiha" ? "villa type" : "building"} and release; a 4% DLD
+            registration fee applies separately.
+          </p>
         </div>
       </section>
+      )}
 
       {/* ============================= AMENITIES ============================= */}
       <section id="amenities" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 sm:px-6">
@@ -415,11 +425,23 @@ export default function PropertyDetailClient({
       </section>
 
       {/* ============================ FLOOR PLAN ============================= */}
-      {p.slug !== "waada" && (
+      {p.slug !== "waada" && p.slug !== "waada-phase-2" && (
       <section id="floor-plan" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 sm:px-6">
         <h2 className="font-display text-[38px] sm:text-[46px]">
-          {shortName} <span className="text-gold">Floor Plan</span>
+          {shortName}{" "}
+          <span className="text-gold">
+            {p.slug === "altura" || p.slug === "rayhan" || p.slug === "raiha" ? "Floor Plans" : "Floor Plan"}
+          </span>
         </h2>
+        {(p.slug === "altura" || p.slug === "rayhan" || p.slug === "raiha") && (
+          <p className="mt-3 max-w-2xl text-[15px] text-stone-600">
+            {p.slug === "rayhan"
+              ? "Request full 3 and 4-bedroom townhouse floor plan layouts and the current price list via WhatsApp or the enquiry form below — our team will send them directly."
+              : p.slug === "raiha"
+                ? "Request detailed 4 and 6-bedroom villa floor plan layouts and the current price list via WhatsApp or the enquiry form below — our team will send them directly."
+                : "Request full unit floor plans via WhatsApp or the enquiry form below — our team will send the detailed layouts directly."}
+          </p>
+        )}
         {p.floorPlans.length === 0 ? (
           <p className="mt-8 max-w-2xl rounded-2xl border border-stone-200 bg-cream p-6 text-[15px] leading-relaxed text-stone-600">
             Floor plans and prices for Waada Phase 2 are announcing soon. Register your interest below and our
@@ -461,7 +483,7 @@ export default function PropertyDetailClient({
                     </div>
                     <div className="flex items-center justify-between py-3">
                       <span className="text-stone-500">Price</span>
-                      <strong className="text-gold-dark">{f.price}</strong>
+                      <strong className="text-gold-dark">{getCardPriceLabel(f.name)}</strong>
                     </div>
                     <div className="flex items-center justify-between py-3">
                       <span className="text-stone-500">Category</span>
@@ -472,7 +494,9 @@ export default function PropertyDetailClient({
                     href={f.href || "#contact"}
                     className="mt-4 block rounded-lg bg-gold py-3 text-center text-[14px] font-semibold text-white hover:bg-gold-dark"
                   >
-                    View floor plan
+                    {(p.slug === "altura" || p.slug === "rayhan" || p.slug === "raiha") && !f.href
+                      ? "Get Floor Plans"
+                      : "View floor plan"}
                   </a>
                 </div>
               </article>
@@ -495,15 +519,18 @@ export default function PropertyDetailClient({
           <Image src="/images/orig-waada-masterplan-plan.jpg" alt="" fill className="object-cover" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-[13px] uppercase tracking-[0.25em] text-white/80">Interactive Map</p>
-          <h2 className="mt-3 max-w-xl font-display text-[38px] leading-tight text-white sm:text-[46px]">
+          <h2 className="max-w-xl font-display text-[38px] leading-tight text-white sm:text-[46px]">
             Find Your District Within The Masterplan
           </h2>
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]">
             <div className="overflow-hidden rounded-xl border border-white/20 shadow-xl">
               <Image
                 src="/images/community-masterplan.jpg"
-                alt={`Waada masterplan — ${DISTRICTS[district].name} district`}
+                alt={
+                  p.slug === "rayhan" || p.slug === "raiha" || p.slug === "waada-phase-2"
+                    ? "Waada masterplan"
+                    : `Waada masterplan — ${DISTRICTS[district].name} district`
+                }
                 width={1233}
                 height={764}
                 className="h-auto w-full object-cover"
@@ -518,6 +545,7 @@ export default function PropertyDetailClient({
                   key={d.name}
                   href={d.href}
                   onMouseEnter={() => setDistrict(i)}
+                  onFocus={() => setDistrict(i)}
                   className={`group flex items-center justify-between border-b border-white/25 py-4 text-left transition ${district === i ? "pl-2" : "opacity-85 hover:opacity-100"
                     }`}
                 >
@@ -700,15 +728,6 @@ export default function PropertyDetailClient({
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Raima at Waada. Buyers should request the approval and documentation directly from BT Properties or its authorised sales channel and confirm the current status for their specific unit before booking.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
@@ -726,11 +745,11 @@ export default function PropertyDetailClient({
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Al Maktoum International Airport: Update soon</li>
-                  <li>Expo City Dubai: Update soon</li>
-                  <li>Dubai Marina: Update soon</li>
-                  <li>Palm Jumeirah: Update soon</li>
-                  <li>Downtown Dubai: Update soon</li>
+                  <li>Al Maktoum International Airport: 7 minutes</li>
+                  <li>Expo City Dubai: 10 minutes</li>
+                  <li>Dubai Marina: 25-30 minutes</li>
+                  <li>Palm Jumeirah: 30-35 minutes</li>
+                  <li>Downtown Dubai: 35-40 minutes</li>
                 </ul>
               </div>
             </div>
@@ -899,15 +918,6 @@ export default function PropertyDetailClient({
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Altura 2 at Waada. Buyers should request the approval and documentation directly from BT Holdings or its authorised sales channel and confirm the current status for their specific unit before booking.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
@@ -925,11 +935,11 @@ export default function PropertyDetailClient({
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Al Maktoum International Airport: Update soon</li>
-                  <li>Expo City Dubai: Update soon</li>
-                  <li>Dubai Marina: Update soon</li>
-                  <li>Palm Jumeirah: Update soon</li>
-                  <li>Downtown Dubai: Update soon</li>
+                  <li>Al Maktoum International Airport: 7 minutes</li>
+                  <li>Expo City Dubai: 10 minutes</li>
+                  <li>Dubai Marina: 25-30 minutes</li>
+                  <li>Palm Jumeirah: 30-35 minutes</li>
+                  <li>Downtown Dubai: 35-40 minutes</li>
                 </ul>
               </div>
             </div>
@@ -1109,15 +1119,6 @@ export default function PropertyDetailClient({
               </p>
               <p className="mt-2">
                 Buyers should confirm the price for their selected unit and floor in writing, as prices can vary by unit, view and release.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Cascada at Waada. Buyers should request the approval and documentation directly from BT Holdings or its authorised sales channel and confirm the current status for their specific unit before booking.
               </p>
             </div>
 
@@ -1313,15 +1314,6 @@ export default function PropertyDetailClient({
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Cascada 2 at Waada. Buyers should request the approval and documentation directly from BT Holdings or its authorised sales channel and confirm the current status for their specific unit before booking.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
@@ -1339,11 +1331,11 @@ export default function PropertyDetailClient({
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Al Maktoum International Airport: Update soon</li>
-                  <li>Expo City Dubai: Update soon</li>
-                  <li>Dubai Marina: Update soon</li>
-                  <li>Palm Jumeirah: Update soon</li>
-                  <li>Downtown Dubai: Update soon</li>
+                  <li>Al Maktoum International Airport: 7 minutes</li>
+                  <li>Expo City Dubai: 10 minutes</li>
+                  <li>Dubai Marina: 25-30 minutes</li>
+                  <li>Palm Jumeirah: 30-35 minutes</li>
+                  <li>Downtown Dubai: 35-40 minutes</li>
                 </ul>
               </div>
             </div>
@@ -1352,7 +1344,7 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Rayhan 1 at Waada is an off-plan townhouse project in Waada, Dubai South, by BT Holdings. It is also searched as Rayhan 1 by BT Properties. Rayhan 1 Waada Dubai South offers 3 and 4-bedroom townhouses, sized 2,731 to 2,943 sq ft, with handover in Q4 2028. The Rayhan 1 at Dubai South price starts from AED 2,700,000. For buyers searching for townhouses for sale Dubai South, a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South, Rayhan 1 at Waada combines spacious family layouts with a green, walkable master community.
+                Rayhan 1 at Waada is an off-plan townhouse project in Waada, Dubai South, by BT Properties. Rayhan 1 Waada Dubai South comprises 730 townhouses (506 three-bedroom and 224 four-bedroom residences), sized 2,731 to 2,943 sq ft, with handover in Q4 2028. The Rayhan 1 at Dubai South launch price started from AED 2,700,000, with current pricing available on request. For buyers searching for townhouses for sale Dubai South, a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South, Rayhan 1 at Waada combines spacious family layouts with a green, walkable master community.
               </p>
             </div>
 
@@ -1361,10 +1353,10 @@ export default function PropertyDetailClient({
                 Rayhan 1 at Waada Dubai South: Off-Plan Townhouses in Waada
               </h2>
               <p className="mt-1.5">
-                Waada Dubai South is the master community where Rayhan 1 at Waada is located, within the Waada by Bahria Town development. Rayhan 1 is a townhouse cluster close to Al Maktoum International Airport and Expo City Dubai, designed around landscaped greenery and shared community spaces. It is one of the options for buyers looking at townhouses for sale Dubai South, designed for families and long-term investors.
+                Waada Dubai South is the master community where Rayhan 1 at Waada is located. Rayhan 1 is a townhouse cluster close to Al Maktoum International Airport and Expo City Dubai, designed around landscaped greenery and shared community spaces. It is one of the options for buyers looking at townhouses for sale Dubai South, designed for families and long-term investors.
               </p>
               <p className="mt-2">
-                Rayhan 1 by BT Holdings is an off-plan townhouse project, with handover in Q4 2028. The Rayhan 1 at Dubai South price starts from AED 2,700,000, which makes the 3-bedroom townhouse the entry point into the project.
+                Rayhan 1 by BT Properties is an off-plan townhouse project, with handover in Q4 2028. The Rayhan 1 at Dubai South price started from AED 2,700,000 at launch for a 3-bedroom townhouse, making the 3-bedroom layout the entry point into the project.
               </p>
             </div>
 
@@ -1390,7 +1382,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Holdings</div>
+                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
                       </td>
                     </tr>
                     <tr className="bg-stone-50/50">
@@ -1403,13 +1395,21 @@ export default function PropertyDetailClient({
                     </tr>
                     <tr>
                       <td className="px-4 py-2.5 sm:px-6">
+                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Townhouses</div>
+                      </td>
+                      <td className="px-4 py-2.5 sm:px-6">
+                        <div className="mx-auto w-full max-w-md text-left">730 (506 three bedroom and 224 four bedroom)</div>
+                      </td>
+                    </tr>
+                    <tr className="bg-stone-50/50">
+                      <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-full max-w-md text-left">3 Bedroom and 4 Bedroom townhouses</div>
                       </td>
                     </tr>
-                    <tr className="bg-stone-50/50">
+                    <tr>
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
                       </td>
@@ -1417,7 +1417,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-full max-w-md text-left">2,731-2,943 sq ft</div>
                       </td>
                     </tr>
-                    <tr>
+                    <tr className="bg-stone-50/50">
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
                       </td>
@@ -1425,7 +1425,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
                       </td>
                     </tr>
-                    <tr className="bg-stone-50/50">
+                    <tr>
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
                       </td>
@@ -1433,7 +1433,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
                       </td>
                     </tr>
-                    <tr>
+                    <tr className="bg-stone-50/50">
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
                       </td>
@@ -1441,7 +1441,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% on handover</div>
                       </td>
                     </tr>
-                    <tr className="bg-stone-50/50">
+                    <tr>
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
                       </td>
@@ -1456,10 +1456,19 @@ export default function PropertyDetailClient({
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                DLD Registration and Escrow Details
+              </h2>
+              <p className="mt-1.5">
+                Rayhan 1 is registered with the Dubai Land Department as project number 3730. Construction started in November 2025, payments are held in the project escrow account with Commercial Bank of Dubai, and the planned completion in the register is 31 October 2028.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Master Plan and Development Framework
               </h2>
               <p className="mt-1.5">
-                Rayhan 1 at Waada sits within the Waada by Bahria Town master community in Dubai South. The master plan includes more than 10 km of pedestrian, cycling and jogging networks and over 150,000 m² of open green spaces. Rayhan 1 is planned alongside Cascada, Altura and Raiha, with a school and nursery and a community cultural center nearby. The townhouses are arranged in clusters, with Mediterranean-inspired landscaping and a focus on privacy and community living.
+                Rayhan 1 at Waada sits within the Waada master community in Dubai South. The master plan includes more than 10 km of pedestrian, cycling and jogging networks and over 150,000 m² of open green spaces. Rayhan 1 is planned alongside Cascada, Altura and Raiha, with a school and nursery and a community cultural center nearby. The townhouses are arranged in clusters, with Mediterranean-inspired landscaping and a focus on privacy and community living.
               </p>
             </div>
 
@@ -1468,19 +1477,19 @@ export default function PropertyDetailClient({
                 Unit Types: 3 and 4 Bedroom Townhouses
               </h2>
               <p className="mt-1.5">
-                For buyers searching for a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South, Rayhan 1 at Waada offers two townhouse types in one off-plan project.
+                For buyers searching for a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South, Rayhan 1 at Waada offers two townhouse types in one off-plan project across 730 residences (506 three-bedroom and 224 four-bedroom townhouses).
               </p>
               <div className="mt-3 space-y-2.5">
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">3 Bedroom Townhouse at Rayhan 1 at Waada</h3>
                   <p className="mt-0.5">
-                    The 3-bedroom townhouse at Rayhan 1 is sized at 2,731 sq ft, with prices from AED 2,700,000. These are mid-units within the cluster, with a maid’s room, and are well suited to families and first-home buyers.
+                    The 3-bedroom townhouse at Rayhan 1 is sized at 2,731 sq ft, with launch prices from AED 2,700,000. These are mid-units within the cluster, with a maid’s room, and are well suited to families and first-home buyers.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">4 Bedroom Townhouse at Rayhan 1 at Waada</h3>
                   <p className="mt-0.5">
-                    The 4-bedroom townhouses at Rayhan 1 are sized at 2,934 to 2,943 sq ft, with a maid’s room. They are positioned at the end of each cluster, which gives them extra privacy and openness. Starting price: Update soon.
+                    The 4-bedroom townhouses at Rayhan 1 are sized at 2,934 to 2,943 sq ft, with a maid’s room. They are positioned at the end of each cluster, which gives them extra privacy and openness. Four bedroom townhouse prices are shared with the current price list on request.
                   </p>
                 </div>
               </div>
@@ -1494,10 +1503,10 @@ export default function PropertyDetailClient({
                 Price and Booking Status
               </h2>
               <p className="mt-1.5">
-                The Rayhan 1 at Dubai South price starts from AED 2,700,000 for a 3-bedroom townhouse, with prices ranging up to around AED 3,600,000 across the project. Prices, availability and purchase conditions may change frequently, so the latest price and unit availability should be confirmed with a representative.
+                The Rayhan 1 at Dubai South launch price started from AED 2,700,000 for a 3-bedroom townhouse, with prices ranging up to around AED 3,600,000 across the project. Four bedroom townhouse prices are shared with the current price list on request. Prices, availability and purchase conditions change frequently, so the latest price list and unit availability should be confirmed with a representative.
               </p>
               <p className="mt-2">
-                A Rayhan 1 at Waada booking is processed through the developer’s sales team, and the price and the Rayhan 1 at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
+                A Rayhan 1 at Waada booking is processed through the BT Properties sales team, and the price and the Rayhan 1 at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
               </p>
               <p className="mt-2">
                 Buyers should confirm the price for their selected unit in writing, as prices can vary by unit, cluster position and release.
@@ -1506,19 +1515,10 @@ export default function PropertyDetailClient({
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Rayhan 1 at Waada. Buyers should request the approval and documentation directly from BT Holdings or its authorised sales channel and confirm the current status for their specific unit before booking.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
-                Rayhan 1 at Waada is an off-plan project, and the Rayhan 1 at Dubai South handover date is Q4 2028. Expected completion date: Update soon. Sale start date: Update soon. Construction start date: Update soon. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with the developer.
+                Rayhan 1 at Waada is an off-plan project, and the Rayhan 1 at Dubai South handover window is Q4 2028. According to the Dubai Land Department register (project number 3730), construction started in November 2025 with planned completion on 31 October 2028. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with BT Properties.
               </p>
             </div>
 
@@ -1527,16 +1527,16 @@ export default function PropertyDetailClient({
                 Rayhan 1 Waada Dubai South Location
               </h2>
               <p className="mt-1.5">
-                Rayhan 1 at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community, a few minutes from Al Maktoum International Airport and Expo City Dubai.
+                Rayhan 1 at Waada is located in Waada, Dubai South, a few minutes from Al Maktoum International Airport and Expo City Dubai.
               </p>
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Al Maktoum International Airport: Update soon</li>
-                  <li>Expo City Dubai: Update soon</li>
-                  <li>Dubai Marina: Update soon</li>
-                  <li>Palm Jumeirah: Update soon</li>
-                  <li>Downtown Dubai: Update soon</li>
+                  <li>Al Maktoum International Airport — 10 minutes</li>
+                  <li>Expo City Dubai — 15 minutes</li>
+                  <li>Dubai Marina — 25 minutes</li>
+                  <li>Palm Jumeirah — 30 minutes</li>
+                  <li>Downtown Dubai — 35 minutes</li>
                 </ul>
               </div>
             </div>
@@ -1545,7 +1545,7 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Raiha Villas at Waada is an off-plan villa project in Dubai South, by BT Holdings. It is also searched as Raiha by BT Properties. Raiha at Dubai South offers 4 bedroom villas and 6 bedroom villas, sized from 3,638 sq ft, with handover in Q4 2028. The Raiha at Dubai South price starts from AED 3,900,000. For buyers searching for villas for sale Dubai South, Raiha Villas Dubai South combines a gated, family-focused enclave with the wider Waada master community.
+                Raiha Villas at Waada is an exclusive 4 and 6-bedroom villa-only enclave in Waada, Dubai South, developed by BT Properties. Unlike clusters limited to 4-bedroom homes, Raiha offers both 4-bedroom semi-detached villas and 6-bedroom standalone residences sized from 3,638 to 5,053 sq ft, with handover in Q4 2028 and 4-bedroom prices starting from AED 4,900,000. For buyers searching for villas for sale Dubai South, Raiha Villas Dubai South combines a dedicated villa enclave with the wider Waada master community.
               </p>
             </div>
 
@@ -1554,10 +1554,10 @@ export default function PropertyDetailClient({
                 Raiha Villas at Waada: Off-Plan Villas in Dubai South
               </h2>
               <p className="mt-1.5">
-                Waada is the master community in Dubai South where Raiha Villas is located, within the Waada by Bahria Town development. Raiha is positioned near Waada’s main retail center, central park, school and hospital. Raiha at Dubai South is one of the villa options for buyers looking at a 4 bedroom villa in Dubai South or a 6 bedroom villa in Dubai South, designed for families and long-term investors.
+                Waada is the master community in Dubai South where Raiha Villas is located. Raiha is positioned near Waada’s main retail center, central park, school and hospital. Offering both 4-bedroom and 6-bedroom villas in Dubai South, Raiha is designed for families and long-term investors.
               </p>
               <p className="mt-2">
-                Raiha by BT Holdings is an off-plan villa project, with handover in Q4 2028. The Raiha at Dubai South price starts from AED 3,900,000, which makes the 4-bedroom villa the entry point into the project.
+                Raiha by BT Properties is an off-plan villa project, with handover in Q4 2028. The Raiha at Dubai South price starts from AED 4,900,000, which makes the 4-bedroom villa the entry point into the project.
               </p>
             </div>
 
@@ -1583,7 +1583,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Holdings (BT Properties)</div>
+                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
                       </td>
                     </tr>
                     <tr className="bg-stone-50/50">
@@ -1660,7 +1660,7 @@ export default function PropertyDetailClient({
                 Master Plan and Development Framework
               </h2>
               <p className="mt-1.5">
-                Raiha Villas sits within the Waada by Bahria Town master community in Dubai South. It is a villa-only residential project within Waada, a master-planned community. The location gives access to major highways and nearby landmarks, so residents get a quiet setting without losing connectivity.
+                Raiha Villas sits within the Waada master community in Dubai South. It is a 4 and 6-bedroom villa-only residential enclave within Waada, a master-planned community. The location gives access to major highways and nearby landmarks, so residents get a quiet setting without losing connectivity.
               </p>
             </div>
 
@@ -1675,13 +1675,13 @@ export default function PropertyDetailClient({
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">4 Bedroom Villa at Raiha Villas</h3>
                   <p className="mt-0.5">
-                    The 4-bedroom villa starts from 3,638 sq ft, with prices from AED 3,900,000. These are semi-detached villas in the Raiha cluster of Waada. Detailed layout and size range: Update soon.
+                    The 4-bedroom villa starts from 3,638 sq ft, with prices from AED 4,900,000. These are semi-detached villas in the Raiha cluster of Waada. Detailed layout specifications are available on request.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">6 Bedroom Villa at Raiha Villas</h3>
                   <p className="mt-0.5">
-                    The 6-bedroom villas are stand-alone homes of around 5,053 sq ft with a maid’s room. The starting price for the 6-bedroom villa is not yet confirmed, so the price should be confirmed in writing. Starting price: Update soon.
+                    The 6-bedroom villas are stand-alone homes of around 5,053 sq ft with a maid’s room. Six bedroom villa prices are shared with the current price list on request.
                   </p>
                 </div>
               </div>
@@ -1695,19 +1695,10 @@ export default function PropertyDetailClient({
                 Price and Booking Status
               </h2>
               <p className="mt-1.5">
-                The Raiha at Dubai South price starts from AED 3,900,000 for a 4-bedroom villa. Prices, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
+                The Raiha at Dubai South price starts from AED 4,900,000 for a 4-bedroom villa. Six bedroom villa prices are shared with the current price list on request. Prices, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
               </p>
               <p className="mt-2">
-                A Raiha Villas booking is processed through the developer’s sales team, and the price and the Raiha at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Raiha Villas. Buyers should request the approval and documentation directly from BT Holdings or its authorised sales channel and confirm the current status for their specific unit before booking.
+                A Raiha Villas booking is processed through the BT Properties sales team, and the price and the Raiha at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
               </p>
             </div>
 
@@ -1716,7 +1707,7 @@ export default function PropertyDetailClient({
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
-                Raiha Villas is an off-plan project, and the Raiha at Dubai South handover date is Q4 2028. Expected completion date: Update soon. Sale start date: Update soon. Construction start date: Update soon. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with the developer.
+                Raiha Villas is an off-plan project, and the Raiha at Dubai South handover date is Q4 2028. Buyers should secure a documented handover schedule at the point of booking and confirm exact milestone and completion dates in writing with BT Properties.
               </p>
             </div>
 
@@ -1725,18 +1716,18 @@ export default function PropertyDetailClient({
                 Raiha Villas Dubai South Location
               </h2>
               <p className="mt-1.5">
-                Raiha Villas is located in Waada, Dubai South, in the Waada by Bahria Town master community.
+                Raiha Villas is located in Waada, Dubai South.
               </p>
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Waada Retail Centre: Update soon</li>
-                  <li>Waada Central Park: Update soon</li>
-                  <li>School and Hospital within Waada: Update soon</li>
-                  <li>Al Maktoum International Airport: Update soon</li>
-                  <li>Expo 2020 site: Update soon</li>
-                  <li>Dubai Marina: Update soon</li>
-                  <li>Downtown Dubai: Update soon</li>
+                  <li>Waada Retail Centre — within the community</li>
+                  <li>Waada Central Park — within the community</li>
+                  <li>School and Hospital — within the community</li>
+                  <li>Al Maktoum International Airport — 10 minutes</li>
+                  <li>Expo City Dubai — 15 minutes</li>
+                  <li>Dubai Marina — 25 minutes</li>
+                  <li>Downtown Dubai — 35 minutes</li>
                 </ul>
               </div>
             </div>
@@ -1745,7 +1736,7 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Rayhan 1 at Waada is an off-plan townhouse project in Waada, Dubai South, by BT Holdings. It is also searched as Rayhan 1 by BT Properties. Rayhan 1 Waada Dubai South offers 3 and 4-bedroom townhouses, sized 2,731 to 2,943 sq ft, with handover in Q4 2028. The Rayhan 1 at Dubai South price starts from AED 2,700,000. For buyers searching for townhouses for sale Dubai South, a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South, Rayhan 1 at Waada combines spacious family layouts with a green, walkable master community.
+                Rayhan 1 at Waada is an off-plan townhouse project in Waada, Dubai South, by BT Properties. Rayhan 1 Waada Dubai South comprises 730 townhouses (506 three-bedroom and 224 four-bedroom residences), sized 2,731 to 2,943 sq ft, with handover in Q4 2028. The Rayhan 1 at Dubai South launch price started from AED 2,700,000, with current pricing available on request. For buyers searching for townhouses for sale Dubai South, a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South, Rayhan 1 at Waada combines spacious family layouts with a green, walkable master community.
               </p>
             </div>
 
@@ -1754,10 +1745,10 @@ export default function PropertyDetailClient({
                 Rayhan 1 at Waada Dubai South: Off-Plan Townhouses in Waada
               </h2>
               <p className="mt-1.5">
-                Waada Dubai South is the master community where Rayhan 1 at Waada is located, within the Waada by Bahria Town development. Rayhan 1 is a townhouse cluster close to Al Maktoum International Airport and Expo City Dubai, designed around landscaped greenery and shared community spaces. It is one of the options for buyers looking at townhouses for sale Dubai South, designed for families and long-term investors.
+                Waada Dubai South is the master community where Rayhan 1 at Waada is located. Rayhan 1 is a townhouse cluster close to Al Maktoum International Airport and Expo City Dubai, designed around landscaped greenery and shared community spaces. It is one of the options for buyers looking at townhouses for sale Dubai South, designed for families and long-term investors.
               </p>
               <p className="mt-2">
-                Rayhan 1 by BT Holdings is an off-plan townhouse project, with handover in Q4 2028. The Rayhan 1 at Dubai South price starts from AED 2,700,000, which makes the 3-bedroom townhouse the entry point into the project.
+                Rayhan 1 by BT Properties is an off-plan townhouse project, with handover in Q4 2028. The Rayhan 1 at Dubai South price started from AED 2,700,000 at launch for a 3-bedroom townhouse, making the 3-bedroom layout the entry point into the project.
               </p>
             </div>
 
@@ -1783,7 +1774,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Holdings</div>
+                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
                       </td>
                     </tr>
                     <tr className="bg-stone-50/50">
@@ -1796,13 +1787,21 @@ export default function PropertyDetailClient({
                     </tr>
                     <tr>
                       <td className="px-4 py-2.5 sm:px-6">
+                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Townhouses</div>
+                      </td>
+                      <td className="px-4 py-2.5 sm:px-6">
+                        <div className="mx-auto w-full max-w-md text-left">730 (506 three bedroom and 224 four bedroom)</div>
+                      </td>
+                    </tr>
+                    <tr className="bg-stone-50/50">
+                      <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-full max-w-md text-left">3 Bedroom and 4 Bedroom townhouses</div>
                       </td>
                     </tr>
-                    <tr className="bg-stone-50/50">
+                    <tr>
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
                       </td>
@@ -1810,7 +1809,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-full max-w-md text-left">2,731-2,943 sq ft</div>
                       </td>
                     </tr>
-                    <tr>
+                    <tr className="bg-stone-50/50">
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
                       </td>
@@ -1818,7 +1817,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
                       </td>
                     </tr>
-                    <tr className="bg-stone-50/50">
+                    <tr>
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
                       </td>
@@ -1826,7 +1825,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
                       </td>
                     </tr>
-                    <tr>
+                    <tr className="bg-stone-50/50">
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
                       </td>
@@ -1834,7 +1833,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% on handover</div>
                       </td>
                     </tr>
-                    <tr className="bg-stone-50/50">
+                    <tr>
                       <td className="px-4 py-2.5 sm:px-6">
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
                       </td>
@@ -1849,10 +1848,19 @@ export default function PropertyDetailClient({
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                DLD Registration and Escrow Details
+              </h2>
+              <p className="mt-1.5">
+                Rayhan 1 is registered with the Dubai Land Department as project number 3730. Construction started in November 2025, payments are held in the project escrow account with Commercial Bank of Dubai, and the planned completion in the register is 31 October 2028.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Master Plan and Development Framework
               </h2>
               <p className="mt-1.5">
-                Rayhan 1 at Waada sits within the Waada by Bahria Town master community in Dubai South. The master plan includes more than 10 km of pedestrian, cycling and jogging networks and over 150,000 m² of open green spaces. Rayhan 1 is planned alongside Cascada, Altura and Raiha, with a school and nursery and a community cultural center nearby. The townhouses are arranged in clusters, with Mediterranean-inspired landscaping and a focus on privacy and community living.
+                Rayhan 1 at Waada sits within the Waada master community in Dubai South. The master plan includes more than 10 km of pedestrian, cycling and jogging networks and over 150,000 m² of open green spaces. Rayhan 1 is planned alongside Cascada, Altura and Raiha, with a school and nursery and a community cultural center nearby. The townhouses are arranged in clusters, with Mediterranean-inspired landscaping and a focus on privacy and community living.
               </p>
             </div>
 
@@ -1861,19 +1869,19 @@ export default function PropertyDetailClient({
                 Unit Types: 3 and 4 Bedroom Townhouses
               </h2>
               <p className="mt-1.5">
-                For buyers searching for a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South, Rayhan 1 at Waada offers two townhouse types in one off-plan project.
+                For buyers searching for a 3 bedroom townhouse Dubai South or a 4 bedroom townhouse Dubai South, Rayhan 1 at Waada offers two townhouse types in one off-plan project across 730 residences (506 three-bedroom and 224 four-bedroom townhouses).
               </p>
               <div className="mt-3 space-y-2.5">
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">3 Bedroom Townhouse at Rayhan 1 at Waada</h3>
                   <p className="mt-0.5">
-                    The 3-bedroom townhouse at Rayhan 1 is sized at 2,731 sq ft, with prices from AED 2,700,000. These are mid-units within the cluster, with a maid’s room, and are well suited to families and first-home buyers.
+                    The 3-bedroom townhouse at Rayhan 1 is sized at 2,731 sq ft, with launch prices from AED 2,700,000. These are mid-units within the cluster, with a maid’s room, and are well suited to families and first-home buyers.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">4 Bedroom Townhouse at Rayhan 1 at Waada</h3>
                   <p className="mt-0.5">
-                    The 4-bedroom townhouses at Rayhan 1 are sized at 2,934 to 2,943 sq ft, with a maid’s room. They are positioned at the end of each cluster, which gives them extra privacy and openness. Starting price: Update soon.
+                    The 4-bedroom townhouses at Rayhan 1 are sized at 2,934 to 2,943 sq ft, with a maid’s room. They are positioned at the end of each cluster, which gives them extra privacy and openness. Four bedroom townhouse prices are shared with the current price list on request.
                   </p>
                 </div>
               </div>
@@ -1887,10 +1895,10 @@ export default function PropertyDetailClient({
                 Price and Booking Status
               </h2>
               <p className="mt-1.5">
-                The Rayhan 1 at Dubai South price starts from AED 2,700,000 for a 3-bedroom townhouse, with prices ranging up to around AED 3,600,000 across the project. Prices, availability and purchase conditions may change frequently, so the latest price and unit availability should be confirmed with a representative.
+                The Rayhan 1 at Dubai South launch price started from AED 2,700,000 for a 3-bedroom townhouse, with prices ranging up to around AED 3,600,000 across the project. Four bedroom townhouse prices are shared with the current price list on request. Prices, availability and purchase conditions change frequently, so the latest price list and unit availability should be confirmed with a representative.
               </p>
               <p className="mt-2">
-                A Rayhan 1 at Waada booking is processed through the developer’s sales team, and the price and the Rayhan 1 at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
+                A Rayhan 1 at Waada booking is processed through the BT Properties sales team, and the price and the Rayhan 1 at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
               </p>
               <p className="mt-2">
                 Buyers should confirm the price for their selected unit in writing, as prices can vary by unit, cluster position and release.
@@ -1899,19 +1907,10 @@ export default function PropertyDetailClient({
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Rayhan 1 at Waada. Buyers should request the approval and documentation directly from BT Holdings or its authorised sales channel and confirm the current status for their specific unit before booking.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
-                Rayhan 1 at Waada is an off-plan project, and the Rayhan 1 at Dubai South handover date is Q4 2028. Expected completion date: Update soon. Sale start date: Update soon. Construction start date: Update soon. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with the developer.
+                Rayhan 1 at Waada is an off-plan project, and the Rayhan 1 at Dubai South handover window is Q4 2028. According to the Dubai Land Department register (project number 3730), construction started in November 2025 with planned completion on 31 October 2028. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with BT Properties.
               </p>
             </div>
 
@@ -1920,16 +1919,16 @@ export default function PropertyDetailClient({
                 Rayhan 1 Waada Dubai South Location
               </h2>
               <p className="mt-1.5">
-                Rayhan 1 at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community, a few minutes from Al Maktoum International Airport and Expo City Dubai.
+                Rayhan 1 at Waada is located in Waada, Dubai South, a few minutes from Al Maktoum International Airport and Expo City Dubai.
               </p>
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Al Maktoum International Airport: Update soon</li>
-                  <li>Expo City Dubai: Update soon</li>
-                  <li>Dubai Marina: Update soon</li>
-                  <li>Palm Jumeirah: Update soon</li>
-                  <li>Downtown Dubai: Update soon</li>
+                  <li>Al Maktoum International Airport — 10 minutes</li>
+                  <li>Expo City Dubai — 15 minutes</li>
+                  <li>Dubai Marina — 25 minutes</li>
+                  <li>Palm Jumeirah — 30 minutes</li>
+                  <li>Downtown Dubai — 35 minutes</li>
                 </ul>
               </div>
             </div>
@@ -1938,7 +1937,7 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Raiha Villas at Waada is an off-plan villa project in Dubai South, by BT Holdings. It is also searched as Raiha by BT Properties. Raiha at Dubai South offers 4 bedroom villas and 6 bedroom villas, sized from 3,638 sq ft, with handover in Q4 2028. The Raiha at Dubai South price starts from AED 3,900,000. For buyers searching for villas for sale Dubai South, Raiha Villas Dubai South combines a gated, family-focused enclave with the wider Waada master community.
+                Raiha Villas at Waada is an exclusive 4 and 6-bedroom villa-only enclave in Waada, Dubai South, developed by BT Properties. Unlike clusters limited to 4-bedroom homes, Raiha offers both 4-bedroom semi-detached villas and 6-bedroom standalone residences sized from 3,638 to 5,053 sq ft, with handover in Q4 2028 and 4-bedroom prices starting from AED 4,900,000. For buyers searching for villas for sale Dubai South, Raiha Villas Dubai South combines a dedicated villa enclave with the wider Waada master community.
               </p>
             </div>
 
@@ -1947,10 +1946,10 @@ export default function PropertyDetailClient({
                 Raiha Villas at Waada: Off-Plan Villas in Dubai South
               </h2>
               <p className="mt-1.5">
-                Waada is the master community in Dubai South where Raiha Villas is located, within the Waada by Bahria Town development. Raiha is positioned near Waada’s main retail center, central park, school and hospital. Raiha at Dubai South is one of the villa options for buyers looking at a 4 bedroom villa in Dubai South or a 6 bedroom villa in Dubai South, designed for families and long-term investors.
+                Waada is the master community in Dubai South where Raiha Villas is located. Raiha is positioned near Waada’s main retail center, central park, school and hospital. Offering both 4-bedroom and 6-bedroom villas in Dubai South, Raiha is designed for families and long-term investors.
               </p>
               <p className="mt-2">
-                Raiha by BT Holdings is an off-plan villa project, with handover in Q4 2028. The Raiha at Dubai South price starts from AED 3,900,000, which makes the 4-bedroom villa the entry point into the project.
+                Raiha by BT Properties is an off-plan villa project, with handover in Q4 2028. The Raiha at Dubai South price starts from AED 4,900,000, which makes the 4-bedroom villa the entry point into the project.
               </p>
             </div>
 
@@ -1976,7 +1975,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Holdings (BT Properties)</div>
+                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
                       </td>
                     </tr>
                     <tr className="bg-stone-50/50">
@@ -2053,7 +2052,7 @@ export default function PropertyDetailClient({
                 Master Plan and Development Framework
               </h2>
               <p className="mt-1.5">
-                Raiha Villas sits within the Waada by Bahria Town master community in Dubai South. It is a villa-only residential project within Waada, a master-planned community. The location gives access to major highways and nearby landmarks, so residents get a quiet setting without losing connectivity.
+                Raiha Villas sits within the Waada master community in Dubai South. It is a 4 and 6-bedroom villa-only residential enclave within Waada, a master-planned community. The location gives access to major highways and nearby landmarks, so residents get a quiet setting without losing connectivity.
               </p>
             </div>
 
@@ -2068,13 +2067,13 @@ export default function PropertyDetailClient({
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">4 Bedroom Villa at Raiha Villas</h3>
                   <p className="mt-0.5">
-                    The 4-bedroom villa starts from 3,638 sq ft, with prices from AED 3,900,000. These are semi-detached villas in the Raiha cluster of Waada. Detailed layout and size range: Update soon.
+                    The 4-bedroom villa starts from 3,638 sq ft, with prices from AED 4,900,000. These are semi-detached villas in the Raiha cluster of Waada. Detailed layout specifications are available on request.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">6 Bedroom Villa at Raiha Villas</h3>
                   <p className="mt-0.5">
-                    The 6-bedroom villas are stand-alone homes of around 5,053 sq ft with a maid’s room. The starting price for the 6-bedroom villa is not yet confirmed, so the price should be confirmed in writing. Starting price: Update soon.
+                    The 6-bedroom villas are stand-alone homes of around 5,053 sq ft with a maid’s room. Six bedroom villa prices are shared with the current price list on request.
                   </p>
                 </div>
               </div>
@@ -2088,19 +2087,10 @@ export default function PropertyDetailClient({
                 Price and Booking Status
               </h2>
               <p className="mt-1.5">
-                The Raiha at Dubai South price starts from AED 3,900,000 for a 4-bedroom villa. Prices, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
+                The Raiha at Dubai South price starts from AED 4,900,000 for a 4-bedroom villa. Six bedroom villa prices are shared with the current price list on request. Prices, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
               </p>
               <p className="mt-2">
-                A Raiha Villas booking is processed through the developer’s sales team, and the price and the Raiha at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Raiha Villas. Buyers should request the approval and documentation directly from BT Holdings or its authorised sales channel and confirm the current status for their specific unit before booking.
+                A Raiha Villas booking is processed through the BT Properties sales team, and the price and the Raiha at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
               </p>
             </div>
 
@@ -2109,7 +2099,7 @@ export default function PropertyDetailClient({
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
-                Raiha Villas is an off-plan project, and the Raiha at Dubai South handover date is Q4 2028. Expected completion date: Update soon. Sale start date: Update soon. Construction start date: Update soon. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with the developer.
+                Raiha Villas is an off-plan project, and the Raiha at Dubai South handover date is Q4 2028. Buyers should secure a documented handover schedule at the point of booking and confirm exact milestone and completion dates in writing with BT Properties.
               </p>
             </div>
 
@@ -2118,18 +2108,18 @@ export default function PropertyDetailClient({
                 Raiha Villas Dubai South Location
               </h2>
               <p className="mt-1.5">
-                Raiha Villas is located in Waada, Dubai South, in the Waada by Bahria Town master community.
+                Raiha Villas is located in Waada, Dubai South.
               </p>
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Waada Retail Centre: Update soon</li>
-                  <li>Waada Central Park: Update soon</li>
-                  <li>School and Hospital within Waada: Update soon</li>
-                  <li>Al Maktoum International Airport: Update soon</li>
-                  <li>Expo 2020 site: Update soon</li>
-                  <li>Dubai Marina: Update soon</li>
-                  <li>Downtown Dubai: Update soon</li>
+                  <li>Waada Retail Centre — within the community</li>
+                  <li>Waada Central Park — within the community</li>
+                  <li>School and Hospital — within the community</li>
+                  <li>Al Maktoum International Airport — 10 minutes</li>
+                  <li>Expo City Dubai — 15 minutes</li>
+                  <li>Dubai Marina — 25 minutes</li>
+                  <li>Downtown Dubai — 35 minutes</li>
                 </ul>
               </div>
             </div>
@@ -2138,7 +2128,7 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Waada is an off-plan master community in Dubai South by BT Properties (BT Holdings). Also searched as Waada by BT Properties and Waada by Bahria Town, Waada Dubai South covers more than 1.3 million sq m and brings together studios, 1 to 3-bedroom apartments, 3 and 4-bedroom townhouses and 6-bedroom standalone villas. As a BT Properties new launch, Waada has handover planned for Q4 2028, with the Waada Dubai South price starting from AED 500,000. For buyers searching for Dubai South off-plan apartments, Waada Dubai townhouses and villas for sale, BT Properties Waada combines a connected, green master plan with a flexible payment plan.
+                Waada is an off-plan master community in Dubai South by BT Properties (BT Holdings). Also searched as Waada by BT Properties and Waada by Bahria Town, Waada Dubai South covers more than 1.3 million sq m and brings together 1 to 3-bedroom apartments, 3 and 4-bedroom townhouses and 4 to 6-bedroom villas. As a BT Properties new launch, Waada has handover planned for Q4 2028, with the Waada Dubai South price starting from AED 980,000. For buyers searching for Dubai South off-plan apartments, Waada Dubai townhouses and villas for sale, BT Properties Waada combines a connected, green master plan with a flexible payment plan.
               </p>
             </div>
 
@@ -2158,86 +2148,22 @@ export default function PropertyDetailClient({
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Key Project Highlights
               </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Properties (BT Holdings)</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Apartments, Townhouses and Standalone Villas</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Studio, 1, 2 and 3 Bedroom apartments; 3 and 4 Bedroom townhouses; 6 Bedroom villas</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">400-4,564 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 55% during construction, 5% on handover, 30% post-handover over 24 months</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Families, professionals and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <ul className="mt-2.5 list-disc space-y-2 pl-6 marker:text-gold">
+                {[
+                  ["Developer", "BT Properties (BT Holdings)"],
+                  ["Property Type", "Apartments, Townhouses and Standalone Villas"],
+                  ["Unit Types", "Studio, 1, 2 and 3 Bedroom apartments; 3 and 4 Bedroom townhouses; 4 to 6 Bedroom villas"],
+                  ["Size", "400-4,564 sq ft"],
+                  ["Handover", "Q4 2028"],
+                  ["Location", "Dubai South"],
+                  ["Payment Plan", "10% on booking, 55% during construction, 5% on handover, 30% post-handover over 24 months"],
+                  ["Lifestyle", "Families, professionals and investors"],
+                ].map(([label, value]) => (
+                  <li key={label}>
+                    <strong className="font-semibold text-stone-700">{label}:</strong> {value}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div>
@@ -2260,7 +2186,7 @@ export default function PropertyDetailClient({
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">Apartments at Waada</h3>
                   <p className="mt-0.5">
-                    Apartments range from studios to 3-bedroom homes, sized 400 to 2,325 sq ft, with prices from AED 500,000. They are planned in modern mid and high-rise buildings with large windows, balconies in select layouts and community views.
+                    Apartments range from 1 to 3-bedroom homes (Studios Sold Out), sized 400 to 2,325 sq ft, with prices from AED 980,000. They are planned in modern mid and high-rise buildings with large windows, balconies in select layouts and community views.
                   </p>
                 </div>
                 <div>
@@ -2272,7 +2198,7 @@ export default function PropertyDetailClient({
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">Villas at Waada</h3>
                   <p className="mt-0.5">
-                    The 6-bedroom standalone villas are sized around 4,564 sq ft, designed for larger families who want space and privacy. Price: Update soon.
+                    The 4 to 6-bedroom villas are sized 3,606 to 4,564 sq ft, designed for larger families who want space and privacy. Price: Update soon.
                   </p>
                 </div>
               </div>
@@ -2286,19 +2212,10 @@ export default function PropertyDetailClient({
                 Price and Booking Status
               </h2>
               <p className="mt-1.5">
-                The Waada Dubai South price starts from AED 500,000 for apartments, so the Waada Dubai price is lowest for studios and 1-bedroom homes. Townhouse and villa prices: Update soon. Prices, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
+                The Waada Dubai South price starts from AED 980,000 for apartments. Townhouse and villa prices: Update soon. Prices, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
               </p>
               <p className="mt-2">
                 A Waada booking is processed through the developer’s sales team, and the price and the BT Properties Waada payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published for Waada. Buyers should request the approval and documentation directly from BT Properties or its authorised sales channel and confirm the current status for their specific unit before booking.
               </p>
             </div>
 
@@ -2321,20 +2238,46 @@ export default function PropertyDetailClient({
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Al Maktoum International Airport: Update soon</li>
-                  <li>Expo City Dubai: Update soon</li>
-                  <li>Dubai Marina: Update soon</li>
-                  <li>Palm Jumeirah: Update soon</li>
-                  <li>Downtown Dubai: Update soon</li>
+                  <li>Al Maktoum International Airport: 7 minutes</li>
+                  <li>Expo City Dubai: 10 minutes</li>
+                  <li>Dubai Marina: 25-30 minutes</li>
+                  <li>Palm Jumeirah: 30-35 minutes</li>
+                  <li>Downtown Dubai: 35-40 minutes</li>
                 </ul>
               </div>
+            </div>
+          </div>
+        ) : p.slug === "waada-phase-2" ? (
+          <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                Waada Phase 2: Coming Soon
+              </h2>
+              <p className="mt-1.5">
+                Waada Phase 2 is the upcoming next phase of Waada, the master-planned community by BT Properties in Dubai South. Unit types, sizes, floor plans, prices, payment plans and handover dates for Phase 2 have not been published yet and will be announced by BT Properties at launch.
+              </p>
+              <p className="mt-2">
+                Register your interest using the form below to receive official Phase 2 updates, pricing and availability first as soon as registrations open.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                About the Waada Master Community in Dubai South
+              </h2>
+              <p className="mt-1.5">
+                Waada by BT Properties covers more than 1.3 million sq m in Dubai South, bringing together residential neighbourhoods, over 150,000 sq m of open green space and more than 10 km of walking, cycling and jogging trails.
+              </p>
+              <p className="mt-2">
+                Confirmed amenities across the Waada master community include schools and a nursery, healthcare services, retail outlets, mosques, landscaped parks and a community cultural centre, located a few minutes from Al Maktoum International Airport and Expo City Dubai.
+              </p>
             </div>
           </div>
         ) : (
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Altura at Waada is a 35-storey off-plan apartment in Waada, Dubai South, by BT Holdings. It is also searched as Altura by BT Properties, but lists the developer as BT Holdings. Altura Waada Dubai South offers studio to 2-bedroom apartments, sized 400 to 1,277 sq ft, with handover in April 2029 and prices from AED 460,000. For buyers searching for off plan apartments Dubai South, Altura at Waada combines a family-friendly master community with smart home technology and a studio for sale Dubai South entry point from AED 460,000.
+                Altura at Waada is an apartment project by BT Properties in Waada, the master community the company is building in Dubai South. The project offers studio, 1 bedroom and 2 bedroom apartments from 400 to 1,277 sq ft, planned for handover in Q1 2029. Altura is the first apartment release in Waada and sits inside the community, close to its parks, trails and the district centre.
               </p>
             </div>
 
@@ -2343,10 +2286,14 @@ export default function PropertyDetailClient({
                 Altura at Waada Dubai South: Off-Plan Apartments in Waada
               </h2>
               <p className="mt-1.5">
-                Waada, Dubai South is the master community in Dubai South where Altura at Waada is located, in the Waada by Bahria Town community. Altura at Waada is one of the off plan apartments Dubai South buyers can consider in this community, with studio to 2-bedroom apartments, a clean architectural profile, smart home technology and spacious living areas, designed for professionals, families and investors.
+                Waada in Dubai South is the master-planned community by BT Properties where Altura at Waada is located. Designed for professionals, families and investors, Altura offers thoughtfully planned 1 and 2-bedroom apartments with a clean architectural profile, smart home features and generous natural light (studio apartments are sold out).
               </p>
               <p className="mt-2">
-                Altura by BT Holdings is an off-plan apartment project, with handover in April 2029. Altura at Waada price starts from AED 460,000, which makes the studio for sale Dubai South option at Altura the entry point into Waada, Dubai South.
+                Altura is an off-plan residential tower project scheduled for handover in Q1 2029, positioned within walking distance of Waada&rsquo;s landscaped parks and neighbourhood amenities. Looking for the second phase? Explore{" "}
+                <a href="/project/altura-2" className="font-medium text-gold-dark underline underline-offset-2 hover:text-gold">
+                  Altura 2 at Waada
+                </a>
+                .
               </p>
             </div>
 
@@ -2372,7 +2319,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Holdings</div>
+                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
                       </td>
                     </tr>
                     <tr className="bg-stone-50/50">
@@ -2388,7 +2335,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Studio, 1 Bedroom and 2 Bedroom apartments</div>
+                        <div className="mx-auto w-full max-w-md text-left">Studio (Sold Out), 1 Bedroom and 2 Bedroom apartments</div>
                       </td>
                     </tr>
                     <tr className="bg-stone-50/50">
@@ -2404,7 +2351,7 @@ export default function PropertyDetailClient({
                         <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
                       </td>
                       <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">April 2029</div>
+                        <div className="mx-auto w-full max-w-md text-left">Q1 2029</div>
                       </td>
                     </tr>
                     <tr className="bg-stone-50/50">
@@ -2441,10 +2388,7 @@ export default function PropertyDetailClient({
                 Master Plan and Development Framework
               </h2>
               <p className="mt-1.5">
-                Altura at Waada sits within the Waada by Bahria Town master community in Dubai South, an integrated community in the centre of Dubai South. Altura is a 35-storey high-rise with smart home technology, resort-style amenities and panoramic views, designed for future-forward living.
-              </p>
-              <p className="mt-2">
-                describes the location as offering excellent connectivity and strategic positioning, with proximity to major highways, upcoming metro links, and a hub of retail, logistics and business opportunities. The tower is presented as a landmark in Dubai’s quickly expanding southern sector, rather than as a standalone price-led offer.
+                Altura sits within the Waada masterplan, a community of more than 1.3 million sq m with apartments, townhouses and villas around parks, walking and cycling trails, schools, healthcare and retail. The Altura district is the signature residential tower district of the community, beside the Cascada buildings and across from the Rayhan townhouses.
               </p>
             </div>
 
@@ -2453,30 +2397,30 @@ export default function PropertyDetailClient({
                 Unit Types: Studio, 1 and 2 Bedroom Apartments
               </h2>
               <p className="mt-1.5">
-                For buyers searching for a studio for sale Dubai South, a 1-bedroom apartment in Dubai South, or a 2-bedroom apartment in Dubai South, Altura at Waada offers three apartment types in one off-plan project.
+                For buyers searching for off-plan 1-bedroom or 2-bedroom apartments in Dubai South, Altura at Waada offers practical layouts inside a connected master community. Studio residences at Altura are sold out.
               </p>
               <div className="mt-3 space-y-2.5">
                 <div>
-                  <h3 className="font-display text-[17px] font-semibold text-gold-dark">Studio Apartment at Altura at Waada</h3>
+                  <h3 className="font-display text-[17px] font-semibold text-gold-dark">Studio Apartment at Altura at Waada (Sold Out)</h3>
                   <p className="mt-0.5">
-                    The studio apartment at Altura at Waada is sized 400-442 sq ft, with prices from AED 460,000. It is the entry-level apartment type at Altura at Waada, with open-plan living, a fully equipped kitchenette and premium bathroom fittings.
+                    The studio apartment layout at Altura at Waada spans 400-442 sq ft with open-plan living, an equipped kitchenette and modern bathroom fittings. Studios at Altura are currently sold out.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">1 Bedroom Apartment at Altura at Waada</h3>
                   <p className="mt-0.5">
-                    The 1-bedroom apartment at Altura at Waada is sized 744-757 sq ft, with a separate en-suite bedroom, a balcony in select layouts and a spacious living area. does not list a separate starting price for the 1-bedroom apartment on this page, so the price should be confirmed in writing.
+                    The 1-bedroom apartment at Altura at Waada is sized 744-757 sq ft, featuring a separate en-suite bedroom, a balcony in select layouts and a spacious living area. Pricing is available on request and confirmed in writing before booking.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">2 Bedroom Apartment at Altura at Waada</h3>
                   <p className="mt-0.5">
-                    The 2-bedroom apartment at Altura at Waada is sized 1,130-1,277 sq ft, with a master en-suite, a secondary bedroom, a large kitchen, a balcony and open living space. does not list a separate starting price for the 2-bedroom apartment on this page, so the price should be confirmed in writing.
+                    The 2-bedroom apartment at Altura at Waada is sized 1,130-1,277 sq ft, with a master en-suite, a secondary bedroom, a well-proportioned kitchen, a balcony and open living space. Pricing is available on request and confirmed in writing before booking.
                   </p>
                 </div>
               </div>
               <p className="mt-2.5">
-                Altura at Waada floor plans are listed on by layout type and size, with a floor plan column shown for each layout. Buyers seeking Altura at Waada floor plans should request the detailed floor plan for their selected unit type, as layouts, sizes and prices can vary by unit and release.
+                Altura at Waada floor plans are organised by apartment type and size. Request the detailed floor plan for your preferred 1 or 2-bedroom layout via WhatsApp or the enquiry form below, as layouts, sizes and prices vary by floor, view and release.
               </p>
             </div>
 
@@ -2485,25 +2429,10 @@ export default function PropertyDetailClient({
                 Price and Booking Status
               </h2>
               <p className="mt-1.5">
-                Altura at Waada price starts from AED 460,000 for a studio apartment. lists a price range of AED 460,000 to AED 1,244,000 for Altura. also states that prices, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
+                The studios at Altura are sold out, and pricing for available 1 bedroom and 2 bedroom apartments is provided on request (Ask For Price). The exact price of a home depends on its floor, view and the release it belongs to, and the price of the unit you choose is confirmed in writing before you book.
               </p>
               <p className="mt-2">
-                An Altura at Waada booking is processed through the developer’s sales team, and the Altura at Waada price and Altura at Waada payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
-              </p>
-              <p className="mt-2">
-                Altura at Waada buyers should confirm the price for their selected unit and floor in writing, as prices can vary by unit, view and release.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                NOC and Approval Status
-              </h2>
-              <p className="mt-1.5">
-                No NOC or approval statement is published on the page for Altura at Waada. Buyers should request the approval and documentation for Altura at Waada directly from BT Holdings or its authorised sales channel and confirm the current status for their specific unit before booking.
-              </p>
-              <p className="mt-2">
-                Approval status should be verified as current at the time of booking, as documentation can be updated as a project moves through its phases.
+                Bookings are handled by the BT Properties sales team, and both the unit price and the 10/60/30 payment plan should be confirmed in writing prior to reservation. A 4% government fee applies separately.
               </p>
             </div>
 
@@ -2512,7 +2441,7 @@ export default function PropertyDetailClient({
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
-                Altura at Waada is an off-plan project with handover in April 2029. lists delivery in April 2029, expected completion on 12 April 2029, and Q2 2029 in the project description. Sale started on 13 April 2026 and construction started on 14 April 2026. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with the developer. Note: the developer’s project page showed handover in Q1 2029, which differs from the April 2029 date on.
+                Altura is an off plan project with handover planned for Q1 2029. Construction is under way in Waada, and the homes are handed over once the building is complete and the final 30 percent under the payment plan falls due.
               </p>
             </div>
 
@@ -2521,7 +2450,7 @@ export default function PropertyDetailClient({
                 Altura at Waada Location in Waada, Dubai South
               </h2>
               <p className="mt-1.5">
-                Altura at Waada is located in Waada, Dubai South, in the Waada by Bahria Town master community. lists Al Maktoum International Airport at 10 minutes, the Expo 2020 site at 15 minutes, Dubai Marina at 25 minutes, Palm Jumeirah at 30 minutes and Downtown Dubai at 35 minutes.
+                Altura stands inside Waada in Dubai South, a few minutes from Al Maktoum International Airport and next to Expo City Dubai. Sheikh Mohammed Bin Zayed Road and Emirates Road connect the community to the rest of Dubai, with Dubai Marina about 25 minutes away and Downtown Dubai about 35 minutes.
               </p>
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
@@ -2550,8 +2479,8 @@ export default function PropertyDetailClient({
                 <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
                 <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
-                  Find answers to the most common questions about Bahria Town Dubai, including its
-                  location, properties, amenities, investment potential, and payment plans.
+                  {p.faqIntro ||
+                    "Find answers to the most common questions about Bahria Town Dubai, including its location, properties, amenities, investment potential, and payment plans."}
                 </p>
               </div>
             </div>

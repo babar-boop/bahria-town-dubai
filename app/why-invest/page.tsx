@@ -33,6 +33,7 @@ import {
   CARD_DETAIL_URL,
   GOLDEN_VISA_QUALIFYING,
   PROJECT_DETAIL_URL,
+  getCardPriceLabel,
 } from "../data";
 import { submitLead } from "../lib/submitLead";
 
@@ -540,7 +541,7 @@ export default function InvestmentPage() {
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="block text-white/75">Price</span>
-                    <strong className="mt-0.5 block whitespace-nowrap text-[14px]">Ask For Price</strong>
+                    <strong className="mt-0.5 block whitespace-nowrap text-[14px]">{getCardPriceLabel(c.title)}</strong>
                   </span>
                 </div>
                 <a

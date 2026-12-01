@@ -21,6 +21,7 @@ import {
   PRICE_CARDS,
   CARD_DETAIL_URL,
   CARD_PROJECT,
+  getCardPriceLabel,
 } from "../../data";
 
 function bedsOf(title: string): string {
@@ -636,7 +637,7 @@ export default function StudioPropertyClient({
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
                             <p className="font-display text-[26px] leading-none text-gold-dark">
-                              Ask For Price
+                              {getCardPriceLabel(c.title)}
                             </p>
                             <p className="mt-2 text-[14px] text-stone-500">
                               {bedsOf(c.title) === "Studio" ? "Studio" : `${bedsOf(c.title)} Beds`} ·{" "}
