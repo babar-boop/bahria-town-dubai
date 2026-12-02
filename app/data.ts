@@ -576,7 +576,7 @@ export const PROPERTY_DETAILS: Record<
     size: "760-2,812 sq ft",
     type: "Apartment",
     handover: "Q4 2028",
-    from: "From AED 872,000",
+    from: "From AED 1,088,000",
     hero: "/BT/Cascada/original (13).webp",
     gallery: [
       { img: "/BT/Cascada/original (1).webp", alt: "Cascada apartment living and dining room" },
@@ -585,7 +585,7 @@ export const PROPERTY_DETAILS: Record<
       { img: "/BT/Cascada/original.webp", alt: "Aerial view of Cascada within Waada" },
     ],
     overview:
-      "Cascada at Waada offers modern 1 to 3-bedroom apartments in a 16-floor mid-rise tower with cascading architecture, in the master-planned Waada Dubai South community. Off-plan from AED 872,000, with handover in Q4 2028.",
+      "Cascada at Waada offers modern 1 to 3-bedroom apartments in a 16-floor mid-rise tower with cascading architecture, in the master-planned Waada Dubai South community. Off-plan from AED 1,088,000, with handover in Q4 2028.",
     features: [
       "Cascading Tower Design",
       "16-Floor Mid-Rise Building",
@@ -595,7 +595,7 @@ export const PROPERTY_DETAILS: Record<
       "Flexible Payment Plan",
       "Freehold Ownership",
     ],
-    featuresImg: "/BT/Cascada/original (4).webp",
+    featuresImg: "/BT/Cascada/original (3).webp",
     amenities: [
       { name: "Leisure pool and kids’ pool", icon: "pool" },
       { name: "Outdoor lounge and cabanas", icon: "lounge" },
@@ -614,10 +614,12 @@ export const PROPERTY_DETAILS: Record<
       { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 1/2 bedroom.png", size: "1,084-1,753 sq ft", price: "Ask For Price" },
       { name: "3 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 1/3 bedroom.png", size: "1,534-2,812 sq ft", price: "Ask For Price" },
     ],
+    faqIntro:
+      "Answers to the questions buyers ask most about Cascada at Waada: prices, the 10/60/30 payment plan, 1 to 3-bedroom floor plans, handover and how to book.",
     faqs: [
       {
         q: "What is Cascada at Dubai South price?",
-        a: "The Cascada at Dubai South price starts from AED 872,000 for a 1-bedroom apartment. 2-bedroom apartments start from AED 1.2M and 3-bedroom apartments from AED 1.7M.",
+        a: "The Cascada at Dubai South price starts from AED 1,088,000 for a 1-bedroom apartment. 2-bedroom apartments start from AED 1,503,000 and 3-bedroom apartments from AED 2,108,000 (unit-level pricing is shared on request).",
       },
       {
         q: "What is Cascada at Dubai South payment plan?",
@@ -633,7 +635,7 @@ export const PROPERTY_DETAILS: Record<
       },
       {
         q: "Where is Cascada at Waada located?",
-        a: "Cascada at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community.",
+        a: "Cascada at Waada is located inside the Dubai South district within the Waada master community.",
       },
       {
         q: "What types of apartments are available at Cascada at Waada?",
@@ -649,7 +651,7 @@ export const PROPERTY_DETAILS: Record<
       },
       {
         q: "Who is developing Cascada at Waada?",
-        a: "BT Holdings is the developer of Cascada at Waada. The project is also searched as Cascada by BT Properties.",
+        a: "BT Properties is the developer of Cascada at Waada in Dubai South.",
       },
     ],
   },
@@ -660,19 +662,19 @@ export const PROPERTY_DETAILS: Record<
     location: "Waada, Dubai South · by BT Properties",
     status: "OFF-PLAN",
     beds: "1-3 Beds",
-    size: "760-2,813 sq ft",
+    size: "760-2,812 sq ft",
     type: "Apartment",
-    handover: "Q4 2028",
-    from: "From AED 872,000",
-    hero: "/BT/Cascada/original (4).webp",
+    handover: "March 2029",
+    from: "Ask for Price",
+    hero: "/images/orig-cascada-exterior-2.jpg",
     gallery: [
-      { img: "/BT/Cascada/original (3).webp", alt: "Cascada 2 resort pools and landscaped courtyard" },
-      { img: "/BT/Cascada/original (1).webp", alt: "Cascada 2 apartment living and dining room" },
-      { img: "/BT/Cascada/original (5).webp", alt: "Cascada 2 luxury bedroom suite" },
-      { img: "/BT/Cascada/original (13).webp", alt: "Cascada 2 sunset tower facade" },
+      { img: "/images/orig-cascada-lobby-1.jpg", alt: "Cascada 2 reception lobby and resident lounge" },
+      { img: "/images/orig-cascada-dining.jpg", alt: "Cascada 2 dining and living area" },
+      { img: "/images/orig-cascada-kitchen.jpg", alt: "Cascada 2 contemporary fitted kitchen" },
+      { img: "/images/orig-cascada-exterior-1.jpg", alt: "Cascada 2 entrance driveway and facade" },
     ],
     overview:
-      "Cascada 2 at Waada offers modern 1 to 3-bedroom apartments in the master-planned Waada Dubai South community, by BT Holdings. Off-plan from AED 872,000, with handover in Q4 2028.",
+      "Cascada 2 at Waada is the second phase of the Cascada apartment development by BT Properties in Dubai South, pairing 1 to 3-bedroom residences with a 30% post-handover payment plan over 24 months. Phase-released pricing is available on request (Ask for Price), with handover scheduled for March 2029.",
     features: [
       "1, 2 and 3 Bedroom Layouts",
       "Contemporary Floor Plans with Premium Fixtures",
@@ -686,7 +688,7 @@ export const PROPERTY_DETAILS: Record<
     paymentStages: [
       { dot: "bg-gold", title: "On Booking", sub: "10% Down payment on booking", pct: "10 %", pill: "bg-gold text-white", tag: "" },
       { dot: "bg-ink", title: "During Construction", sub: "60% During construction", pct: "60 %", pill: "bg-ink text-white", tag: "" },
-      { dot: "bg-stone-400", title: "Post-Handover", sub: "30% Post-handover over 24 months", pct: "30 %", pill: "bg-stone-400 text-white", tag: "" },
+      { dot: "bg-stone-400", title: "Post-Handover (24 Months)", sub: "30% Post-handover over 24 months", pct: "30 %", pill: "bg-stone-400 text-white", tag: "30% post-handover over 24 months" },
     ],
     amenities: [
       { name: "Swimming pool and infinity pool", icon: "pool" },
@@ -706,41 +708,47 @@ export const PROPERTY_DETAILS: Record<
     ],
     floorPlans: [
       { name: "1 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/1 bedroom.png", size: "From 760 sq ft", price: "Ask For Price" },
-      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/2 bedroom.png", size: "Update soon", price: "Ask For Price" },
-      { name: "3 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/3 bedroom.png", size: "Up to 2,813 sq ft", price: "Ask For Price" },
+      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/2 bedroom.png", size: "Shared on request", price: "Ask For Price" },
+      { name: "3 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/3 bedroom.png", size: "Up to 2,812 sq ft", price: "Ask For Price" },
     ],
+    faqIntro:
+      "Answers to the questions buyers ask most about Cascada 2 at Waada: phase-released pricing, the 24-month post-handover payment plan, floor plans, March 2029 handover and ownership.",
     faqs: [
       {
         q: "What is Cascada 2 at Dubai South price?",
-        a: "The Cascada 2 at Dubai South price starts from AED 872,000. Separate starting prices for 2-bedroom and 3-bedroom apartments: Update soon.",
+        a: "Prices for Cascada 2 are released by phase. Send an enquiry and the sales team will share the current price list for the apartment type you choose.",
       },
       {
         q: "What is Cascada 2 at Dubai South payment plan?",
-        a: "The Cascada 2 at Dubai South payment plan is 10% on booking, 60% during construction and 30% post-handover over 24 months. A 4% government fee applies separately. Confirm in writing which plan applies to your unit.",
+        a: "The Cascada 2 at Dubai South payment plan is 10% on booking, 60% during construction and 30% post-handover over 24 months. A 4% government fee applies separately. Confirm the exact instalment schedule in writing with BT Properties.",
       },
       {
         q: "What are Cascada 2 at Dubai South floor plans?",
-        a: "Cascada 2 at Dubai South floor plans include 1-bedroom, 2-bedroom and 3-bedroom apartments, sized from 760 sq ft to 2,813 sq ft. Detailed layouts are available on request.",
+        a: "Cascada 2 floor plans cover 1-bedroom, 2-bedroom and 3-bedroom apartments ranging from 760 to 2,812 sq ft. Prices for Cascada 2 are released by phase — send an enquiry and the sales team will share the current price list and layout sheets for the apartment type you choose.",
       },
       {
         q: "What is Cascada 2 at Dubai South handover date?",
-        a: "The Cascada 2 at Dubai South handover date is Q4 2028. Exact completion date: Update soon.",
+        a: "The Cascada 2 at Dubai South handover date is March 2029.",
       },
       {
         q: "Where is Cascada 2 at Waada located?",
-        a: "Cascada 2 at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community.",
+        a: "Cascada 2 at Waada is located inside Waada in Dubai South, close to Al Maktoum International Airport (10 minutes) and Expo City Dubai (15 minutes).",
       },
       {
         q: "What types of apartments are available at Cascada 2 at Waada?",
-        a: "Cascada 2 at Waada offers 1-bedroom, 2-bedroom and 3-bedroom apartments. Buyers looking for a 1 bedroom apartment Dubai South or a 2 bedroom apartment Dubai South will find both options in this project.",
+        a: "Cascada 2 at Waada offers 1-bedroom, 2-bedroom and 3-bedroom apartments in the second phase of the Cascada development, with post-handover payment terms.",
       },
       {
         q: "Is Cascada 2 at Waada an off-plan project?",
-        a: "Yes, Cascada 2 at Waada is an off-plan apartment project in Waada Dubai South, currently under construction, with handover in Q4 2028.",
+        a: "Yes, Cascada 2 at Waada is an off-plan apartment phase in Waada, Dubai South, with handover scheduled for March 2029.",
+      },
+      {
+        q: "Is Cascada 2 at Waada freehold?",
+        a: "Yes, Cascada 2 at Waada is freehold, allowing both UAE residents and international buyers to own their apartments outright.",
       },
       {
         q: "Who is developing Cascada 2 at Waada?",
-        a: "BT Holdings is the developer of Cascada 2 at Waada. The project is also searched as Cascada 2 by BT Properties.",
+        a: "BT Properties is the developer of Cascada 2 at Waada in Dubai South.",
       },
     ],
   },
@@ -832,7 +840,7 @@ export const PROPERTY_DETAILS: Record<
     location: "Waada, Dubai South · by BT Properties",
     status: "OFF-PLAN",
     beds: "4 Beds",
-    size: "Update Soon",
+    size: "3,606 sq ft",
     type: "Villa",
     handover: "Q4 2028",
     from: "Ask for Price",
@@ -883,10 +891,12 @@ export const PROPERTY_DETAILS: Record<
         price: "Ask For Price",
       },
     ],
+    faqIntro:
+      "Answers to the questions buyers ask most about Raima at Waada: availability, pricing on request, the 10/55/5/30 payment plan, 4-bedroom villa size, handover and how to book.",
     faqs: [
       {
         q: "What is Raima at Waada price?",
-        a: "Contact the sales team for the latest price and availability.",
+        a: "Prices for Raima at Waada are not published publicly and are shared per release on request (Ask For Price) for the 4-bedroom semi-detached villa of 3,606 sq ft. Contact the BT Properties sales team for the current price list and availability.",
       },
       {
         q: "What is Raima at Waada payment plan?",
@@ -898,11 +908,11 @@ export const PROPERTY_DETAILS: Record<
       },
       {
         q: "What is Raima at Waada handover date?",
-        a: "Raima at Waada handover date is Q4 2028. Exact completion date: Update soon.",
+        a: "Raima at Waada handover date is Q4 2028. Exact completion dates are confirmed in writing with BT Properties at booking.",
       },
       {
         q: "Where is Raima at Waada located?",
-        a: "Raima at Waada is located in Waada, Dubai South, in the Waada by Bahria Town master community.",
+        a: "Raima at Waada is located in Waada, Dubai South, close to Al Maktoum International Airport (10 minutes) and Expo City Dubai (15 minutes).",
       },
       {
         q: "What types of villas are available at Raima at Waada?",
@@ -914,7 +924,7 @@ export const PROPERTY_DETAILS: Record<
       },
       {
         q: "Who is developing Raima at Waada?",
-        a: "BT Properties, also listed as BT Holdings, is the developer of Raima at Waada.",
+        a: "BT Properties is the developer of Raima at Waada in Dubai South.",
       },
     ],
   },
@@ -964,7 +974,7 @@ export const PROPERTY_DETAILS: Record<
       {
         name: "4 Bedroom Villa",
         img: "/Floor plan images (2)/Raiha/4 bedroom.png",
-        size: "From 3,638 sq ft (upper range: Update soon)",
+        size: "From 3,638 sq ft",
         price: "Ask For Price",
       },
       {

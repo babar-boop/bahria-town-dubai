@@ -237,9 +237,7 @@ export default function StudioPropertyClient({
   };
 
   const toggleFaq = (idx: number) => {
-    setOpenFaqs((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx],
-    );
+    setOpenFaqs((prev) => (prev.includes(idx) ? [] : [idx]));
   };
 
   const activeFaqs = hideListedAndPricePerSqFt ? SECOND_FAQS : STUDIO_FAQS;

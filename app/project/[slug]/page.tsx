@@ -15,14 +15,14 @@ const PROPERTY_SEO: Record<string, { title: string; description: string; h1?: st
     h1: "Raiha Villas at Waada by BT Properties",
   },
   cascada: {
-    title: "Cascada by BT Properties at Waada Dubai South",
+    title: "Cascada at Waada by BT Properties: Prices & Payment Plans",
     description:
-      "Explore Cascada by BT Properties at Waada Dubai South. 1, 2 and 3 bedroom apartments from AED 872K, handover Q4 2028. Get floor plans and payment plan.",
+      "Explore Cascada at Waada by BT Properties: 1, 2 and 3 bedroom apartments in Dubai South from AED 1,088,000, handover Q4 2028. Prices and floor plans.",
   },
   "cascada-2": {
-    title: "Cascada 2 by BT Properties at Waada Dubai South",
+    title: "Cascada 2 at Waada by BT Properties: Prices & Payment Plans",
     description:
-      "Explore Cascada 2 by BT Properties at Waada Dubai South. 1, 2 and 3 bedroom apartments with handover Q4 2028. Get floor plans and payment plan.",
+      "Explore Cascada 2 at Waada by BT Properties: 1, 2 and 3 bedroom apartments in Dubai South with a 30% post-handover plan over 24 months and handover March 2029.",
   },
   rayhan: {
     title: "Rayhan 1 at Waada by BT Properties: Prices & Payment Plans",

@@ -29,6 +29,24 @@ const TABS = [
   { key: "location", label: "Location", target: "location" },
 ];
 
+/** Renders a project's key highlights as a semantic bullet list matching the Waada layout. */
+function KeyProjectHighlights({ items }: { items: [string, string][] }) {
+  return (
+    <div>
+      <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+        Key Project Highlights
+      </h2>
+      <ul className="mt-2.5 list-disc space-y-2 pl-6 marker:text-gold">
+        {items.map(([label, value]) => (
+          <li key={label}>
+            <strong className="font-semibold text-stone-700">{label}:</strong> {value}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function PropertyDetailClient({
   p,
   h1,
@@ -45,9 +63,7 @@ export default function PropertyDetailClient({
   const [showMoreSizes, setShowMoreSizes] = useState(false);
 
   const toggleFaq = (idx: number) => {
-    setOpenFaqs((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
+    setOpenFaqs((prev) => (prev.includes(idx) ? [] : [idx]));
   };
 
   const allFaqs = (p.faqs || FAQS).map((f, idx) => ({ ...f, idx }));
@@ -126,27 +142,27 @@ export default function PropertyDetailClient({
       />
 
       {/* ============================ BREADCRUMB + TITLE ============================ */}
-      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
-        <nav className="flex items-center gap-2 text-[14px] text-stone-500" aria-label="Breadcrumb">
-          <a href="/" className="flex items-center gap-1.5 hover:text-gold-dark">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
+        <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-stone-500 sm:text-[14px]" aria-label="Breadcrumb">
+          <a href="/" className="flex items-center gap-1.5 py-1 hover:text-gold-dark">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4">
               <path d="M3 11l9-8 9 8M5 10v10h14V10" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             Home
           </a>
           <span>&gt;</span>
-          <a href="/projects" className="hover:text-gold-dark">Projects</a>
+          <a href="/projects" className="py-1 hover:text-gold-dark">Projects</a>
           <span>&gt;</span>
-          <span className="text-stone-600">{p.name}</span>
+          <span className="py-1 text-stone-600">{p.name}</span>
         </nav>
-        <h1 className="mt-6 font-display text-[44px] leading-tight text-gold sm:text-[56px]">{h1 || p.name}</h1>
-        <p className="mt-2 text-[17px] text-stone-500">{p.location}</p>
+        <h1 className="mt-4 font-display text-[32px] leading-tight text-balance text-gold sm:mt-6 sm:text-[48px] lg:text-[56px]">{h1 || p.name}</h1>
+        <p className="mt-2 text-[15px] text-stone-500 sm:text-[17px]">{p.location}</p>
       </div>
 
       {/* ================================ HERO ================================ */}
-      <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
-          <div>
+      <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1fr_360px]">
+          <div className="min-w-0">
             <div className="overflow-hidden rounded-2xl shadow-lg">
               <Image
                 src={heroImg}
@@ -157,13 +173,14 @@ export default function PropertyDetailClient({
                 priority
               />
             </div>
-            <div className="mt-4 grid grid-cols-4 gap-4">
+            <div className="mt-3 grid grid-cols-4 gap-2 sm:mt-4 sm:gap-4">
               {p.gallery.map((g) => (
                 <button
+                  type="button"
                   key={g.img}
                   onClick={() => setHeroImg(g.img)}
                   aria-label={`View ${g.alt}`}
-                  className={`relative overflow-hidden rounded-xl transition ${heroImg === g.img ? "ring-2 ring-gold" : "opacity-90 hover:opacity-100"
+                  className={`relative cursor-pointer overflow-hidden rounded-lg transition sm:rounded-xl ${heroImg === g.img ? "ring-2 ring-gold" : "opacity-90 hover:opacity-100"
                     }`}
                 >
                   <Image src={g.img} alt={g.alt} width={400} height={260} className="aspect-[3/2] w-full object-cover" />
@@ -172,75 +189,77 @@ export default function PropertyDetailClient({
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <span className="inline-block rounded-full bg-bark px-4 py-1.5 text-[12px] font-semibold uppercase tracking-wide text-white">
               {p.status}
             </span>
             {facts.length > 0 && (
-              <ul className="mt-6 space-y-5">
+              <ul className="mt-5 space-y-3.5 sm:mt-6 sm:space-y-5">
                 {facts.map((f) => (
-                  <li key={f.label} className="flex items-center gap-4 text-[18px] font-medium">
-                    <span className="text-ink">{f.icon}</span>
-                    {f.label}
+                  <li key={f.label} className="flex items-center gap-3.5 text-[16px] font-medium sm:gap-4 sm:text-[18px]">
+                    <span className="shrink-0 text-ink">{f.icon}</span>
+                    <span>{f.label}</span>
                   </li>
                 ))}
               </ul>
             )}
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 grid grid-cols-1 gap-3 min-[375px]:grid-cols-2 sm:flex sm:flex-wrap">
               <a
                 href="#contact"
-                className="rounded-lg bg-gold px-6 py-3 text-[14px] font-semibold text-white shadow hover:bg-gold-dark"
+                className="flex min-h-[44px] items-center justify-center rounded-lg bg-gold px-5 py-3 text-center text-[14px] font-semibold text-white shadow hover:bg-gold-dark sm:px-6"
               >
                 Register Interest
               </a>
               <a
                 href="#contact"
-                className="rounded-lg bg-ink px-6 py-3 text-[14px] font-semibold text-white shadow hover:bg-black"
+                className="flex min-h-[44px] items-center justify-center rounded-lg bg-ink px-5 py-3 text-center text-[14px] font-semibold text-white shadow hover:bg-black sm:px-6"
               >
-                Download Brochure
+                {p.slug === "cascada" ? "Request Brochure" : "Download Brochure"}
               </a>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-stone-200 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
-              <div className="flex gap-4">
+            <div className="mt-6 rounded-2xl border border-stone-200 p-5 shadow-[0_10px_40px_rgba(0,0,0,0.05)] sm:p-6">
+              <div className="flex gap-3.5 sm:gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sand text-gold-dark">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-6 w-6">
                     <path d="M6 3h9l4 4v14H6V3z" strokeLinejoin="round" />
                     <path d="M9 12h7M9 16h7M9 8h3" strokeLinecap="round" />
                   </svg>
                 </span>
-                <div>
-                  <h3 className="font-display text-[20px]">Download Brochure</h3>
+                <div className="min-w-0">
+                  <h3 className="font-display text-[20px]">
+                    {p.slug === "cascada" ? "Request Brochure" : "Download Brochure"}
+                  </h3>
                   <p className="mt-1 text-[13.5px] leading-relaxed text-stone-500">
                     Get detailed project information, floor plans and payment plans.
                   </p>
                   <a
                     href="#contact"
-                    className="mt-3 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-gold-dark"
+                    className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-gold-dark"
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
                       <path d="M12 4v12M6 10l6 6 6-6M4 20h16" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                    Download Now
+                    {p.slug === "cascada" ? "Get Brochure" : "Download Now"}
                   </a>
                 </div>
               </div>
               <div className="my-6 border-t border-stone-200" />
-              <div className="flex gap-4">
+              <div className="flex gap-3.5 sm:gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sand text-gold-dark">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-6 w-6">
                     <rect x="3" y="5" width="18" height="16" rx="2" />
                     <path d="M3 10h18M8 3v4M16 3v4" strokeLinecap="round" />
                   </svg>
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-display text-[20px]">Book a Free Consultation</h3>
                   <p className="mt-1 text-[13.5px] leading-relaxed text-stone-500">
                     Speak to our property experts today and find the best option for you.
                   </p>
                   <a
                     href="#contact"
-                    className="mt-3 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-gold-dark"
+                    className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-gold-dark"
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4">
                       <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -256,8 +275,8 @@ export default function PropertyDetailClient({
       </section>
 
       {/* ================================ TABS ================================ */}
-      <div className="mt-14 border-y border-stone-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-around px-4 sm:px-6">
+      <div className="mt-10 border-y border-stone-200 bg-white sm:mt-14">
+        <div className="no-scrollbar mx-auto flex max-w-7xl items-center justify-start gap-1 overflow-x-auto px-4 sm:px-6 md:justify-around">
           {visibleTabs.map((t) => (
             <a
               key={t.key}
@@ -266,7 +285,7 @@ export default function PropertyDetailClient({
                 setActiveTab(t.key);
                 document.getElementById(t.target)?.scrollIntoView({ behavior: "smooth" });
               }}
-              className={`border-b-2 px-2 py-4 text-[16px] font-medium transition sm:px-6 sm:text-[18px] cursor-pointer ${activeTab === t.key
+              className={`shrink-0 whitespace-nowrap border-b-2 px-3 py-3.5 text-[14.5px] font-medium transition sm:px-4 sm:py-4 sm:text-[16px] md:px-6 md:text-[18px] cursor-pointer ${activeTab === t.key
                 ? "border-gold text-gold-dark"
                 : "border-transparent text-stone-500 hover:text-ink"
                 }`}
@@ -278,24 +297,24 @@ export default function PropertyDetailClient({
       </div>
 
       {/* ============================== OVERVIEW ============================== */}
-      <section id="overview" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6">
-        <div className="grid items-start gap-8 lg:grid-cols-[1fr_380px]">
-          <div className="rounded-2xl border border-stone-200 p-8 shadow-[0_10px_40px_rgba(0,0,0,0.04)] sm:p-10">
-            <h2 className="font-display text-[32px] sm:text-[36px]">Property Overview</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-stone-600">{p.overview}</p>
+      <section id="overview" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-14">
+        <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-[1fr_380px]">
+          <div className="min-w-0 rounded-2xl border border-stone-200 p-5 shadow-[0_10px_40px_rgba(0,0,0,0.04)] sm:p-10">
+            <h2 className="font-display text-[28px] sm:text-[36px]">Property Overview</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-stone-600 sm:mt-4">{p.overview}</p>
             {overviewCells.length > 0 && (
-              <div className="mt-8 grid grid-cols-2 divide-x divide-stone-200 sm:grid-cols-4">
+              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-stone-200 pt-5 sm:mt-8 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-stone-200 sm:border-t-0 sm:pt-0">
                 {overviewCells.map((c) => (
-                  <div key={c.top + c.bottom} className="px-4 py-1 text-center first:pl-0 sm:text-left">
-                    <p className="text-[16px] font-semibold leading-snug">{c.top}</p>
-                    {c.bottom && <p className="text-[16px] font-semibold leading-snug">{c.bottom}</p>}
+                  <div key={c.top + c.bottom} className="min-w-0 text-left sm:px-4 sm:py-1 sm:first:pl-0">
+                    <p className="break-words text-[15px] font-semibold leading-snug sm:text-[16px]">{c.top}</p>
+                    {c.bottom && <p className="break-words text-[15px] font-semibold leading-snug sm:text-[16px]">{c.bottom}</p>}
                   </div>
                 ))}
               </div>
             )}
           </div>
-          <div className="rounded-2xl border border-stone-200 p-8 shadow-[0_10px_40px_rgba(0,0,0,0.04)]">
-            <h3 className="font-display text-[26px]">
+          <div className="min-w-0 rounded-2xl border border-stone-200 p-5 shadow-[0_10px_40px_rgba(0,0,0,0.04)] sm:p-8">
+            <h3 className="font-display text-[24px] sm:text-[26px]">
               {p.paymentPlan === "soon" ? "Launch status" : "Payment plan"}
             </h3>
             {p.paymentPlan === "soon" ? (
@@ -309,11 +328,11 @@ export default function PropertyDetailClient({
                 <div className="mt-5 divide-y divide-stone-200">
                   {paymentStages.map((r) => (
                     <div key={r.title} className="flex items-center justify-between gap-3 py-4 first:pt-0 last:pb-0">
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <span className={`h-3.5 w-3.5 shrink-0 rounded-full ${r.dot}`} />
-                        <p className="text-[15px] font-semibold">{r.title}</p>
+                        <p className="text-[14.5px] font-semibold sm:text-[15px]">{r.title}</p>
                       </div>
-                      <span className="text-[20px] font-bold text-gold-dark">{r.pct}</span>
+                      <span className="shrink-0 text-[18px] font-bold text-gold-dark sm:text-[20px]">{r.pct}</span>
                     </div>
                   ))}
                 </div>
@@ -323,31 +342,31 @@ export default function PropertyDetailClient({
         </div>
         <a
           href="#contact"
-          className="mt-6 inline-block rounded-lg bg-gold px-7 py-3 text-[14px] font-semibold text-white shadow hover:bg-gold-dark"
+          className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gold px-7 py-3 text-center text-[14px] font-semibold text-white shadow hover:bg-gold-dark sm:w-auto"
         >
           {p.paymentPlan === "soon" ? "Register Interest" : "BT Payment Plan Offer"}
         </a>
       </section>
 
       {/* ============================ KEY FEATURES ============================ */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-[38px] text-gold sm:text-[44px]">Key Features</h2>
-            <ul className="mt-8 space-y-6">
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="min-w-0">
+            <h2 className="font-display text-[30px] leading-tight text-gold sm:text-[44px]">Key Features</h2>
+            <ul className="mt-6 space-y-4 sm:mt-8 sm:space-y-6">
               {p.features.map((f) => (
-                <li key={f} className="flex items-center gap-4 text-[17px] font-medium">
+                <li key={f} className="flex items-center gap-3.5 text-[15.5px] font-medium sm:gap-4 sm:text-[17px]">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-ink text-white">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="h-4 w-4">
                       <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
-                  {f}
+                  <span>{f}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="overflow-hidden rounded-2xl shadow-lg">
+          <div className="min-w-0 overflow-hidden rounded-2xl shadow-lg">
             <Image
               src={p.featuresImg}
               alt={
@@ -355,9 +374,15 @@ export default function PropertyDetailClient({
                   ? "Rayhan 1 townhouses at Waada"
                   : p.slug === "raiha"
                     ? "Raiha Villas at Waada villa exterior"
-                    : p.slug === "waada-phase-2"
-                      ? "Waada community park and green spaces"
-                      : `${p.name} residential towers`
+                    : p.slug === "raima"
+                      ? "Raima at Waada villa living and dining room"
+                      : p.slug === "cascada"
+                        ? "Cascada terraced apartment towers and pool courtyard at Waada"
+                        : p.slug === "cascada-2"
+                          ? "Cascada 2 terraced towers and landscaped courtyard at Waada"
+                          : p.slug === "waada-phase-2"
+                            ? "Waada community park and green spaces"
+                            : `${p.name} residential towers`
               }
               width={1600}
               height={1000}
@@ -369,56 +394,63 @@ export default function PropertyDetailClient({
 
       {/* =========================== PAYMENT PLAN ============================ */}
       {p.paymentPlan !== "soon" && (
-      <section id="payment-plan" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 sm:px-6">
-        <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-12">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-[38px] sm:text-[44px]">
-              {paymentPlanTitle} <span className="text-gold">Payment Plan</span>
-            </h2>
-            <a href="#contact" className="rounded-full border border-gold px-6 py-2.5 text-[13px] font-medium uppercase tracking-wide text-gold-dark hover:bg-gold hover:text-white">
-              Get Payment Plan
-            </a>
-          </div>
-          <div className="mt-8 divide-y divide-stone-200">
-            {paymentStages.map((r) => (
-              <div key={r.title} className="flex items-center justify-between gap-4 py-6">
-                <div className="flex items-center gap-4">
-                  <span className={`h-4 w-4 shrink-0 rounded-full ${r.dot}`} />
-                  <p className="text-[18px] font-bold">{r.title}</p>
+        <section id="payment-plan" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-14 sm:px-6 sm:pb-20">
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:rounded-3xl sm:p-12">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="font-display text-[30px] leading-tight sm:text-[44px]">
+                {paymentPlanTitle} <span className="text-gold">Payment Plan</span>
+              </h2>
+              <a href="#contact" className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-gold px-5 py-2.5 text-[12.5px] font-medium uppercase tracking-wide text-gold-dark hover:bg-gold hover:text-white sm:px-6 sm:text-[13px]">
+                {p.slug === "cascada" ? "Request Payment Plan" : "Get Payment Plan"}
+              </a>
+            </div>
+            <div className="mt-6 divide-y divide-stone-200 sm:mt-8">
+              {paymentStages.map((r) => (
+                <div key={r.title} className="flex items-center justify-between gap-3 py-4 sm:gap-4 sm:py-6">
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                    <span className={`h-3.5 w-3.5 shrink-0 rounded-full sm:h-4 sm:w-4 ${r.dot}`} />
+                    <p className="text-[15px] font-bold sm:text-[18px]">{r.title}</p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <span className={`inline-block min-w-[72px] rounded-lg px-3 py-2 text-center text-[15px] font-bold sm:min-w-[92px] sm:px-4 sm:py-2.5 sm:text-[18px] ${r.pill}`}>
+                      {r.pct}
+                    </span>
+                    {r.tag && <span className="mt-1.5 block text-[11.5px] text-stone-400 sm:text-[12.5px]">{r.tag}</span>}
+                  </div>
                 </div>
-                <div className="text-right">
-                  <span className={`inline-block min-w-[92px] rounded-lg px-4 py-2.5 text-center text-[18px] font-bold ${r.pill}`}>
-                    {r.pct}
-                  </span>
-                  <span className="mt-1.5 block text-[12.5px] text-stone-400">{r.tag}</span>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <p className="mt-4 text-[12.5px] text-stone-500">
+              {p.slug === "cascada-2"
+                ? "Phase-2 post-handover payment plan for Cascada 2 at Waada by BT Properties. Instalments vary by building and release; a 4% DLD registration fee applies separately."
+                : `Phase-1 launch plan for Waada by BT Properties. Instalments vary by ${
+                    p.slug === "raiha" ? "villa type" : "building"
+                  } and release; a 4% DLD registration fee applies separately.`}
+            </p>
           </div>
-          <p className="mt-4 text-[12.5px] text-stone-500">
-            Phase-1 launch plan for Waada by BT Properties. Instalments vary by{" "}
-            {p.slug === "raiha" ? "villa type" : "building"} and release; a 4% DLD
-            registration fee applies separately.
-          </p>
-        </div>
-      </section>
+        </section>
       )}
 
       {/* ============================= AMENITIES ============================= */}
-      <section id="amenities" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 sm:px-6">
-        <h2 className="font-display text-[38px] sm:text-[46px]">
+      <section id="amenities" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-14 sm:px-6 sm:pb-20">
+        <h2 className="font-display text-[30px] leading-tight sm:text-[46px]">
           Amenities &amp; <span className="text-gold">Facilities</span>
         </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {p.slug === "raima" && (
+          <p className="mt-3 max-w-2xl text-[15px] text-stone-600">
+            These facilities serve the wider Waada master community and are shared across all districts, rather than being located inside the Raima cluster alone.
+          </p>
+        )}
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {amenitiesList.map((a) => (
             <div
               key={a.name}
-              className="flex items-center gap-4 rounded-xl border border-stone-200 bg-white px-5 py-5 shadow-sm"
+              className="flex items-center gap-4 rounded-xl border border-stone-200 bg-white px-4 py-4 shadow-sm sm:px-5 sm:py-5"
             >
-              <span className="text-gold-dark">
+              <span className="shrink-0 text-gold-dark">
                 <AmenityIcon kind={a.icon} />
               </span>
-              <span className="text-[15px] font-medium">{a.name}</span>
+              <span className="text-[14.5px] font-medium sm:text-[15px]">{a.name}</span>
             </div>
           ))}
         </div>
@@ -426,20 +458,28 @@ export default function PropertyDetailClient({
 
       {/* ============================ FLOOR PLAN ============================= */}
       {p.slug !== "waada" && p.slug !== "waada-phase-2" && (
-      <section id="floor-plan" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 sm:px-6">
-        <h2 className="font-display text-[38px] sm:text-[46px]">
+      <section id="floor-plan" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-14 sm:px-6 sm:pb-20">
+        <h2 className="font-display text-[30px] leading-tight sm:text-[46px]">
           {shortName}{" "}
           <span className="text-gold">
-            {p.slug === "altura" || p.slug === "rayhan" || p.slug === "raiha" ? "Floor Plans" : "Floor Plan"}
+            {p.slug === "altura" || p.slug === "rayhan" || p.slug === "raiha" || p.slug === "raima" || p.slug === "cascada" || p.slug === "cascada-2"
+              ? "Floor Plans"
+              : "Floor Plan"}
           </span>
         </h2>
-        {(p.slug === "altura" || p.slug === "rayhan" || p.slug === "raiha") && (
+        {(p.slug === "altura" || p.slug === "rayhan" || p.slug === "raiha" || p.slug === "raima" || p.slug === "cascada" || p.slug === "cascada-2") && (
           <p className="mt-3 max-w-2xl text-[15px] text-stone-600">
             {p.slug === "rayhan"
               ? "Request full 3 and 4-bedroom townhouse floor plan layouts and the current price list via WhatsApp or the enquiry form below — our team will send them directly."
               : p.slug === "raiha"
                 ? "Request detailed 4 and 6-bedroom villa floor plan layouts and the current price list via WhatsApp or the enquiry form below — our team will send them directly."
-                : "Request full unit floor plans via WhatsApp or the enquiry form below — our team will send the detailed layouts directly."}
+                : p.slug === "raima"
+                  ? "Request the detailed 4-bedroom semi-detached villa floor plan layout via WhatsApp or the enquiry form below — our team will send it directly."
+                  : p.slug === "cascada"
+                    ? "Request full 1, 2 and 3-bedroom Cascada floor plans, price list and brochure via WhatsApp or the enquiry form below — our team will send them directly."
+                    : p.slug === "cascada-2"
+                      ? "Request full 1, 2 and 3-bedroom Cascada 2 floor plan layouts and the current phase price list via WhatsApp or the enquiry form below — our team will send them directly."
+                      : "Request full unit floor plans via WhatsApp or the enquiry form below — our team will send the detailed layouts directly."}
           </p>
         )}
         {p.floorPlans.length === 0 ? (
@@ -448,9 +488,9 @@ export default function PropertyDetailClient({
             team will share them as soon as the launch opens.
           </p>
         ) : (
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {p.floorPlans.map((f) => (
-              <article key={f.name} className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
+              <article key={f.name} className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
                 <div className="p-4 pb-0">
                   <div className="overflow-hidden rounded-xl">
                     {f.href ? (
@@ -462,7 +502,7 @@ export default function PropertyDetailClient({
                     )}
                   </div>
                 </div>
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <h3 className="font-display text-[20px]">
                     {f.href ? (
                       <a href={f.href} className="transition hover:text-gold-dark">
@@ -472,31 +512,29 @@ export default function PropertyDetailClient({
                       f.name
                     )}
                   </h3>
-                  <div className="mt-4 divide-y divide-stone-200 text-[14px]">
-                    <div className="flex items-center justify-between py-3">
-                      <span className="text-stone-500">Property type</span>
-                      <strong>{f.type || p.type}</strong>
+                  <div className="mb-4 mt-4 divide-y divide-stone-200 text-[14px]">
+                    <div className="flex items-center justify-between gap-3 py-3">
+                      <span className="shrink-0 text-stone-500">Property type</span>
+                      <strong className="text-right">{f.type || p.type}</strong>
                     </div>
                     <div className="flex items-center justify-between gap-3 py-3">
                       <span className="shrink-0 text-stone-500">Size</span>
-                      <span className="rounded-full bg-sand px-3 py-1 text-right text-[12.5px] font-semibold text-gold-dark">{f.size}</span>
+                      <span className="max-w-[68%] rounded-2xl bg-sand px-3 py-1 text-right text-[12.5px] font-semibold leading-snug text-gold-dark">{f.size}</span>
                     </div>
-                    <div className="flex items-center justify-between py-3">
-                      <span className="text-stone-500">Price</span>
-                      <strong className="text-gold-dark">{getCardPriceLabel(f.name)}</strong>
+                    <div className="flex items-center justify-between gap-3 py-3">
+                      <span className="shrink-0 text-stone-500">Price</span>
+                      <strong className="text-right text-gold-dark">{getCardPriceLabel(f.name)}</strong>
                     </div>
-                    <div className="flex items-center justify-between py-3">
-                      <span className="text-stone-500">Category</span>
-                      <strong>Floor layout</strong>
+                    <div className="flex items-center justify-between gap-3 py-3">
+                      <span className="shrink-0 text-stone-500">Category</span>
+                      <strong className="text-right">Floor layout</strong>
                     </div>
                   </div>
                   <a
                     href={f.href || "#contact"}
-                    className="mt-4 block rounded-lg bg-gold py-3 text-center text-[14px] font-semibold text-white hover:bg-gold-dark"
+                    className="mt-auto flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gold px-4 py-3 text-center text-[14px] font-semibold text-white transition hover:bg-gold-dark"
                   >
-                    {(p.slug === "altura" || p.slug === "rayhan" || p.slug === "raiha") && !f.href
-                      ? "Get Floor Plans"
-                      : "View floor plan"}
+                    Get Floor Plans
                   </a>
                 </div>
               </article>
@@ -506,7 +544,7 @@ export default function PropertyDetailClient({
         <a
           href="#location"
           onClick={() => setActiveTab("location")}
-          className="mt-8 inline-block rounded-lg border border-gold px-7 py-3 text-[14px] font-medium text-gold-dark hover:bg-gold hover:text-white"
+          className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-gold px-7 py-3 text-center text-[14px] font-medium text-gold-dark transition hover:bg-gold hover:text-white sm:w-auto"
         >
           More Details
         </a>
@@ -514,20 +552,20 @@ export default function PropertyDetailClient({
       )}
 
       {/* ========================== INTERACTIVE MAP =========================== */}
-      <section id="location" className="relative scroll-mt-24 overflow-hidden bg-bark py-20">
+      <section id="location" className="relative scroll-mt-24 overflow-hidden bg-bark py-14 sm:py-20">
         <div className="absolute inset-0 opacity-[0.10]">
           <Image src="/images/orig-waada-masterplan-plan.jpg" alt="" fill className="object-cover" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="max-w-xl font-display text-[38px] leading-tight text-white sm:text-[46px]">
+          <h2 className="max-w-xl font-display text-[30px] leading-tight text-white sm:text-[46px]">
             Find Your District Within The Masterplan
           </h2>
-          <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]">
-            <div className="overflow-hidden rounded-xl border border-white/20 shadow-xl">
+          <div className="mt-8 grid items-start gap-8 sm:mt-10 lg:grid-cols-[1.6fr_1fr] lg:gap-10">
+            <div className="min-w-0 overflow-hidden rounded-xl border border-white/20 shadow-xl">
               <Image
                 src="/images/community-masterplan.jpg"
                 alt={
-                  p.slug === "rayhan" || p.slug === "raiha" || p.slug === "waada-phase-2"
+                  p.slug === "rayhan" || p.slug === "raiha" || p.slug === "raima" || p.slug === "waada-phase-2"
                     ? "Waada masterplan"
                     : `Waada masterplan — ${DISTRICTS[district].name} district`
                 }
@@ -539,18 +577,24 @@ export default function PropertyDetailClient({
                 Selected district: <strong>{DISTRICTS[district].name}</strong> — {DISTRICTS[district].desc}
               </p>
             </div>
-            <div>
+            <div className="min-w-0">
               {DISTRICTS.map((d, i) => (
                 <a
                   key={d.name}
                   href={d.href}
                   onMouseEnter={() => setDistrict(i)}
                   onFocus={() => setDistrict(i)}
-                  className={`group flex items-center justify-between border-b border-white/25 py-4 text-left transition ${district === i ? "pl-2" : "opacity-85 hover:opacity-100"
+                  onClick={(e) => {
+                    if (d.href === `/project/${p.slug}`) {
+                      e.preventDefault();
+                      setDistrict(i);
+                    }
+                  }}
+                  className={`group flex items-center justify-between border-b border-white/25 py-3.5 text-left transition sm:py-4 ${district === i ? "pl-2" : "opacity-85 hover:opacity-100"
                     }`}
                 >
                   <div>
-                    <span className="font-display text-[26px] text-white transition group-hover:text-gold-light">{d.name}</span>
+                    <span className="font-display text-[22px] text-white transition group-hover:text-gold-light sm:text-[26px]">{d.name}</span>
                     <span className="mt-1 block text-[12px] uppercase tracking-[0.18em] text-white/75">{d.desc}</span>
                   </div>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5 shrink-0 text-white/60 transition group-hover:translate-x-1 group-hover:text-gold-light">
@@ -560,7 +604,7 @@ export default function PropertyDetailClient({
               ))}
               <a
                 href="#contact"
-                className="mt-8 inline-block rounded-full bg-white px-7 py-3 text-[14px] font-medium text-bark shadow hover:bg-gold-light"
+                className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-white px-7 py-3 text-center text-[14px] font-medium text-bark shadow hover:bg-gold-light sm:mt-8 sm:w-auto"
               >
                 Request Location Details
               </a>
@@ -575,7 +619,7 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Raima at Waada is an off-plan villa project in Waada, Dubai South, by BT Properties. Raima at Waada Dubai South offers 4-bedroom semi-detached villas, with handover in Q4 2028. For buyers searching for a 4 bedroom villa Dubai South or villas for sale Dubai South, Raima at Waada combines private outdoor space with a self-sufficient master community.
+                Raima at Waada is an off-plan villa project in Waada, Dubai South, by BT Properties. Raima at Waada Dubai South offers 4-bedroom semi-detached villas sized at 3,606 sq ft, with handover in Q4 2028. For buyers searching for a 4 bedroom villa Dubai South or villas for sale Dubai South, Raima at Waada combines private outdoor space with a self-sufficient master community.
               </p>
             </div>
 
@@ -584,113 +628,33 @@ export default function PropertyDetailClient({
                 Raima at Waada Dubai South: Off-Plan Villas in Waada
               </h2>
               <p className="mt-1.5">
-                Waada is the master community in Dubai South where Raima at Waada is located, within the Waada by Bahria Town development. The community is built around schools, healthcare, retail, parks and walking and cycling paths, so daily needs are close to home. Raima at Waada is one of the villa options for buyers looking at a 4 bedroom villa in Dubai South, designed for families and long-term investors.
+                Waada is the master community in Dubai South where Raima at Waada is located. The wider community is built around schools, healthcare, retail, parks and walking and cycling paths, so daily needs are close to home. Raima at Waada is one of the villa options for buyers looking at a 4 bedroom villa in Dubai South, designed for families and long-term investors.
               </p>
               <p className="mt-2">
                 Raima by BT Properties is an off-plan villa project, with handover in Q4 2028.
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Properties (BT Holdings)</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Villas</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">4 Bedroom semi-detached villas</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Update soon</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Price</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Ask for Price</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 55% during construction, 5% on handover, 30% post-handover over 2 years</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties"],
+                ["Property Type", "Villas"],
+                ["Unit Types", "4 Bedroom semi-detached villas"],
+                ["Size", "3,606 sq ft"],
+                ["Price", "Ask for Price"],
+                ["Handover", "Q4 2028"],
+                ["Location", "Waada, Dubai South"],
+                ["Payment Plan", "10% on booking, 55% during construction, 5% on handover, 30% post-handover over 2 years"],
+                ["Lifestyle", "Families and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Master Plan and Development Framework
               </h2>
               <p className="mt-1.5">
-                Raima at Waada sits within the Waada by Bahria Town master community in Dubai South. The master plan includes more than 150,000 m² of green space, parks and linear parks, walking and cycling paths, and sports courts. Raima is part of the villa district of Waada, alongside the Altura and Cascada apartment districts and the Rayhan townhome district. A school, nursery, hospital, community mosque, retail centres and a cultural centre support everyday life within the community.
+                Raima at Waada sits within the Waada master community in Dubai South. The master plan includes more than 150,000 m² of green space, parks and linear parks, walking and cycling paths, and sports courts. Raima is part of the villa district of Waada, alongside the Altura and Cascada apartment districts and the Rayhan townhome district. A school, nursery, hospital, community mosque, retail centres and a cultural centre serve the wider Waada community.
               </p>
             </div>
 
@@ -705,7 +669,7 @@ export default function PropertyDetailClient({
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">4 Bedroom Villa at Raima at Waada</h3>
                   <p className="mt-0.5">
-                    The 4-bedroom villa at Raima at Waada is a semi-detached home. It has spacious living and dining areas, a private garden and a terrace, and gives residents access to the community&rsquo;s pools, parks and clubhouse.
+                    The 4-bedroom villa at Raima at Waada is a semi-detached home of 3,606 sq ft. It has spacious living and dining areas, a private garden and a terrace, and gives residents access to the community&rsquo;s pools, parks and clubhouse.
                   </p>
                 </div>
               </div>
@@ -722,7 +686,7 @@ export default function PropertyDetailClient({
                 Raima at Waada pricing, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
               </p>
               <p className="mt-2">
-                A Raima at Waada booking is processed through the developer&rsquo;s sales team, and the price and the Raima at Waada payment plan for the selected unit should be confirmed in writing before booking. A 4% DLD registration fee applies separately.
+                A Raima at Waada booking is processed through the BT Properties sales team, and the price and the Raima at Waada payment plan for the selected unit should be confirmed in writing before booking. A 4% DLD registration fee applies separately.
               </p>
             </div>
 
@@ -731,7 +695,7 @@ export default function PropertyDetailClient({
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
-                Raima at Waada is an off-plan project with handover in Q4 2028. Expected completion date: Update soon. Sale start date: Update soon. Construction start date: Update soon. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with the developer.
+                Raima at Waada is an off-plan project with handover in Q4 2028. Buyers should secure a documented handover schedule at the point of booking and confirm exact completion dates in writing with BT Properties.
               </p>
             </div>
 
@@ -740,16 +704,16 @@ export default function PropertyDetailClient({
                 Raima at Waada Location in Dubai South
               </h2>
               <p className="mt-1.5">
-                Raima at Waada is located in Waada, Dubai South, in the Waada by Bahria Town master community, close to Al Maktoum International Airport and Expo City Dubai.
+                Raima at Waada is located in Waada, Dubai South, close to Al Maktoum International Airport and Expo City Dubai.
               </p>
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Al Maktoum International Airport: 7 minutes</li>
-                  <li>Expo City Dubai: 10 minutes</li>
-                  <li>Dubai Marina: 25-30 minutes</li>
-                  <li>Palm Jumeirah: 30-35 minutes</li>
-                  <li>Downtown Dubai: 35-40 minutes</li>
+                  <li>Al Maktoum International Airport: 10 minutes</li>
+                  <li>Expo City Dubai: 15 minutes</li>
+                  <li>Dubai Marina: 25 minutes</li>
+                  <li>Palm Jumeirah: 30 minutes</li>
+                  <li>Downtown Dubai: 35 minutes</li>
                 </ul>
               </div>
             </div>
@@ -774,91 +738,18 @@ export default function PropertyDetailClient({
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Holdings (BT Properties)</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Apartments</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Studio, 1 Bedroom and 2 Bedroom apartments</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">745-1,252 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q1 2029</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% post-handover over 24 months</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Professionals, families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Holdings (BT Properties)"],
+                ["Property Type", "Apartments"],
+                ["Unit Types", "Studio, 1 Bedroom and 2 Bedroom apartments"],
+                ["Size", "745-1,252 sq ft"],
+                ["Handover", "Q1 2029"],
+                ["Location", "Waada, Dubai South"],
+                ["Payment Plan", "10% on booking, 60% during construction, 30% post-handover over 24 months"],
+                ["Lifestyle", "Professionals, families and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
@@ -948,7 +839,7 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Cascada at Waada is a 16-floor off-plan apartment tower in Waada Dubai South, by BT Holdings. It is also searched as Cascada by BT Properties. Cascada Waada Dubai South offers 1 to 3-bedroom apartments, sized 760 to 2,812 sq ft, with handover in Q4 2028. The Cascada at Dubai South price starts from AED 872,000. For buyers searching for a 1 bedroom apartment Dubai South or a 2 bedroom apartment Dubai South, Cascada at Waada combines a cascading, greenery-focused design with the amenities of an integrated master community.
+                Cascada at Waada is a 16-floor off-plan apartment tower in Waada, Dubai South, by BT Properties. Cascada Waada Dubai South offers 1 to 3-bedroom apartments, sized 760 to 2,812 sq ft, with handover in Q4 2028. The Cascada at Dubai South price starts from AED 1,088,000. For buyers searching for a 1 bedroom apartment Dubai South or a 2 bedroom apartment Dubai South, Cascada at Waada combines a cascading, greenery-focused design with the amenities of an integrated master community.
               </p>
             </div>
 
@@ -957,121 +848,34 @@ export default function PropertyDetailClient({
                 Cascada at Waada Dubai South: Off-Plan Apartments in Waada
               </h2>
               <p className="mt-1.5">
-                Waada Dubai South is the master community where Cascada at Waada is located, within the Waada by Bahria Town development. The tower sits just past the main community gate, giving residents easy access to the city while keeping a calm, suburban feel. Cascada at Waada is one of the off-plan apartment options for buyers looking at a 1 bedroom apartment in Dubai South or a 2 bedroom apartment in Dubai South, designed for professionals, families and investors.
+                Waada is the master community inside the Dubai South district where Cascada at Waada is located. The tower sits just past the main community gate, giving residents easy access to the city while keeping a calm, suburban feel. Cascada at Waada is one of the off-plan apartment options for buyers looking at a 1 bedroom apartment in Dubai South or a 2 bedroom apartment in Dubai South, designed for professionals, families and investors.
               </p>
               <p className="mt-2">
-                Cascada by BT Holdings is an off-plan apartment project, with handover in Q4 2028. The Cascada at Dubai South price starts from AED 872,000, which makes the 1-bedroom apartment the entry point into the project.
+                Cascada by BT Properties is an off-plan apartment project, with handover in Q4 2028. The Cascada at Dubai South price starts from AED 1,088,000, which makes the 1-bedroom apartment the entry point into the project.
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Holdings</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Apartments</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">1 Bedroom, 2 Bedroom and 3 Bedroom apartments</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">760-2,812 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Number of Floors</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">16</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q4 2028 (October 2028)</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Ownership</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Freehold</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% on handover</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Professionals, families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties"],
+                ["Property Type", "Apartments"],
+                ["Unit Types", "1 Bedroom, 2 Bedroom and 3 Bedroom apartments"],
+                ["Size", "760-2,812 sq ft"],
+                ["Number of Floors", "16"],
+                ["Handover", "Q4 2028 (October 2028)"],
+                ["Location", "Waada, Dubai South"],
+                ["Ownership", "Freehold"],
+                ["Payment Plan", "10% on booking, 60% during construction, 30% on handover"],
+                ["Lifestyle", "Professionals, families and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
                 Master Plan and Development Framework
               </h2>
               <p className="mt-1.5">
-                Cascada at Waada sits within the Waada by Bahria Town master community in Dubai South. It is a single-building, 16-floor mid-rise development with a cascading architectural style, landscaped outdoor areas and resort-style amenities. The tower is designed to balance accessibility with privacy, making it suitable for families, professionals and investors looking at one of Dubai’s fast-growing southern districts.
+                Cascada at Waada sits within the Waada master community inside the Dubai South district. It is a single-building, 16-floor mid-rise development with a cascading architectural style, landscaped outdoor areas and resort-style amenities. The tower is designed to balance accessibility with privacy, making it suitable for families, professionals and investors looking at one of Dubai’s fast-growing southern districts.
               </p>
             </div>
 
@@ -1086,24 +890,24 @@ export default function PropertyDetailClient({
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">1 Bedroom Apartment at Cascada at Waada</h3>
                   <p className="mt-0.5">
-                    The 1-bedroom apartment at Cascada at Waada is sized at 760 sq ft, with prices from AED 872,000. It is the entry-level apartment type at Cascada, with an efficient layout, a spacious living area and floor-to-ceiling windows.
+                    The 1-bedroom apartment at Cascada at Waada is sized at 760 sq ft, with prices from AED 1,088,000. It is the entry-level apartment type at Cascada, with an efficient layout, a spacious living area and floor-to-ceiling windows.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">2 Bedroom Apartment at Cascada at Waada</h3>
                   <p className="mt-0.5">
-                    The 2-bedroom apartments at Cascada at Waada range from 1,084 to 1,753 sq ft, with prices from AED 1.2M. Layouts come in several types, with generous living space and premium finishes.
+                    The 2-bedroom apartments at Cascada at Waada range from 1,084 to 1,753 sq ft, with prices from AED 1,503,000. Layouts come in several types, with generous living space and premium finishes.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-display text-[17px] font-semibold text-gold-dark">3 Bedroom Apartment at Cascada at Waada</h3>
                   <p className="mt-0.5">
-                    The 3-bedroom apartments at Cascada at Waada range from 1,534 to 2,812 sq ft, with prices from AED 1.7M. These are the largest homes in the project, suited to growing families.
+                    The 3-bedroom apartments at Cascada at Waada range from 1,534 to 2,812 sq ft, with prices from AED 2,108,000. These are the largest homes in the project, suited to growing families.
                   </p>
                 </div>
               </div>
               <p className="mt-2.5">
-                Cascada at Dubai South floor plans are listed by layout type and size. Buyers seeking Cascada at Dubai South floor plans should request the detailed floor plan for their selected unit, as layouts, sizes and prices can vary by unit and release.
+                The current Cascada price list and brochure are shared on request. Send an enquiry and the sales team will send the prices, floor plans and the payment plan for the unit type you choose.
               </p>
             </div>
 
@@ -1112,10 +916,10 @@ export default function PropertyDetailClient({
                 Price and Booking Status
               </h2>
               <p className="mt-1.5">
-                The Cascada at Dubai South price starts from AED 872,000 for a 1-bedroom apartment. Prices, availability and purchase conditions may change frequently, so the latest price and unit availability should be confirmed with a representative.
+                The Cascada at Dubai South price starts from AED 1,088,000 for a 1-bedroom apartment, with 2-bedroom apartments from AED 1,503,000 and 3-bedroom apartments from AED 2,108,000. Prices, availability and purchase conditions may change frequently, so the latest price and unit availability should be confirmed with a representative.
               </p>
               <p className="mt-2">
-                A Cascada at Waada booking is processed through the developer’s sales team, and the price and the Cascada at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
+                A Cascada at Waada booking is processed through the BT Properties sales team, and the price and the Cascada at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
               </p>
               <p className="mt-2">
                 Buyers should confirm the price for their selected unit and floor in writing, as prices can vary by unit, view and release.
@@ -1127,7 +931,7 @@ export default function PropertyDetailClient({
                 Possession Timeline
               </h2>
               <p className="mt-1.5">
-                Cascada at Waada is an off-plan project, and the Cascada at Dubai South handover date is Q4 2028. Expected completion is 31 October 2028. Booking was expected from 1 November 2025 and construction started on 2 November 2025. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with the developer.
+                Cascada at Waada is an off-plan project, and the Cascada at Dubai South handover date is Q4 2028. Expected completion is 31 October 2028. Booking was expected from 1 November 2025 and construction started on 2 November 2025. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with BT Properties.
               </p>
             </div>
 
@@ -1136,7 +940,7 @@ export default function PropertyDetailClient({
                 Cascada Waada Dubai South Location
               </h2>
               <p className="mt-1.5">
-                Cascada at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community, just past the main community gate. The location gives access to business hubs, leisure destinations, schools and healthcare facilities.
+                Cascada at Waada is located inside the Dubai South district within the Waada master community, just past the main community gate. The location gives access to business hubs, leisure destinations, schools and healthcare facilities.
               </p>
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
@@ -1154,188 +958,114 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
-                Cascada 2 at Waada is an off-plan apartment project in Waada, Dubai South, by BT Holdings. It is also searched as Cascada 2 by BT Properties. Cascada 2 Waada Dubai South offers 1 to 3-bedroom apartments, sized 760 to 2,813 sq ft, with handover in Q4 2028. The Cascada 2 at Dubai South price starts from AED 872,000. For buyers searching for a 1 bedroom apartment Dubai South or a 2 bedroom apartment Dubai South, Cascada 2 at Waada combines modern layouts with a flexible post-handover payment plan.
+                Cascada 2 at Waada is the second residential phase of Cascada in Waada, Dubai South, developed by BT Properties. Built around a post-handover payment structure (30% over 24 months after completion) and targeting handover in March 2029, Cascada 2 offers 1, 2 and 3-bedroom apartments ranging from 760 to 2,812 sq ft. Pricing is issued by release — contact the BT Properties sales team to receive the current phase price list.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Cascada 2 at Waada Dubai South: Off-Plan Apartments in Waada
+                Cascada 2 at Waada: Second Phase Apartments with Post-Handover Terms
               </h2>
               <p className="mt-1.5">
-                Waada Dubai South is the master community where Cascada 2 at Waada is located, within the Waada by Bahria Town development. Cascada 2 is the second phase of the Cascada development, planned with contemporary floor plans, premium fixtures and functional living spaces. The community includes landscaped parks, children’s play areas, commercial zones and shared spaces, giving residents an active and complete lifestyle. It is one of the off-plan apartment options for buyers looking at a 1 bedroom apartment in Dubai South or a 2 bedroom apartment in Dubai South, designed for families, professionals and investors.
+                Designed as the follow-up release to Cascada, Cascada 2 expands apartment living near the commercial and park spine of Waada in Dubai South. Buyers who prefer spreading 30% of the purchase price over two years after handover find Cascada 2 distinct from Phase 1&rsquo;s handover-completion schedule.
               </p>
               <p className="mt-2">
-                Cascada 2 by BT Holdings is an off-plan apartment project, with handover in Q4 2028. The Cascada 2 at Dubai South price starts from AED 872,000, which makes the 1-bedroom apartment the entry point into the project.
+                Planned with contemporary layouts, underground utilities, solar street lighting and walkable retail along the community entrance, Cascada 2 suits end users planning a 2029 move-in as well as investors targeting Dubai South&rsquo;s aviation and Expo corridor.
+              </p>
+            </div>
+
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties"],
+                ["Property Type", "Apartments (Phase 2)"],
+                ["Unit Types", "1 Bedroom, 2 Bedroom and 3 Bedroom apartments"],
+                ["Size", "760-2,812 sq ft"],
+                ["Price", "Ask for Price"],
+                ["Handover", "March 2029"],
+                ["Location", "Waada, Dubai South"],
+                ["Ownership", "Freehold"],
+                ["Payment Plan", "10% on booking, 60% during construction, 30% post-handover over 24 months"],
+                ["Lifestyle", "Professionals, families and investors"],
+              ]}
+            />
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                Master Plan and Infrastructure
+              </h2>
+              <p className="mt-1.5">
+                Within the Waada masterplan in Dubai South, Cascada 2 sits beside green parklands, jogging and cycling loops, and a retail strip near the entrance gate. The phase benefits from gated access, underground power, 24-hour water supply, solar street lighting, indoor parking and dedicated resident clubhouse facilities including a spa, sauna and infinity pool.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Holdings (BT Properties)</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Apartments</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">1 Bedroom, 2 Bedroom and 3 Bedroom apartments</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">760-2,813 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% post-handover over 24 months</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Professionals, families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Master Plan and Development Framework
+                Unit Mix: 1, 2 and 3 Bedroom Apartments
               </h2>
               <p className="mt-1.5">
-                Cascada 2 at Waada sits within the Waada by Bahria Town master community in Dubai South. The master plan arranges residential blocks along well-planned roads with plenty of open areas and greenery. It includes a central mosque, parks and play areas for families, and a commercial zone near the entrance with shops, supermarkets and everyday services within walking distance. The infrastructure includes underground power, 24-hour water supply, drainage and solar street lights, with gated entrances and modern security systems.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Unit Types: 1, 2 and 3 Bedroom Apartments
-              </h2>
-              <p className="mt-1.5">
-                For buyers searching for a 1 bedroom apartment Dubai South, a 2 bedroom apartment Dubai South, or a larger family home, Cascada 2 at Waada offers three apartment types in one off-plan project.
+                Cascada 2 spans 1, 2 and 3-bedroom apartments from 760 to 2,812 sq ft across Phase 2 releases.
               </p>
               <div className="mt-3 space-y-2.5">
                 <div>
-                  <h3 className="font-display text-[17px] font-semibold text-gold-dark">1 Bedroom Apartment at Cascada 2 at Waada</h3>
+                  <h3 className="font-display text-[17px] font-semibold text-gold-dark">1 Bedroom Apartment at Cascada 2</h3>
                   <p className="mt-0.5">
-                    The 1-bedroom apartments at Cascada 2 start from 760 sq ft, with prices from AED 872,000. It is the entry-level apartment type, with an efficient layout and a spacious living area.
+                    Entry-level 1-bedroom residences begin from 760 sq ft, featuring open living spaces, fitted kitchens and private balconies. Prices for Cascada 2 are released by phase. Send an enquiry and the sales team will share the current price list for the apartment type you choose.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-display text-[17px] font-semibold text-gold-dark">2 Bedroom Apartment at Cascada 2 at Waada</h3>
+                  <h3 className="font-display text-[17px] font-semibold text-gold-dark">2 Bedroom Apartment at Cascada 2</h3>
                   <p className="mt-0.5">
-                    The 2-bedroom apartments at Cascada 2 offer room for families and professionals, with generous living space and premium finishes. Size and price: Update soon.
+                    Two-bedroom layouts provide spacious living areas, en-suite bedrooms and modern finishes tailored for couples and small families. Prices for Cascada 2 are released by phase. Send an enquiry and the sales team will share the current price list for the apartment type you choose.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-display text-[17px] font-semibold text-gold-dark">3 Bedroom Apartment at Cascada 2 at Waada</h3>
+                  <h3 className="font-display text-[17px] font-semibold text-gold-dark">3 Bedroom Apartment at Cascada 2</h3>
                   <p className="mt-0.5">
-                    The 3-bedroom apartments at Cascada 2 are the largest homes in the project, sized up to 2,813 sq ft. Starting price: Update soon.
+                    Three-bedroom residences reach up to 2,812 sq ft, offering expansive family living rooms, maid&rsquo;s quarters in select layouts and wide terraces. Prices for Cascada 2 are released by phase. Send an enquiry and the sales team will share the current price list for the apartment type you choose.
                   </p>
                 </div>
               </div>
               <p className="mt-2.5">
-                Cascada 2 at Dubai South floor plans are available by layout type. Buyers seeking Cascada 2 at Dubai South floor plans should request the detailed floor plan for their selected unit, as layouts, sizes and prices can vary by unit and release.
+                Floor plan drawings and unit-level measurements are shared alongside the active phase inventory sheet on request.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Price and Booking Status
+                Phase Pricing and Post-Handover Booking
               </h2>
               <p className="mt-1.5">
-                The Cascada 2 at Dubai South price starts from AED 872,000. Prices, availability and purchase conditions may change frequently, so the latest price should be confirmed with a representative.
+                Prices for Cascada 2 are released by phase. Send an enquiry and the sales team will share the current price list for the apartment type you choose.
               </p>
               <p className="mt-2">
-                A Cascada 2 at Waada booking is processed through the developer’s sales team, and the price and the Cascada 2 at Dubai South payment plan for the selected unit should be confirmed in writing before booking. A 4% government fee applies.
-              </p>
-              <p className="mt-2">
-                Buyers should confirm the price for their selected unit and floor in writing, as prices can vary by unit, view and release.
+                Reservations are processed through the BT Properties sales team on the 10/60/30 post-handover structure (10% on booking, 60% during construction and 30% over 24 months post-handover). A 4% DLD registration fee applies separately, and unit price and payment schedule are confirmed in writing before booking.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Possession Timeline
+                March 2029 Handover Timeline
               </h2>
               <p className="mt-1.5">
-                Cascada 2 at Waada is an off-plan project currently under construction, and the Cascada 2 at Dubai South handover date is Q4 2028. Expected completion date: Update soon. Sale start date: Update soon. Construction start date: Update soon. Buyers should secure a documented handover schedule at the point of booking and confirm it in writing with the developer.
+                Cascada 2 at Waada is an off-plan phase with expected completion and handover in March 2029, followed by the 24-month post-handover instalment period. Buyers should confirm the written delivery schedule for their chosen unit with BT Properties at booking.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Cascada 2 Waada Dubai South Location
+                Location and Connectivity in Dubai South
               </h2>
               <p className="mt-1.5">
-                Cascada 2 at Waada is located in Waada Dubai South, in the Waada by Bahria Town master community. The location gives easy access to highways, public transport, shops, schools and healthcare facilities.
+                Situated inside Waada in Dubai South, Cascada 2 connects directly to Emirates Road and Sheikh Mohammed bin Zayed Road for fast commutes across Dubai.
               </p>
               <div className="mt-3">
                 <h3 className="font-display text-[17px] font-semibold text-gold-dark">Nearby Landmarks And Attractions:</h3>
                 <ul className="mt-1.5 list-disc space-y-1 pl-6 text-stone-600">
-                  <li>Al Maktoum International Airport: 7 minutes</li>
-                  <li>Expo City Dubai: 10 minutes</li>
-                  <li>Dubai Marina: 25-30 minutes</li>
-                  <li>Palm Jumeirah: 30-35 minutes</li>
-                  <li>Downtown Dubai: 35-40 minutes</li>
+                  <li>Al Maktoum International Airport: 10 minutes</li>
+                  <li>Expo City Dubai: 15 minutes</li>
+                  <li>Dubai Marina: 25 minutes</li>
+                  <li>Palm Jumeirah: 30 minutes</li>
+                  <li>Downtown Dubai: 35 minutes</li>
                 </ul>
               </div>
             </div>
@@ -1360,99 +1090,19 @@ export default function PropertyDetailClient({
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Townhouses</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Townhouses</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">730 (506 three bedroom and 224 four bedroom)</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">3 Bedroom and 4 Bedroom townhouses</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">2,731-2,943 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% on handover</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties"],
+                ["Property Type", "Townhouses"],
+                ["Townhouses", "730 (506 three bedroom and 224 four bedroom)"],
+                ["Unit Types", "3 Bedroom and 4 Bedroom townhouses"],
+                ["Size", "2,731-2,943 sq ft"],
+                ["Handover", "Q4 2028"],
+                ["Location", "Waada, Dubai South"],
+                ["Payment Plan", "10% on booking, 60% during construction, 30% on handover"],
+                ["Lifestyle", "Families and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
@@ -1561,99 +1211,19 @@ export default function PropertyDetailClient({
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Villas</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">4 Bedroom and 6 Bedroom villas</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">3,638-5,053 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Ownership</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Freehold</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% on handover</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties"],
+                ["Property Type", "Villas"],
+                ["Unit Types", "4 Bedroom and 6 Bedroom villas"],
+                ["Size", "3,638-5,053 sq ft"],
+                ["Handover", "Q4 2028"],
+                ["Location", "Waada, Dubai South"],
+                ["Ownership", "Freehold"],
+                ["Payment Plan", "10% on booking, 60% during construction, 30% on handover"],
+                ["Lifestyle", "Families and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
@@ -1752,99 +1322,19 @@ export default function PropertyDetailClient({
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Townhouses</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Townhouses</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">730 (506 three bedroom and 224 four bedroom)</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">3 Bedroom and 4 Bedroom townhouses</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">2,731-2,943 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% on handover</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties"],
+                ["Property Type", "Townhouses"],
+                ["Townhouses", "730 (506 three bedroom and 224 four bedroom)"],
+                ["Unit Types", "3 Bedroom and 4 Bedroom townhouses"],
+                ["Size", "2,731-2,943 sq ft"],
+                ["Handover", "Q4 2028"],
+                ["Location", "Waada, Dubai South"],
+                ["Payment Plan", "10% on booking, 60% during construction, 30% on handover"],
+                ["Lifestyle", "Families and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
@@ -1953,99 +1443,19 @@ export default function PropertyDetailClient({
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Villas</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">4 Bedroom and 6 Bedroom villas</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">3,638-5,053 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q4 2028</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Ownership</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Freehold</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% on handover</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties"],
+                ["Property Type", "Villas"],
+                ["Unit Types", "4 Bedroom and 6 Bedroom villas"],
+                ["Size", "3,638-5,053 sq ft"],
+                ["Handover", "Q4 2028"],
+                ["Location", "Waada, Dubai South"],
+                ["Ownership", "Freehold"],
+                ["Payment Plan", "10% on booking, 60% during construction, 30% on handover"],
+                ["Lifestyle", "Families and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
@@ -2144,27 +1554,18 @@ export default function PropertyDetailClient({
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <ul className="mt-2.5 list-disc space-y-2 pl-6 marker:text-gold">
-                {[
-                  ["Developer", "BT Properties (BT Holdings)"],
-                  ["Property Type", "Apartments, Townhouses and Standalone Villas"],
-                  ["Unit Types", "Studio, 1, 2 and 3 Bedroom apartments; 3 and 4 Bedroom townhouses; 4 to 6 Bedroom villas"],
-                  ["Size", "400-4,564 sq ft"],
-                  ["Handover", "Q4 2028"],
-                  ["Location", "Dubai South"],
-                  ["Payment Plan", "10% on booking, 55% during construction, 5% on handover, 30% post-handover over 24 months"],
-                  ["Lifestyle", "Families, professionals and investors"],
-                ].map(([label, value]) => (
-                  <li key={label}>
-                    <strong className="font-semibold text-stone-700">{label}:</strong> {value}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties (BT Holdings)"],
+                ["Property Type", "Apartments, Townhouses and Standalone Villas"],
+                ["Unit Types", "Studio, 1, 2 and 3 Bedroom apartments; 3 and 4 Bedroom townhouses; 4 to 6 Bedroom villas"],
+                ["Size", "400-4,564 sq ft"],
+                ["Handover", "Q4 2028"],
+                ["Location", "Dubai South"],
+                ["Payment Plan", "10% on booking, 55% during construction, 5% on handover, 30% post-handover over 24 months"],
+                ["Lifestyle", "Families, professionals and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
@@ -2297,91 +1698,18 @@ export default function PropertyDetailClient({
               </p>
             </div>
 
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
-                Key Project Highlights
-              </h2>
-              <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-                <table className="w-full min-w-[560px] text-[14px]">
-                  <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
-                    <tr>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left sm:w-40">Feature</div>
-                      </th>
-                      <th className="w-1/2 px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Details</div>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-stone-200 bg-white">
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Developer</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">BT Properties</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Property Type</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Apartments</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Unit Types</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Studio (Sold Out), 1 Bedroom and 2 Bedroom apartments</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Size</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">400-1,277 sq ft</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Handover</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Q1 2029</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Location</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Waada, Dubai South</div>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Payment Plan</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">10% on booking, 60% during construction, 30% on handover</div>
-                      </td>
-                    </tr>
-                    <tr className="bg-stone-50/50">
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-36 text-left font-semibold text-stone-700 sm:w-40">Lifestyle</div>
-                      </td>
-                      <td className="px-4 py-2.5 sm:px-6">
-                        <div className="mx-auto w-full max-w-md text-left">Professionals, families and investors</div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <KeyProjectHighlights
+              items={[
+                ["Developer", "BT Properties"],
+                ["Property Type", "Apartments"],
+                ["Unit Types", "Studio (Sold Out), 1 Bedroom and 2 Bedroom apartments"],
+                ["Size", "400-1,277 sq ft"],
+                ["Handover", "Q1 2029"],
+                ["Location", "Waada, Dubai South"],
+                ["Payment Plan", "10% on booking, 60% during construction, 30% on handover"],
+                ["Lifestyle", "Professionals, families and investors"],
+              ]}
+            />
 
             <div>
               <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
@@ -2468,8 +1796,8 @@ export default function PropertyDetailClient({
       </section>
 
       {/* ================================ FAQS ================================ */}
-      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
+      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <div className="relative overflow-hidden rounded-2xl bg-bark px-5 py-10 sm:rounded-3xl sm:px-12 sm:py-12">
           <div className="absolute inset-0 opacity-[0.12]">
             <Image src="/images/about-villa-front.jpg" alt="" fill className="object-cover" />
           </div>
@@ -2477,14 +1805,14 @@ export default function PropertyDetailClient({
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
-                <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
+                <h2 className="mt-4 font-display text-[30px] leading-tight text-white sm:mt-5 sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   {p.faqIntro ||
                     "Find answers to the most common questions about Bahria Town Dubai, including its location, properties, amenities, investment potential, and payment plans."}
                 </p>
               </div>
             </div>
-            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+            <div className="mt-8 grid items-start gap-4 md:grid-cols-2 sm:mt-10">
               <div className="space-y-4">
                 {faqCol1.map((f) => {
                   const isOpen = openFaqs.includes(f.idx);
@@ -2493,7 +1821,7 @@ export default function PropertyDetailClient({
                       type="button"
                       key={f.q}
                       onClick={() => toggleFaq(f.idx)}
-                      className="block w-full rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white cursor-pointer select-none"
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                     >
                       <span className="flex items-start justify-between gap-3 pointer-events-none">
                         <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -2517,7 +1845,7 @@ export default function PropertyDetailClient({
                       type="button"
                       key={f.q}
                       onClick={() => toggleFaq(f.idx)}
-                      className="block w-full rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white cursor-pointer select-none"
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                     >
                       <span className="flex items-start justify-between gap-3 pointer-events-none">
                         <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -2535,7 +1863,7 @@ export default function PropertyDetailClient({
             </div>
             <a
               href="#contact"
-              className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/70 px-6 py-2.5 text-center text-[14px] text-white hover:bg-white hover:text-bark sm:w-auto"
             >
               Contact our Expert
             </a>
