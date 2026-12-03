@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2 Bedroom Apartment for Sale in Cascada 2 at Waada, Dubai South | BT Properties",
+  title: "2 Bed Apartment in Cascada 2 | Gated Community & Security",
   description:
-    "2 bedroom apartment for sale in Cascada 2 at Waada, Dubai South. Off-plan apartment in the second phase of Cascada by BT Properties, handover March 2029, with a 30% post-handover payment plan. Size and price shared on request — confirm in writing before booking.",
+    "2 bedroom apartment in Cascada 2, Waada Dubai South - secure gated-community living with amenities steps from your door. Handover March 2029.",
   path: "/properties/2-bedroom-apartment-for-sale-in-cascada-2",
   image: "/images/orig-cascada-living.jpg",
 });

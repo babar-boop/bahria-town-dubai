@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "4 Bedroom Townhouse for Sale in Rayhan 1 at Waada, Dubai South | BT Properties",
+  title: "4 Bed Townhouse in Rayhan 1 | End-of-Cluster Privacy",
   description:
-    "4 bedroom townhouse for sale in Rayhan 1 at Waada, Dubai South. 2,934-2,943 sq ft off-plan end-of-cluster townhouse with a maid's room by BT Properties, handover Q4 2028. Price shared with the current price list on request — confirm in writing before booking.",
+    "End-of-cluster 4 bedroom townhouse in Rayhan 1, Waada Dubai South - 2,934-2,943 sq ft, extra privacy, maid's room. Handover Q4 2028.",
   path: "/properties/4-bedroom-townhouse-for-sale-in-rayhan",
   image: "/BT/rayhan/original (6).webp",
 });

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "1 Bedroom Apartment for Sale in Altura 2 at Waada, Dubai South | BT Properties",
+  title: "1 Bed Apartment in Altura 2 | Large Windows & Balconies",
   description:
-    "1 bedroom apartment for sale in Altura 2 at Waada, Dubai South. From 745 sq ft off-plan apartment in the second phase of Altura by BT Properties, handover Q1 2029. Price on request — confirm in writing before booking.",
+    "Light-filled 1 bedroom apartment in Altura 2, Waada Dubai South - from 745 sq ft with large windows and a private balcony. Handover Q1 2029.",
   path: "/properties/1-bedroom-apartment-for-sale-in-altura-2",
   image: "/BT/altura 2/original (3).webp",
 });

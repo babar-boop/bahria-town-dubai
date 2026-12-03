@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "4 Bedroom Villa for Sale in Raiha Villas at Waada, Dubai South | BT Properties",
+  title: "4 Bed Villa in Raiha | Villa-Only Enclave Living",
   description:
-    "4 bedroom villa for sale in Raiha Villas at Waada, Dubai South. From 3,638 sq ft off-plan semi-detached villa by BT Properties, handover Q4 2028, project price from AED 4,900,000. Current price on request — confirm in writing before booking.",
+    "Freehold 4 bedroom villa in Raiha, Waada's villa-only enclave in Dubai South - from 3,638 sq ft of calm, green living. Handover Q4 2028.",
   path: "/properties/4-bedroom-villa-for-sale-in-raiha",
   image: "/BT/raiha villas/original (2).webp",
 });
