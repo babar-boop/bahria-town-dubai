@@ -4,6 +4,7 @@ import { SITE_LIVE_ORIGIN } from "../lib/contact";
 const SUB_SITEMAPS = [
   "page-sitemap.xml",
   "project-sitemap.xml",
+  "properties-sitemap.xml",
   "blog-sitemap.xml",
 ];
 

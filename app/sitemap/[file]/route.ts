@@ -10,6 +10,22 @@ type UrlEntry = {
 const PAGE_ENTRIES: { path: string; changefreq: UrlEntry["changefreq"]; priority: string }[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/properties", changefreq: "weekly", priority: "0.9" },
+  { path: "/apartments", changefreq: "weekly", priority: "0.9" },
+  { path: "/villas", changefreq: "weekly", priority: "0.9" },
+  { path: "/townhouses", changefreq: "weekly", priority: "0.9" },
+  { path: "/why-invest", changefreq: "monthly", priority: "0.8" },
+  { path: "/dubai-south-community", changefreq: "monthly", priority: "0.8" },
+  { path: "/master-plan", changefreq: "monthly", priority: "0.8" },
+  { path: "/prices", changefreq: "weekly", priority: "0.8" },
+  { path: "/payment-plan", changefreq: "monthly", priority: "0.8" },
+  { path: "/about", changefreq: "monthly", priority: "0.8" },
+  { path: "/blog", changefreq: "weekly", priority: "0.8" },
+  { path: "/contact", changefreq: "monthly", priority: "0.7" },
+  { path: "/privacy-policy", changefreq: "yearly", priority: "0.3" },
+  { path: "/terms-and-conditions", changefreq: "yearly", priority: "0.3" },
+];
+
+const PROPERTY_ENTRIES: { path: string; changefreq: UrlEntry["changefreq"]; priority: string }[] = [
   { path: "/properties/waada-altura-1br-hot-offer", changefreq: "weekly", priority: "0.9" },
   { path: "/properties/studio-for-sale-in-altura", changefreq: "weekly", priority: "0.9" },
   { path: "/properties/2-bedroom-apartment-for-sale-in-altura", changefreq: "weekly", priority: "0.9" },
@@ -27,19 +43,6 @@ const PAGE_ENTRIES: { path: string; changefreq: UrlEntry["changefreq"]; priority
   { path: "/properties/4-bedroom-villa-for-sale-in-raima", changefreq: "weekly", priority: "0.9" },
   { path: "/properties/4-bedroom-villa-for-sale-in-raiha", changefreq: "weekly", priority: "0.9" },
   { path: "/properties/6-bedroom-villa-for-sale-in-raiha", changefreq: "weekly", priority: "0.9" },
-  { path: "/apartments", changefreq: "weekly", priority: "0.9" },
-  { path: "/villas", changefreq: "weekly", priority: "0.9" },
-  { path: "/townhouses", changefreq: "weekly", priority: "0.9" },
-  { path: "/why-invest", changefreq: "monthly", priority: "0.8" },
-  { path: "/dubai-south-community", changefreq: "monthly", priority: "0.8" },
-  { path: "/master-plan", changefreq: "monthly", priority: "0.8" },
-  { path: "/prices", changefreq: "weekly", priority: "0.8" },
-  { path: "/payment-plan", changefreq: "monthly", priority: "0.8" },
-  { path: "/about", changefreq: "monthly", priority: "0.8" },
-  { path: "/blog", changefreq: "weekly", priority: "0.8" },
-  { path: "/contact", changefreq: "monthly", priority: "0.7" },
-  { path: "/privacy-policy", changefreq: "yearly", priority: "0.3" },
-  { path: "/terms-and-conditions", changefreq: "yearly", priority: "0.3" },
 ];
 
 function buildUrlSet(entries: UrlEntry[]): string {
@@ -78,6 +81,12 @@ export async function GET(
       loc: `${SITE_LIVE_ORIGIN}/project/${slug}`,
       changefreq: "weekly",
       priority: "0.8",
+    }));
+  } else if (file === "properties-sitemap.xml") {
+    entries = PROPERTY_ENTRIES.map((p) => ({
+      loc: `${SITE_LIVE_ORIGIN}${p.path}`,
+      changefreq: p.changefreq,
+      priority: p.priority,
     }));
   } else if (file === "blog-sitemap.xml") {
     entries = ARTICLES.map((article) => ({
