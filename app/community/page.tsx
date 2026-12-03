@@ -106,10 +106,10 @@ const WHY_DUBAI_SOUTH = [
 ];
 
 const GALLERY = [
-  { img: "/images/orig-waada-community-pool.jpg", alt: "Community pool at Waada", span: "row-span-2" },
-  { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada", span: "col-span-2" },
+  { img: "/images/orig-waada-community-pool.jpg", alt: "Community pool at Waada", span: "md:row-span-2" },
+  { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada", span: "md:col-span-2" },
   { img: "/images/orig-cascada-bedroom.jpg", alt: "Bedroom at Cascada, Waada", span: "" },
-  { img: "/images/orig-cascada-dining.jpg", alt: "Dining area at Cascada, Waada", span: "row-span-2" },
+  { img: "/images/orig-cascada-dining.jpg", alt: "Dining area at Cascada, Waada", span: "md:row-span-2" },
   { img: "/images/orig-rayhan-th-10.jpg", alt: "Townhouse living room at Waada", span: "" },
   { img: "/images/orig-cascada-kitchen.jpg", alt: "Kitchen and dining at Cascada, Waada", span: "" },
 ];
@@ -190,12 +190,12 @@ export default function Community() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-32 pt-20 sm:px-6 sm:pt-24">
-          <h1 className="max-w-4xl font-display text-[48px] leading-[1.05] text-white sm:text-[72px]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 sm:pb-32 sm:pt-24">
+          <h1 className="max-w-4xl font-display text-[34px] leading-[1.08] text-white sm:text-[56px] lg:text-[72px]">
             Live, Explore &amp;
             <span className="block">Experience Dubai South</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:text-base">
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:mt-6 sm:text-base">
             A vibrant new community where life thrives amid modern infrastructure and lush green spaces.
             Invest in Bahria Town Dubai.
           </p>
@@ -211,12 +211,12 @@ export default function Community() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search"
               aria-label="Search properties"
-              className="w-full px-5 py-3.5 text-[15px] text-ink outline-none placeholder:text-stone-400"
+              className="min-w-0 w-full px-4 py-3 text-base text-ink outline-none placeholder:text-stone-400 sm:px-5 sm:py-3.5 sm:text-[15px]"
             />
             <button
               type="submit"
               aria-label="Search"
-              className="flex w-16 shrink-0 items-center justify-center bg-gold text-white hover:bg-gold-dark"
+              className="flex min-h-[48px] w-16 shrink-0 items-center justify-center bg-gold text-white hover:bg-gold-dark"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
                 <circle cx="11" cy="11" r="7" />
@@ -229,16 +229,16 @@ export default function Community() {
 
       {/* ================================ STATS =============================== */}
       <section className="border-b border-stone-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-14 sm:px-6 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-4">
           {STATS.map((s, i) => (
             <div
               key={s.num}
-              className={`px-6 py-2 text-center ${i > 0 ? "border-l border-stone-300" : ""} ${i === 2 ? "max-lg:border-l-0 max-lg:border-t max-lg:pt-8" : ""} ${i === 3 ? "max-lg:border-t max-lg:pt-8" : ""}`}
+              className={`min-w-0 px-3 py-5 text-center sm:px-6 lg:py-2 ${i % 2 === 1 ? "max-lg:border-l max-lg:border-stone-300" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-stone-300" : ""} ${i > 0 ? "lg:border-l lg:border-stone-300" : ""}`}
             >
-              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-stone-600">{s.top}</p>
-              <p className="mt-3 font-display text-[56px] leading-none text-gold sm:text-[64px]">{s.num}</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-stone-600 sm:text-[12px] sm:tracking-[0.18em]">{s.top}</p>
+              <p className="mt-3 font-display text-[34px] min-[400px]:text-[42px] leading-none text-gold sm:text-[56px] lg:text-[64px]">{s.num}</p>
               <span className="mx-auto mt-4 block h-[2px] w-8 bg-gold" />
-              <p className="mt-4 whitespace-pre-line text-[12px] font-medium uppercase leading-relaxed tracking-[0.15em] text-stone-500">
+              <p className="mt-4 min-w-0 break-words whitespace-pre-line text-[11px] font-medium uppercase leading-relaxed tracking-[0.12em] text-stone-500 sm:text-[12px] sm:tracking-[0.15em]">
                 {s.bottom}
               </p>
             </div>
@@ -248,12 +248,12 @@ export default function Community() {
 
       {/* ============================== TAB BAR =============================== */}
       <nav className="border-b border-stone-200 bg-white" aria-label="Community sections">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-12 gap-y-2 px-4 py-5 sm:justify-around sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-4 gap-y-1 px-4 py-3 sm:justify-around sm:gap-x-10 sm:px-6 sm:py-4">
           {TABS.map((t) => (
             <button
               key={t.key}
               onClick={() => goToTab(t.key, t.target)}
-              className={`pb-1 text-[17px] font-semibold transition ${activeTab === t.key
+              className={`min-h-[44px] cursor-pointer px-1 py-2 text-[15px] font-semibold transition sm:text-[17px] ${activeTab === t.key
                 ? "border-b-2 border-gold text-gold-dark"
                 : "border-b-2 border-transparent text-stone-500 hover:text-ink"
                 }`}
@@ -265,7 +265,7 @@ export default function Community() {
       </nav>
 
       {/* ==================== A COMPLETE LIFESTYLE COMMUNITY ================== */}
-      <section id="overview" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <section id="overview" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-[38px] leading-tight sm:text-[46px]">
@@ -322,11 +322,11 @@ export default function Community() {
           </div>
           <div className="overflow-hidden rounded-xl border border-stone-200 shadow-sm">
             {FACTS.map((f) => (
-              <div key={f.label} className="grid grid-cols-[180px_1fr] border-b border-stone-200 last:border-b-0 sm:grid-cols-[220px_1fr]">
-                <span className="flex items-center bg-[#a5835e] px-4 py-3.5 text-[11px] font-semibold uppercase leading-snug tracking-wide text-white">
+              <div key={f.label} className="grid grid-cols-1 border-b border-stone-200 last:border-b-0 sm:grid-cols-[200px_1fr] md:grid-cols-[220px_1fr]">
+                <span className="flex min-w-0 items-center break-words bg-[#a5835e] px-4 py-2.5 text-[11px] font-semibold uppercase leading-snug tracking-wide text-white sm:py-3.5">
                   {f.label}
                 </span>
-                <span className="flex items-center bg-white px-4 py-3.5 text-[13.5px] leading-snug text-ink">
+                <span className="flex min-w-0 items-center break-words bg-white px-4 py-3 text-[13.5px] leading-snug text-ink sm:py-3.5">
                   {f.value}
                 </span>
               </div>
@@ -520,19 +520,19 @@ export default function Community() {
       </section>
 
       {/* ========================= AMENITIES & FACILITIES ===================== */}
-      <section id="amenities" className="bg-cream py-20">
+      <section id="amenities" className="bg-cream py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="font-display text-[40px] sm:text-[46px]">
+          <h2 className="font-display text-[32px] leading-tight sm:text-[46px]">
             Amenities &amp; <span className="text-gold">Facilities</span>
           </h2>
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {AMENITIES.map((a) => (
               <div
                 key={a.name}
-                className="flex items-center gap-4 rounded-xl border border-gold/50 bg-white px-5 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-gold/50 bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-4 sm:px-5 sm:py-6"
               >
                 <AmenityIcon kind={a.icon} />
-                <span className="text-[14px] font-medium leading-snug">{a.name}</span>
+                <span className="min-w-0 break-words text-[13.5px] font-medium leading-snug sm:text-[14px]">{a.name}</span>
               </div>
             ))}
           </div>

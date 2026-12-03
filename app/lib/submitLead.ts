@@ -20,6 +20,27 @@ function inferPageContext(pathname: string) {
     if (detail) {
       return { project: detail.name, property_type: detail.type };
     }
+    if (slug.includes("altura-2")) {
+      return { project: "Altura 2 at Waada", property_type: "Apartment" };
+    }
+    if (slug.includes("altura")) {
+      return { project: "Altura at Waada", property_type: "Apartment" };
+    }
+    if (slug.includes("cascada-2")) {
+      return { project: "Cascada 2 at Waada", property_type: "Apartment" };
+    }
+    if (slug.includes("cascada")) {
+      return { project: "Cascada at Waada", property_type: "Apartment" };
+    }
+    if (slug.includes("rayhan")) {
+      return { project: "Rayhan 1 at Waada", property_type: "Townhouse" };
+    }
+    if (slug.includes("raima")) {
+      return { project: "Raima at Waada", property_type: "Villa" };
+    }
+    if (slug.includes("raiha")) {
+      return { project: "Raiha Villas at Waada", property_type: "Villa" };
+    }
   }
 
   if (path === "/villas") return { project: "", property_type: "Villa" };

@@ -30,11 +30,11 @@ export default function PrivacyPolicyPage() {
 
         <SiteHeader homePrefix="/" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-20 sm:px-6">
-          <h1 className="font-display text-[52px] leading-[1.05] text-white sm:text-[78px]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
+          <h1 className="font-display text-[34px] leading-[1.08] text-white sm:text-[56px] lg:text-[78px]">
             Privacy Policy
           </h1>
-          <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-white/90">
+          <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px]">
             How bahriatown-dubai.com collects, uses, protects, and respects your personal data when
             you explore properties in Dubai.
           </p>
@@ -42,8 +42,8 @@ export default function PrivacyPolicyPage() {
       </header>
 
       {/* ============================== CONTENT =============================== */}
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="space-y-10 text-[15.5px] leading-[1.85] text-stone-600">
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-24">
+        <div className="space-y-10 break-words text-[15.5px] leading-[1.85] text-stone-600">
           <div className="space-y-4 border-b border-stone-200 pb-10">
             <p>
               Welcome to bahriatown-dubai.com (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;,

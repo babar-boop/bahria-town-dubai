@@ -34,7 +34,7 @@ const LOCAL_FLAGS = LOCAL_FLAG_ISO2.map((iso2) => ({
 }));
 
 const inputCls =
-  "w-full rounded-lg border border-white/60 bg-white/10 px-4 py-3 text-[15px] text-white placeholder:text-white/60 outline-none focus:border-white";
+  "min-h-[48px] w-full rounded-lg border border-white/60 bg-white/10 px-4 py-3 text-base text-white placeholder:text-white/60 outline-none focus:border-white sm:text-[15px]";
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -129,23 +129,23 @@ export default function ContactPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-20 sm:px-6">
-          <h1 className="font-display text-[56px] leading-[1.05] text-white sm:text-[84px]">Get In Touch</h1>
-          <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-white/90">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
+          <h1 className="font-display text-[36px] leading-[1.08] text-white sm:text-[56px] lg:text-[84px]">Get In Touch</h1>
+          <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px]">
             Get in touch with us, and let&rsquo;s create something exceptional together.
           </p>
         </div>
       </header>
 
       {/* ============================ FORM SECTION ============================ */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
+        <div className="grid items-start gap-10 sm:gap-14 lg:grid-cols-2 lg:gap-20">
           {/* Left: intro + office hours */}
-          <div className="pt-2">
+          <div className="min-w-0 pt-2">
             <p className="text-[13px] font-medium uppercase tracking-[0.22em] text-stone-500">
               Send us a message
             </p>
-            <h2 className="mt-4 font-display text-[48px] leading-[1.1] text-gold sm:text-[60px]">
+            <h2 className="mt-4 font-display text-[34px] leading-[1.1] text-gold sm:text-[48px] lg:text-[60px]">
               Tell us how
               <br />
               we can help
@@ -187,17 +187,17 @@ export default function ContactPage() {
           </div>
 
           {/* Right: strategy session form card */}
-          <div className="rounded-3xl bg-[#a5835e] p-7 shadow-xl sm:p-9">
+          <div className="min-w-0 rounded-3xl bg-[#a5835e] p-5 shadow-xl sm:p-9">
             {sent ? (
-              <div className="py-14 text-center text-white">
-                <p className="font-display text-[32px] leading-tight">Thank you, {form.name}.</p>
+              <div className="py-12 text-center text-white sm:py-14">
+                <p className="break-words font-display text-[28px] leading-tight sm:text-[32px]">Thank you, {form.name}.</p>
                 <p className="mx-auto mt-4 max-w-sm text-[15px] leading-relaxed text-white/85">
                   Your session request is in. Our team will contact you shortly to confirm your strategy
                   session.
                 </p>
                 <a
                   href="/properties"
-                  className="mt-8 inline-block rounded-full bg-white px-7 py-3 text-[14px] font-semibold text-bark hover:bg-gold-light"
+                  className="mt-8 inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-7 py-3 text-[14px] font-semibold text-bark hover:bg-gold-light"
                 >
                   Browse properties meanwhile
                 </a>
@@ -304,7 +304,7 @@ export default function ContactPage() {
                             "focus-visible:!outline-2 focus-visible:!outline-white/80 focus-visible:!outline-offset-2",
                           buttonStyle: { paddingInline: "10px" },
                           dropdownStyleProps: {
-                            style: { zIndex: 30, borderRadius: "10px" },
+                            style: { zIndex: 30, width: "min(280px, calc(100vw - 4.5rem))", borderRadius: "10px" },
                           },
                         }}
                         style={
@@ -348,7 +348,7 @@ export default function ContactPage() {
                           placeholder={CONTACT_PHONE_LOCAL}
                           value={form.phone || "+971 "}
                           onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
-                          className="w-full bg-transparent px-3 text-[15px] text-white placeholder:text-white/60 outline-none"
+                          className="w-full bg-transparent px-3 text-base text-white placeholder:text-white/60 outline-none sm:text-[15px]"
                         />
                       </div>
                     )}

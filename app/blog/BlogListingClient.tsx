@@ -103,13 +103,13 @@ export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pt-20">
-          <h1 className="font-display text-[56px] leading-[1.05] text-white sm:text-[84px]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
+          <h1 className="font-display text-[36px] leading-[1.08] text-white sm:text-[56px] lg:text-[84px]">
             Market Insight
             <br />
             &amp; Updates
           </h1>
-          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/90">
+          <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-white/90 sm:mt-6 sm:text-[17px]">
             Explore high ROI properties in Dubai with tax-free investment benefits and flexible payment
             plans designed for long-term growth and financial security.
           </p>
@@ -124,44 +124,44 @@ export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
           <div className="grid items-start gap-6 lg:grid-cols-[1.7fr_1fr]">
             <a
               href={`/blog/${featured.slug}`}
-              className="group relative block overflow-hidden rounded-3xl shadow-lg"
+              className="group relative block min-w-0 overflow-hidden rounded-3xl shadow-lg"
             >
               <Image
                 src={featured.image}
                 alt={featured.imageAlt}
                 width={1200}
                 height={700}
-                className="h-[420px] w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-[480px]"
+                className="h-[380px] w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-[480px]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
                 <span className="inline-block rounded-full bg-white px-4 py-1.5 text-[12px] font-bold uppercase tracking-wider text-ink">
                   {featured.category}
                 </span>
-                <h2 className="mt-4 font-display text-[30px] leading-tight text-white sm:text-[40px]">
+                <h2 className="mt-3 font-display text-[22px] leading-tight text-white sm:mt-4 sm:text-[34px] lg:text-[40px]">
                   {featured.title}
                 </h2>
-                <p className="mt-2 line-clamp-2 max-w-lg text-[15px] text-white/85">{featured.excerpt}</p>
-                <p className="mt-3 text-[13px] text-white/70">{featured.date}</p>
+                <p className="mt-2 line-clamp-2 max-w-lg text-[14px] text-white/85 sm:text-[15px]">{featured.excerpt}</p>
+                <p className="mt-2.5 text-[12.5px] text-white/70 sm:mt-3 sm:text-[13px]">{featured.date}</p>
               </div>
             </a>
 
-            <div className="grid gap-5">
+            <div className="grid min-w-0 gap-5">
               {side.map((a) => (
                 <a
                   key={a.slug}
                   href={`/blog/${a.slug}`}
-                  className="group flex items-center gap-5 rounded-3xl border border-stone-200 p-4 shadow-sm transition hover:border-gold hover:shadow-md"
+                  className="group flex flex-col gap-3.5 rounded-3xl border border-stone-200 p-3.5 shadow-sm transition hover:border-gold hover:shadow-md min-[420px]:flex-row min-[420px]:items-center sm:gap-5 sm:p-4"
                 >
                   <Image
                     src={a.image}
                     alt={a.imageAlt}
                     width={220}
                     height={160}
-                    className="h-[110px] w-[150px] shrink-0 rounded-2xl object-cover"
+                    className="h-[160px] w-full shrink-0 rounded-2xl object-cover min-[420px]:h-[100px] min-[420px]:w-[125px] sm:h-[110px] sm:w-[150px]"
                   />
-                  <span>
-                    <span className="block font-display text-[19px] leading-snug group-hover:text-gold-dark">
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words font-display text-[17px] leading-snug group-hover:text-gold-dark sm:text-[19px]">
                       {a.title}
                     </span>
                     <span className="mt-2 block text-[13px] text-stone-500">{a.date}</span>
@@ -205,8 +205,8 @@ export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
 
       {/* ================================ FAQS ================================ */}
       <FaqSchema faqs={BLOG_FAQS} />
-      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
+      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <div className="relative overflow-hidden rounded-2xl bg-bark px-4 py-10 sm:rounded-3xl sm:px-12 sm:py-12">
           <div className="absolute inset-0 opacity-[0.12]">
             <Image src="/images/about-villa-front.jpg" alt="" fill className="object-cover" />
           </div>
@@ -214,14 +214,14 @@ export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
-                <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
+                <h2 className="mt-4 font-display text-[30px] leading-tight text-white sm:mt-5 sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
             </div>
-            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+            <div className="mt-8 grid items-start gap-4 md:grid-cols-2 sm:mt-10">
               <div className="space-y-4">
                 {faqCol1.map((f) => {
                   const isOpen = openFaqs.includes(f.idx);
@@ -230,7 +230,7 @@ export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
                       type="button"
                       key={f.q}
                       onClick={() => toggleFaq(f.idx)}
-                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                     >
                       <span className="pointer-events-none flex items-start justify-between gap-3">
                         <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -253,7 +253,7 @@ export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
                       type="button"
                       key={f.q}
                       onClick={() => toggleFaq(f.idx)}
-                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                     >
                       <span className="pointer-events-none flex items-start justify-between gap-3">
                         <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -271,7 +271,7 @@ export default function BlogListingClient({ posts }: { posts: BlogPost[] }) {
             </div>
             <a
               href="#contact"
-              className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/70 px-6 py-2.5 text-center text-[14px] text-white hover:bg-white hover:text-bark sm:w-auto"
             >
               Contact our Expert
             </a>

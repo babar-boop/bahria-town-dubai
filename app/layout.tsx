@@ -82,7 +82,7 @@ gtag('js', new Date());`,
           }}
         />
       </head>
-      <body className={`${inter.variable} ${inria.variable} ${kapakana.variable} ${playfair.variable} ${poppins.variable} antialiased max-md:pb-[74px]`}>
+      <body className={`${inter.variable} ${inria.variable} ${kapakana.variable} ${playfair.variable} ${poppins.variable} antialiased max-md:pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))]`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

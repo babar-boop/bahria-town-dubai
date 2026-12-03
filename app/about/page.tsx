@@ -104,15 +104,15 @@ export default function About() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-32 pt-20 sm:px-6 sm:pt-24">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-32 sm:pt-24">
           <p className="flex items-center gap-3 text-[13px] font-medium tracking-[0.22em] text-white/90">
             <span className="inline-block h-2 w-2 rounded-full bg-white" />
             DUBAI SOUTH &middot; BT PROPERTIES
           </p>
-          <h1 className="mt-6 max-w-3xl font-display text-[52px] leading-[1.02] text-white sm:text-[76px]">
+          <h1 className="mt-5 max-w-3xl font-display text-[36px] leading-[1.06] text-white sm:mt-6 sm:text-[52px] lg:text-[76px]">
             About BT Dubai
           </h1>
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:text-base">
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:mt-6 sm:text-base">
             Explore high ROI properties in Dubai with tax-free investment benefits and flexible
             payment plans designed for long-term growth and financial security.
           </p>
@@ -121,23 +121,23 @@ export default function About() {
 
       {/* ================================ STATS =============================== */}
       <section className="border-b border-stone-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-12 sm:px-6 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-4">
           {STATS.map((s, i) => (
             <div
               key={s.label}
-              className={`px-6 py-2 text-center lg:text-left ${i > 0 ? "border-l border-stone-300" : ""} ${i === 2 ? "max-lg:border-l-0 max-lg:border-t max-lg:pt-8" : ""} ${i === 3 ? "max-lg:border-t max-lg:pt-8" : ""}`}
+              className={`min-w-0 px-3 py-5 text-center sm:px-6 lg:py-2 lg:text-left ${i % 2 === 1 ? "max-lg:border-l max-lg:border-stone-300" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-stone-300" : ""} ${i > 0 ? "lg:border-l lg:border-stone-300" : ""}`}
             >
-              <p className="text-[44px] font-bold leading-none text-gold sm:text-[52px]">{s.num}</p>
-              <p className="mt-3 text-[15px] text-ink">{s.label}</p>
+              <p className="text-[30px] min-[400px]:text-[38px] font-bold leading-none text-gold sm:text-[48px] lg:text-[52px]">{s.num}</p>
+              <p className="mt-3 text-[13.5px] text-ink sm:text-[15px]">{s.label}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ============================= OUR STORY ============================== */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="relative">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2">
+          <div className="relative min-w-0">
             <div className="overflow-hidden rounded-3xl">
               <Image
                 src="/images/about-arch.jpg"
@@ -147,13 +147,13 @@ export default function About() {
                 className="aspect-[3/2] w-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-6 py-4 shadow-xl ring-1 ring-black/5 sm:left-8">
-              <p className="text-[15px] font-semibold">Master-Planned Communities</p>
+            <div className="absolute -bottom-5 left-4 max-w-[calc(100%-2rem)] rounded-2xl bg-white px-5 py-3.5 shadow-xl ring-1 ring-black/5 sm:left-8 sm:px-6 sm:py-4">
+              <p className="text-[14px] font-semibold sm:text-[15px]">Master-Planned Communities</p>
             </div>
           </div>
-          <div className="pt-4 lg:pt-0">
+          <div className="min-w-0 pt-4 lg:pt-0">
             <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-gold-dark">Our Story</p>
-            <h2 className="mt-3 font-display text-[38px] leading-tight text-gold sm:text-[46px]">
+            <h2 className="mt-3 font-display text-[32px] leading-tight text-gold sm:text-[46px]">
               A Trusted Global Brand
             </h2>
             <p className="mt-5 text-[15px] leading-relaxed text-stone-600">
@@ -179,11 +179,11 @@ export default function About() {
       </section>
 
       {/* ============================ BT IN DUBAI ============================= */}
-      <section className="bg-bark py-20 text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
-          <div>
+      <section className="bg-bark py-14 text-white sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2">
+          <div className="min-w-0">
             <p className="text-[13px] font-semibold uppercase tracking-[0.22em] text-white/80">BT in Dubai</p>
-            <h2 className="mt-3 font-display text-[38px] leading-tight sm:text-[46px]">
+            <h2 className="mt-3 font-display text-[32px] leading-tight sm:text-[46px]">
               Bahria Town in Dubai
             </h2>
             <p className="mt-5 text-[15px] leading-relaxed text-white/85">
@@ -201,16 +201,19 @@ export default function About() {
               infrastructure, generous green space and amenities within walking distance, now takes shape
               in one of the world&rsquo;s most dynamic property markets.
             </p>
-            <div className="mt-8 grid grid-cols-3 gap-6 border-t border-white/25 pt-8">
+            <div className="mt-8 grid grid-cols-1 gap-5 border-t border-white/25 pt-8 sm:grid-cols-3 sm:gap-6">
               {BT_PILLARS.map((p, i) => (
-                <div key={p.title} className={i > 0 ? "border-l border-white/25 pl-6" : ""}>
+                <div
+                  key={p.title}
+                  className={`min-w-0 ${i > 0 ? "max-sm:border-t max-sm:border-white/20 max-sm:pt-5 sm:border-l sm:border-white/25 sm:pl-6" : ""}`}
+                >
                   <h3 className="text-[15px] font-semibold leading-snug">{p.title}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-white/75">{p.desc}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="relative">
+          <div className="relative min-w-0">
             <div className="overflow-hidden rounded-3xl">
               <Image
                 src="/images/about-villa-street.jpg"
@@ -220,17 +223,17 @@ export default function About() {
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-5 left-5 rounded-2xl bg-white px-6 py-4 shadow-xl ring-1 ring-black/5 sm:left-8">
-              <p className="text-[15px] font-semibold text-stone-500">Bahria Town Dubai, Villa Community</p>
+            <div className="absolute -bottom-5 left-4 max-w-[calc(100%-2rem)] rounded-2xl bg-white px-5 py-3.5 shadow-xl ring-1 ring-black/5 sm:left-8 sm:px-6 sm:py-4">
+              <p className="text-[14px] font-semibold text-stone-500 sm:text-[15px]">Bahria Town Dubai, Villa Community</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* ============ BT IN DUBAI — CORRECTED (PDF said British Telecom) ============ */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-3xl">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2">
+          <div className="min-w-0 overflow-hidden rounded-3xl">
             <Image
               src="/images/about-villa-dusk.jpg"
               alt="Modern villa at dusk in Bahria Town Dubai — Waada, Dubai South"
@@ -239,8 +242,8 @@ export default function About() {
               className="aspect-[16/10] w-full object-cover"
             />
           </div>
-          <div>
-            <h2 className="font-display text-[38px] leading-tight text-gold sm:text-[46px]">BT In Dubai</h2>
+          <div className="min-w-0">
+            <h2 className="font-display text-[32px] leading-tight text-gold sm:text-[46px]">BT In Dubai</h2>
             <p className="mt-5 text-[15px] leading-relaxed text-stone-600">
               BT stands for <strong className="font-semibold text-ink">Bahria Town</strong>. In Dubai,{" "}
               <strong className="font-semibold text-ink">BT Properties</strong>, the developer behind
@@ -254,8 +257,8 @@ export default function About() {
 
       {/* ================================ FAQS ================================ */}
       <FaqSchema faqs={ABOUT_FAQS} />
-      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
+      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <div className="relative overflow-hidden rounded-2xl bg-bark px-4 py-10 sm:rounded-3xl sm:px-12 sm:py-12">
           <div className="absolute inset-0 opacity-[0.12]">
             <Image src="/images/about-villa-front.jpg" alt="" fill className="object-cover" />
           </div>
@@ -263,14 +266,14 @@ export default function About() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
-                <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
+                <h2 className="mt-4 font-display text-[30px] leading-tight text-white sm:mt-5 sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
             </div>
-            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+            <div className="mt-8 grid items-start gap-4 md:grid-cols-2 sm:mt-10">
               <div className="space-y-4">
                 {faqCol1.map((f) => {
                   const isOpen = openFaqs.includes(f.idx);
@@ -279,7 +282,7 @@ export default function About() {
                       type="button"
                       key={f.q}
                       onClick={() => toggleFaq(f.idx)}
-                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                     >
                       <span className="pointer-events-none flex items-start justify-between gap-3">
                         <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -302,7 +305,7 @@ export default function About() {
                       type="button"
                       key={f.q}
                       onClick={() => toggleFaq(f.idx)}
-                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                     >
                       <span className="pointer-events-none flex items-start justify-between gap-3">
                         <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -320,7 +323,7 @@ export default function About() {
             </div>
             <a
               href="#contact"
-              className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/70 px-6 py-2.5 text-center text-[14px] text-white hover:bg-white hover:text-bark sm:w-auto"
             >
               Contact our Expert
             </a>

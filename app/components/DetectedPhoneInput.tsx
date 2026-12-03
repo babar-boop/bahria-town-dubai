@@ -142,7 +142,7 @@ export default function DetectedPhoneInput({
       countrySelectorStyleProps={{
         buttonStyle: { paddingInline: "10px" },
         dropdownStyleProps: {
-          style: { zIndex: 30, borderRadius: "10px" },
+          style: { zIndex: 30, width: "min(280px, calc(100vw - 3rem))", borderRadius: "10px" },
         },
       }}
       style={

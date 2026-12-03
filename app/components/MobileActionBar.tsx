@@ -175,7 +175,7 @@ export default function MobileActionBar() {
         onClose={() => {
           if (dialogRef.current) dialogRef.current.returnValue = "";
         }}
-        className="mobile-cta-dialog m-auto w-[calc(100%-2rem)] max-w-[380px] rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl"
+        className="mobile-cta-dialog m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-[380px] overflow-y-auto rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl"
       >
         <div className="relative p-6 pb-7">
           <button
@@ -338,7 +338,7 @@ export default function MobileActionBar() {
                             top: "auto",
                             bottom: "52px",
                             maxHeight: "185px",
-                            width: "280px",
+                            width: "min(280px, calc(100vw - 4.5rem))",
                             borderRadius: "10px",
                           },
                         },

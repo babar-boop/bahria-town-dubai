@@ -59,8 +59,8 @@ export default function ListingAlertsSidebar() {
 
   return (
     <>
-      <aside className="space-y-6 lg:sticky lg:top-6">
-        <div className="rounded-2xl bg-bark p-6 text-white">
+      <aside className="min-w-0 space-y-6 lg:sticky lg:top-6">
+        <div className="rounded-2xl bg-bark p-5 text-white sm:p-6">
           <h3 className="font-display text-[22px] leading-snug">
             Be the first to hear about new properties
           </h3>
@@ -71,20 +71,20 @@ export default function ListingAlertsSidebar() {
           <button
             type="button"
             onClick={openAlertModal}
-            className="mt-5 inline-block cursor-pointer rounded-full bg-white px-6 py-2.5 text-[13.5px] font-semibold text-bark transition hover:bg-gold-light"
+            className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full bg-white px-6 py-2.5 text-[13.5px] font-semibold text-bark transition hover:bg-gold-light sm:w-auto"
           >
             Get new listing alerts
           </button>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 p-6">
+        <div className="rounded-2xl border border-stone-200 p-5 sm:p-6">
           <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-gold-dark">
             Recommended searches
           </h3>
-          <ul className="mt-4 space-y-2.5 text-[14.5px]">
+          <ul className="mt-4 space-y-1.5 text-[14.5px]">
             {RECOMMENDED_SEARCHES.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="hover:text-gold-dark hover:underline">
+                <a href={item.href} className="inline-block py-1 hover:text-gold-dark hover:underline">
                   {item.label}
                 </a>
               </li>
@@ -92,14 +92,14 @@ export default function ListingAlertsSidebar() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 p-6">
+        <div className="rounded-2xl border border-stone-200 p-5 sm:p-6">
           <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-gold-dark">
             Invest in Off Plan
           </h3>
-          <ul className="mt-4 space-y-2.5 text-[14.5px]">
+          <ul className="mt-4 space-y-1.5 text-[14.5px]">
             {INVEST_OFF_PLAN.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="hover:text-gold-dark hover:underline">
+                <a href={item.href} className="inline-block py-1 hover:text-gold-dark hover:underline">
                   {item.label}
                 </a>
               </li>
@@ -115,7 +115,7 @@ export default function ListingAlertsSidebar() {
         onClose={() => {
           if (alertDialogRef.current) alertDialogRef.current.returnValue = "";
         }}
-        className="mobile-cta-dialog m-auto w-[calc(100%-2rem)] max-w-[400px] rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl"
+        className="mobile-cta-dialog m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-[400px] overflow-y-auto rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl"
       >
         <div className="relative p-6 sm:p-7">
           <button
@@ -212,7 +212,7 @@ export default function ListingAlertsSidebar() {
                     placeholder="Your full name"
                     value={alertForm.name}
                     onChange={(e) => setAlertForm((prev) => ({ ...prev, name: e.target.value }))}
-                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white sm:text-[15px]"
                   />
                 </div>
 
@@ -233,7 +233,7 @@ export default function ListingAlertsSidebar() {
                     placeholder="Your email address"
                     value={alertForm.email}
                     onChange={(e) => setAlertForm((prev) => ({ ...prev, email: e.target.value }))}
-                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white sm:text-[15px]"
                   />
                 </div>
 
@@ -282,7 +282,7 @@ export default function ListingAlertsSidebar() {
                             top: "auto",
                             bottom: "52px",
                             maxHeight: "185px",
-                            width: "280px",
+                            width: "min(280px, calc(100vw - 4.5rem))",
                             borderRadius: "10px",
                           },
                         },
@@ -319,7 +319,7 @@ export default function ListingAlertsSidebar() {
                         placeholder={CONTACT_PHONE_LOCAL}
                         value={alertForm.phone || "+971 "}
                         onChange={(e) => setAlertForm((prev) => ({ ...prev, phone: e.target.value }))}
-                        className="w-full bg-transparent px-3 text-[15px] text-ink placeholder:text-stone-400 outline-none"
+                        className="w-full bg-transparent px-3 text-base text-ink placeholder:text-stone-400 outline-none sm:text-[15px]"
                       />
                     </div>
                   )}

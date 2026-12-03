@@ -6,6 +6,26 @@ export const CONTACT_PHONE_LOCAL = "52 447 4422";
 export const CONTACT_PHONE_TEL = "tel:+971524474422";
 export const CONTACT_WHATSAPP_NUMBER = "971524474422";
 
+const LISTING_ITEM_NAMES: Record<string, string> = {
+  "waada-altura-1br-hot-offer": "1 BR Waada Altura - Hot Offer",
+  "studio-for-sale-in-altura": "Studio Apartment for Sale in Altura at Waada",
+  "2-bedroom-apartment-for-sale-in-altura": "2 Bedroom Apartment for Sale in Altura at Waada",
+  "studio-apartment-for-sale-in-altura-2": "Studio Apartment for Sale in Altura 2 at Waada",
+  "1-bedroom-apartment-for-sale-in-altura-2": "1 Bedroom Apartment for Sale in Altura 2 at Waada",
+  "2-bedroom-apartment-for-sale-in-altura-2": "2 Bedroom Apartment for Sale in Altura 2 at Waada",
+  "1-bedroom-apartment-for-sale-in-cascada": "1 Bedroom Apartment for Sale in Cascada at Waada",
+  "2-bedroom-apartment-for-sale-in-cascada": "2 Bedroom Apartment for Sale in Cascada at Waada",
+  "3-bedroom-apartment-for-sale-in-cascada": "3 Bedroom Apartment for Sale in Cascada at Waada",
+  "1-bedroom-apartment-for-sale-in-cascada-2": "1 Bedroom Apartment for Sale in Cascada 2 at Waada",
+  "2-bedroom-apartment-for-sale-in-cascada-2": "2 Bedroom Apartment for Sale in Cascada 2 at Waada",
+  "3-bedroom-apartment-for-sale-in-cascada-2": "3 Bedroom Apartment for Sale in Cascada 2 at Waada",
+  "3-bedroom-townhouse-for-sale-in-rayhan": "3 Bedroom Townhouse for Sale in Rayhan 1 at Waada",
+  "4-bedroom-townhouse-for-sale-in-rayhan": "4 Bedroom Townhouse for Sale in Rayhan 1 at Waada",
+  "4-bedroom-apartment-for-sale-in-raima": "4 Bedroom Villa for Sale in Raima at Waada",
+  "4-bedroom-villa-for-sale-in-raiha": "4 Bedroom Villa for Sale in Raiha Villas at Waada",
+  "6-bedroom-villa-for-sale-in-raiha": "6 Bedroom Villa for Sale in Raiha Villas at Waada",
+};
+
 /**
  * Always builds the live production URL (https://bahriatown-dubai.com<path>),
  * never localhost or 127.0.0.1.
@@ -38,7 +58,11 @@ export function buildWhatsAppUrl(options?: {
   let inferredItem = options?.itemName;
   if (!inferredItem && (normalizedPath.startsWith("/project/") || normalizedPath.startsWith("/properties/"))) {
     const slug = normalizedPath.replace(/^\/(project|properties)\//, "");
-    inferredItem = PROPERTY_DETAILS[slug]?.name;
+    const lowerSlug = slug.toLowerCase();
+    inferredItem =
+      PROPERTY_DETAILS[slug]?.name ||
+      PROPERTY_DETAILS[lowerSlug]?.name ||
+      LISTING_ITEM_NAMES[lowerSlug];
   }
 
   const intro = options?.message

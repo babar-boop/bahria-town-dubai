@@ -94,11 +94,11 @@ export default function MasterPlanPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pt-20">
-          <h1 className="max-w-4xl font-display text-[44px] leading-[1.08] text-white sm:text-[64px]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-28 sm:pt-20">
+          <h1 className="max-w-4xl font-display text-[32px] leading-[1.08] text-white sm:text-[52px] lg:text-[64px]">
             Waada Master Plan by BT Properties
           </h1>
-          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/90">
+          <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-white/90 sm:mt-6 sm:text-[17px]">
             A vibrant new community where life thrives amid modern infrastructure and lush green spaces.
             Invest in Bahria Town Dubai.
           </p>
@@ -106,9 +106,9 @@ export default function MasterPlanPage() {
       </header>
 
       {/* ============================ MASTER PLAN ============================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16">
         <p className="text-[15px] font-medium text-ink">Master Plan</p>
-        <h2 className="mt-2 font-display text-[38px] sm:text-[46px]">
+        <h2 className="mt-2 font-display text-[28px] leading-tight sm:text-[38px] lg:text-[46px]">
           Dubai South <span className="text-gold">Master Plan</span>
         </h2>
         <div className="mt-6 max-w-5xl space-y-4 text-[15.5px] leading-relaxed text-stone-600">
@@ -132,15 +132,15 @@ export default function MasterPlanPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:mt-10 sm:gap-4 lg:grid-cols-4">
           {[
             { big: "145 sq km", small: "Master plan area" },
             { big: "~1 million", small: "Planned residents" },
             { big: "500,000", small: "Job opportunities" },
             { big: "30 km", small: "From Jebel Ali Port" },
           ].map((s) => (
-            <div key={s.small} className="rounded-2xl border border-stone-200 bg-cream px-5 py-6 text-center">
-              <p className="font-display text-[28px] leading-none text-gold-dark">{s.big}</p>
+            <div key={s.small} className="min-w-0 rounded-2xl border border-stone-200 bg-cream px-4 py-5 text-center sm:px-5 sm:py-6">
+              <p className="font-display text-[22px] leading-none text-gold-dark sm:text-[28px]">{s.big}</p>
               <p className="mt-2 text-[13px] text-stone-500">{s.small}</p>
             </div>
           ))}
@@ -180,9 +180,9 @@ export default function MasterPlanPage() {
       </section>
 
       {/* ============================== LOCATION ============================== */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="grid items-start gap-10 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border border-stone-200 shadow-lg">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-2">
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-stone-200 shadow-lg">
             <Image
               src="/images/dubai-south-map.jpg"
               alt="Map of Dubai South — Al Maktoum International Airport, E311 and E611, with Waada's location marked"
@@ -190,8 +190,8 @@ export default function MasterPlanPage() {
               height={560}
               className="h-auto w-full"
             />
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 bg-white px-5 py-4">
-              <p className="text-[13.5px] text-stone-500">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 bg-white px-4 py-4 sm:px-5">
+              <p className="min-w-0 text-[13.5px] text-stone-500">
                 <strong className="text-ink">Dubai South</strong> · Madinat Al Mataar, Dubai, UAE ·{" "}
                 <span className="text-[12px]">Map © OpenStreetMap contributors</span>
               </p>
@@ -199,15 +199,15 @@ export default function MasterPlanPage() {
                 href="https://www.google.com/maps/search/?api=1&query=Dubai+South%2C+Dubai%2C+UAE"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-gold px-5 py-2 text-[13px] font-semibold text-white hover:bg-gold-dark"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-gold px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-gold-dark"
               >
                 Open in Maps
               </a>
             </div>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-[15px] font-medium text-ink">Location</p>
-            <h2 className="mt-2 font-display text-[38px] sm:text-[46px]">
+            <h2 className="mt-2 font-display text-[28px] leading-tight sm:text-[38px] lg:text-[46px]">
               Location and <span className="text-gold">Connectivity</span>
             </h2>
             <div className="mt-5 space-y-4 text-[15.5px] leading-relaxed text-stone-600">
@@ -245,8 +245,8 @@ export default function MasterPlanPage() {
 
       {/* ================================ FAQS ================================ */}
       <FaqSchema faqs={FAQS} />
-      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
+      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <div className="relative overflow-hidden rounded-2xl bg-bark px-4 py-10 sm:rounded-3xl sm:px-12 sm:py-12">
           <div className="absolute inset-0 opacity-[0.12]">
             <Image src="/images/about-villa-front.jpg" alt="" fill className="object-cover" />
           </div>
@@ -254,14 +254,14 @@ export default function MasterPlanPage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
-                <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
+                <h2 className="mt-4 font-display text-[30px] leading-tight text-white sm:mt-5 sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
             </div>
-            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+            <div className="mt-8 grid items-start gap-4 md:grid-cols-2 sm:mt-10">
               {[0, 1].map((col) => (
                 <div key={col} className="space-y-4">
                   {FAQS.map((f, i) => ({ ...f, i }))
@@ -273,7 +273,7 @@ export default function MasterPlanPage() {
                           type="button"
                           key={f.q}
                           onClick={() => setOpenFaq(open ? -1 : f.i)}
-                          className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                          className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                         >
                           <span className="pointer-events-none flex items-start justify-between gap-3">
                             <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -288,7 +288,7 @@ export default function MasterPlanPage() {
             </div>
             <a
               href="#contact"
-              className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/70 px-6 py-2.5 text-center text-[14px] text-white hover:bg-white hover:text-bark sm:w-auto"
             >
               Contact our Expert
             </a>

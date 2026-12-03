@@ -140,10 +140,10 @@ const COMMUNITY_FAQS = [
 ];
 
 const GALLERY = [
-  { img: "/images/orig-waada-community-pool.jpg", alt: "Community pool at Waada", span: "row-span-2" },
-  { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada", span: "col-span-2" },
+  { img: "/images/orig-waada-community-pool.jpg", alt: "Community pool at Waada", span: "md:row-span-2" },
+  { img: "/images/orig-bedroom-master.jpg", alt: "Master bedroom at Waada", span: "md:col-span-2" },
   { img: "/images/orig-cascada-bedroom.jpg", alt: "Bedroom at Cascada, Waada", span: "" },
-  { img: "/images/orig-cascada-dining.jpg", alt: "Dining area at Cascada, Waada", span: "row-span-2" },
+  { img: "/images/orig-cascada-dining.jpg", alt: "Dining area at Cascada, Waada", span: "md:row-span-2" },
   { img: "/images/orig-rayhan-th-10.jpg", alt: "Townhouse living room at Waada", span: "" },
   { img: "/images/orig-cascada-kitchen.jpg", alt: "Kitchen and dining at Cascada, Waada", span: "" },
 ];
@@ -245,12 +245,12 @@ export default function Community() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-32 pt-20 sm:px-6 sm:pt-24">
-          <h1 className="max-w-5xl font-display text-[38px] leading-[1.08] text-white sm:text-[58px]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-28 sm:pt-20">
+          <h1 className="max-w-5xl font-display text-[30px] leading-[1.1] text-white sm:text-[46px] lg:text-[58px]">
             Property for Sale in
             <span className="block">Dubai South by BT Properties</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:text-base">
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/85 sm:mt-6 sm:text-base">
             Find your next home in a fast-growing southern Dubai community. Explore Dubai South properties for sale today.{" "}
             <a
               href="#seo-content"
@@ -275,12 +275,12 @@ export default function Community() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search"
               aria-label="Search properties"
-              className="w-full px-5 py-3.5 text-[15px] text-ink outline-none placeholder:text-stone-400"
+              className="min-w-0 w-full px-4 py-3 text-base text-ink outline-none placeholder:text-stone-400 sm:px-5 sm:py-3.5 sm:text-[15px]"
             />
             <button
               type="submit"
               aria-label="Search"
-              className="flex w-16 shrink-0 cursor-pointer items-center justify-center bg-gold text-white hover:bg-gold-dark"
+              className="flex min-h-[48px] w-16 shrink-0 cursor-pointer items-center justify-center bg-gold text-white hover:bg-gold-dark"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5">
                 <circle cx="11" cy="11" r="7" />
@@ -293,16 +293,16 @@ export default function Community() {
 
       {/* ================================ STATS =============================== */}
       <section className="border-b border-stone-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-14 sm:px-6 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-4">
           {STATS.map((s, i) => (
             <div
               key={s.num}
-              className={`px-6 py-2 text-center ${i > 0 ? "border-l border-stone-300" : ""} ${i === 2 ? "max-lg:border-l-0 max-lg:border-t max-lg:pt-8" : ""} ${i === 3 ? "max-lg:border-t max-lg:pt-8" : ""}`}
+              className={`min-w-0 px-3 py-5 text-center sm:px-6 lg:py-2 ${i % 2 === 1 ? "max-lg:border-l max-lg:border-stone-300" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-stone-300" : ""} ${i > 0 ? "lg:border-l lg:border-stone-300" : ""}`}
             >
-              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-stone-600">{s.top}</p>
-              <p className="mt-3 font-display text-[56px] leading-none text-gold sm:text-[64px]">{s.num}</p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-stone-600 sm:text-[12px] sm:tracking-[0.18em]">{s.top}</p>
+              <p className="mt-3 font-display text-[32px] min-[400px]:text-[42px] leading-none text-gold sm:text-[56px] lg:text-[64px]">{s.num}</p>
               <span className="mx-auto mt-4 block h-[2px] w-8 bg-gold" />
-              <p className="mt-4 whitespace-pre-line text-[12px] font-medium uppercase leading-relaxed tracking-[0.15em] text-stone-500">
+              <p className="mt-4 min-w-0 break-words whitespace-pre-line text-[11px] font-medium uppercase leading-relaxed tracking-[0.12em] text-stone-500 sm:text-[12px] sm:tracking-[0.15em]">
                 {s.bottom}
               </p>
             </div>
@@ -312,7 +312,7 @@ export default function Community() {
 
       {/* ============================== TAB BAR =============================== */}
       <nav className="border-b border-stone-200 bg-white" aria-label="Community sections">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-12 gap-y-2 px-4 py-5 sm:justify-around sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-4 gap-y-1 px-4 py-3 sm:justify-around sm:gap-x-10 sm:px-6 sm:py-4">
           {TABS.map((t) => (
             <a
               key={t.key}
@@ -321,7 +321,7 @@ export default function Community() {
                 e.preventDefault();
                 goToTab(t.key, t.target);
               }}
-              className={`cursor-pointer pb-1 text-[17px] font-semibold transition ${activeTab === t.key
+              className={`inline-flex min-h-[44px] cursor-pointer items-center px-1 py-2 text-[15px] font-semibold transition sm:text-[17px] ${activeTab === t.key
                 ? "border-b-2 border-gold text-gold-dark"
                 : "border-b-2 border-transparent text-stone-500 hover:text-ink"
                 }`}
@@ -388,11 +388,11 @@ export default function Community() {
           </div>
           <div className="overflow-hidden rounded-xl border border-stone-200 shadow-sm">
             {FACTS.map((f) => (
-              <div key={f.label} className="grid grid-cols-[180px_1fr] border-b border-stone-200 last:border-b-0 sm:grid-cols-[220px_1fr]">
-                <span className="flex items-center bg-[#a5835e] px-4 py-3.5 text-[11px] font-semibold uppercase leading-snug tracking-wide text-white">
+              <div key={f.label} className="grid grid-cols-1 border-b border-stone-200 last:border-b-0 sm:grid-cols-[200px_1fr] md:grid-cols-[220px_1fr]">
+                <span className="flex min-w-0 items-center break-words bg-[#a5835e] px-4 py-2.5 text-[11px] font-semibold uppercase leading-snug tracking-wide text-white sm:py-3.5">
                   {f.label}
                 </span>
-                <span className="flex items-center bg-white px-4 py-3.5 text-[13.5px] leading-snug text-ink">
+                <span className="flex min-w-0 items-center break-words bg-white px-4 py-3 text-[13.5px] leading-snug text-ink sm:py-3.5">
                   {f.value}
                 </span>
               </div>
@@ -402,18 +402,18 @@ export default function Community() {
       </section>
 
       {/* ========================== PROJECTS FOR SALE ========================= */}
-      <section id="properties-for-sale" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 sm:px-6">
+      <section id="properties-for-sale" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-14 sm:px-6 sm:pb-20">
         <p className="text-[13px] font-medium uppercase tracking-[0.25em] text-stone-500">Projects for sale</p>
-        <h2 className="mt-3 font-display text-[40px] leading-tight sm:text-[48px]">
+        <h2 className="mt-3 font-display text-[32px] leading-tight sm:text-[48px]">
           Dubai South <span className="text-gold">Properties for Sale</span>
         </h2>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
           {SALE_TABS.map((t) => (
             <button
               type="button"
               key={t}
               onClick={() => setSaleTab(t)}
-              className={`cursor-pointer rounded-full px-8 py-2.5 text-[15px] font-medium transition ${saleTab === t
+              className={`min-h-[44px] cursor-pointer rounded-full px-6 py-2.5 text-[14.5px] font-medium transition sm:px-8 sm:text-[15px] ${saleTab === t
                 ? "bg-bark text-white shadow"
                 : "border border-stone-300 bg-white text-ink hover:border-gold"
                 }`}
@@ -446,18 +446,18 @@ export default function Community() {
               <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                 <p className="font-display text-[26px] uppercase leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">{p.name}</p>
                 <p className="mt-1 text-[13px] text-white/85">&bull; Dubai South</p>
-                <div className="mt-4 flex items-end justify-between border-t border-white/40 pt-4 text-[13px]">
-                  <span>
+                <div className="mt-4 flex items-end justify-between gap-2 border-t border-white/40 pt-4 text-[12.5px] sm:text-[13px]">
+                  <span className="min-w-0">
                     <span className="block text-white/75">Plan</span>
-                    <strong className="mt-0.5 block text-[16px]">{formatPlanLabel(p.paymentPlan)}</strong>
+                    <strong className="mt-0.5 block text-[14px] sm:text-[16px]">{formatPlanLabel(p.paymentPlan)}</strong>
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-white/75">Handover</span>
-                    <strong className="mt-0.5 block text-[16px]">{p.handover || "TBA"}</strong>
+                    <strong className="mt-0.5 block text-[14px] sm:text-[16px]">{p.handover || "TBA"}</strong>
                   </span>
-                  <span className="text-right">
+                  <span className="shrink-0 text-right">
                     <span className="block text-white/75">Price</span>
-                    <strong className="mt-0.5 block text-[16px]">Ask For Price</strong>
+                    <strong className="mt-0.5 block text-[14px] sm:text-[16px]">Ask For Price</strong>
                   </span>
                 </div>
                 <span className="mt-4 block rounded-lg bg-white py-3 text-center text-[14px] font-semibold text-gold-dark transition group-hover:bg-gold-light">
@@ -544,19 +544,19 @@ export default function Community() {
       </section>
 
       {/* ========================= AMENITIES & FACILITIES ===================== */}
-      <section id="amenities" className="scroll-mt-24 bg-cream py-20">
+      <section id="amenities" className="scroll-mt-24 bg-cream py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="font-display text-[40px] sm:text-[46px]">
+          <h2 className="font-display text-[32px] leading-tight sm:text-[46px]">
             Amenities &amp; <span className="text-gold">Facilities</span>
           </h2>
-          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {COMMUNITY_AMENITIES.map((a) => (
               <div
                 key={a.name}
-                className="flex items-center gap-4 rounded-xl border border-gold/50 bg-white px-5 py-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-gold/50 bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-4 sm:px-5 sm:py-6"
               >
                 <AmenityIcon kind={a.icon} />
-                <span className="text-[14px] font-medium leading-snug">{a.name}</span>
+                <span className="min-w-0 break-words text-[13.5px] font-medium leading-snug sm:text-[14px]">{a.name}</span>
               </div>
             ))}
           </div>
@@ -564,16 +564,16 @@ export default function Community() {
       </section>
 
       {/* ========================== INTERACTIVE MAP =========================== */}
-      <section id="interactive-map" className="relative scroll-mt-24 overflow-hidden bg-bark py-20">
+      <section id="interactive-map" className="relative scroll-mt-24 overflow-hidden bg-bark py-14 sm:py-20">
         <div className="absolute inset-0 opacity-[0.10]">
           <Image src="/images/orig-waada-masterplan-plan.jpg" alt="" fill className="object-cover" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="max-w-xl font-display text-[38px] leading-tight text-white sm:text-[46px]">
+          <h2 className="max-w-xl font-display text-[30px] leading-tight text-white sm:text-[46px]">
             Find Your District Within The Masterplan
           </h2>
-          <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]">
-            <div className="overflow-hidden rounded-xl border border-white/20 shadow-xl">
+          <div className="mt-8 grid items-start gap-8 sm:mt-10 sm:gap-10 lg:grid-cols-[1.6fr_1fr]">
+            <div className="min-w-0 overflow-hidden rounded-xl border border-white/20 shadow-xl">
               <Image
                 src="/images/community-masterplan.jpg"
                 alt={`Waada masterplan — ${DISTRICTS[district].name} district`}
@@ -585,7 +585,7 @@ export default function Community() {
                 Selected district: <strong>{DISTRICTS[district].name}</strong> — {DISTRICTS[district].desc}
               </p>
             </div>
-            <div>
+            <div className="min-w-0">
               {DISTRICTS.map((d, i) => (
                 <button
                   type="button"
@@ -600,16 +600,18 @@ export default function Community() {
               ))}
               <a
                 href="#contact"
-                className="mt-8 inline-block rounded-full bg-white px-7 py-3 text-[14px] font-medium text-bark shadow hover:bg-gold-light"
+                className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-white px-7 py-3 text-[14px] font-medium text-bark shadow hover:bg-gold-light sm:w-auto"
               >
                 Request Location Details
               </a>
-              <a
-                href="/master-plan"
-                className="mt-4 block text-[14px] font-medium text-white underline underline-offset-4 hover:text-gold-light"
-              >
-                View the Dubai South master plan &rarr;
-              </a>
+              <div>
+                <a
+                  href="/master-plan"
+                  className="mt-3 inline-flex min-h-[44px] items-center text-[14px] font-medium text-white underline underline-offset-4 hover:text-gold-light"
+                >
+                  View the Dubai South master plan &rarr;
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -665,11 +667,11 @@ export default function Community() {
               Dubai South at a Glance
             </h2>
             <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-              <table className="w-full min-w-[560px] text-left text-[14px]">
+              <table className="w-full text-left text-[13.5px] sm:text-[14px]">
                 <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
                   <tr>
-                    <th className="w-1/3 px-5 py-2.5">Feature</th>
-                    <th className="px-5 py-2.5">Details</th>
+                    <th className="w-[38%] px-3.5 py-2.5 sm:w-1/3 sm:px-5">Feature</th>
+                    <th className="px-3.5 py-2.5 sm:px-5">Details</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-200 bg-white">
@@ -683,8 +685,8 @@ export default function Community() {
                     ["Market type", "Mix of ready homes and off-plan projects"],
                   ].map(([k, v], i) => (
                     <tr key={k} className={i % 2 === 1 ? "bg-stone-50/50" : ""}>
-                      <td className="px-5 py-2.5 font-semibold text-stone-700">{k}</td>
-                      <td className="px-5 py-2.5">{v}</td>
+                      <td className="px-3.5 py-2.5 font-semibold text-stone-700 sm:px-5">{k}</td>
+                      <td className="px-3.5 py-2.5 sm:px-5">{v}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -847,11 +849,11 @@ export default function Community() {
 
             <h3 className="font-display mt-4 text-[17px] font-semibold text-gold-dark">Is Waada a Good Fit for You?</h3>
             <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-              <table className="w-full min-w-[560px] text-left text-[14px]">
+              <table className="w-full text-left text-[13.5px] sm:text-[14px]">
                 <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
                   <tr>
-                    <th className="w-1/2 px-5 py-2.5">Buyer goal</th>
-                    <th className="px-5 py-2.5">Suggested Waada option</th>
+                    <th className="w-1/2 px-3.5 py-2.5 sm:px-5">Buyer goal</th>
+                    <th className="px-3.5 py-2.5 sm:px-5">Suggested Waada option</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-200 bg-white">
@@ -862,8 +864,8 @@ export default function Community() {
                     ["Premium lifestyle", "Villas and mansions"],
                   ].map(([a, b], i) => (
                     <tr key={a} className={i % 2 === 1 ? "bg-stone-50/50" : ""}>
-                      <td className="px-5 py-2.5 font-semibold text-stone-700">{a}</td>
-                      <td className="px-5 py-2.5">{b}</td>
+                      <td className="px-3.5 py-2.5 font-semibold text-stone-700 sm:px-5">{a}</td>
+                      <td className="px-3.5 py-2.5 sm:px-5">{b}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1012,7 +1014,7 @@ export default function Community() {
 
             <h3 className="font-display mt-4 text-[17px] font-semibold text-gold-dark">Property Types Compared</h3>
             <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-              <table className="w-full min-w-[680px] text-left text-[14px]">
+              <table className="w-full min-w-[560px] text-left text-[13.5px] sm:text-[14px]">
                 <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
                   <tr>
                     <th className="px-4 py-2.5">Type</th>
@@ -1051,11 +1053,11 @@ export default function Community() {
               vary by developer, project, proximity to the airport and Expo City, and the stage of construction.
             </p>
             <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-              <table className="w-full min-w-[560px] text-left text-[14px]">
+              <table className="w-full text-left text-[13.5px] sm:text-[14px]">
                 <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
                   <tr>
-                    <th className="w-1/2 px-5 py-2.5">Property type</th>
-                    <th className="px-5 py-2.5">Typical positioning</th>
+                    <th className="w-[45%] px-3.5 py-2.5 sm:w-1/2 sm:px-5">Property type</th>
+                    <th className="px-3.5 py-2.5 sm:px-5">Typical positioning</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-200 bg-white">
@@ -1067,8 +1069,8 @@ export default function Community() {
                     ["Villas", "Upper range, still below many established villa communities"],
                   ].map(([a, b], i) => (
                     <tr key={a} className={i % 2 === 1 ? "bg-stone-50/50" : ""}>
-                      <td className="px-5 py-2.5 font-semibold text-stone-700">{a}</td>
-                      <td className="px-5 py-2.5">{b}</td>
+                      <td className="px-3.5 py-2.5 font-semibold text-stone-700 sm:px-5">{a}</td>
+                      <td className="px-3.5 py-2.5 sm:px-5">{b}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1123,7 +1125,7 @@ export default function Community() {
 
             <h3 className="font-display mt-4 text-[17px] font-semibold text-gold-dark">Investment Strategies Compared</h3>
             <div className="mt-2.5 overflow-x-auto rounded-xl border border-stone-200">
-              <table className="w-full min-w-[640px] text-left text-[14px]">
+              <table className="w-full min-w-[560px] text-left text-[13.5px] sm:text-[14px]">
                 <thead className="bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
                   <tr>
                     <th className="px-4 py-2.5">Strategy</th>
@@ -1271,7 +1273,7 @@ export default function Community() {
             </div>
             <a
               href="#contact"
-              className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/70 px-6 py-2.5 text-center text-[14px] text-white hover:bg-white hover:text-bark sm:w-auto"
             >
               Contact our Expert
             </a>

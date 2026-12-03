@@ -435,9 +435,9 @@ export const PROPERTY_DETAILS: Record<
     ],
     featuresImg: "/BT/Altura/original (9).webp",
     floorPlans: [
-      { name: "Studio Apartment", img: "/Floor plan images (2)/Altura floor plan/Studio.png", size: "400–442 sq ft", price: "Sold Out" },
+      { name: "Studio Apartment", img: "/Floor plan images (2)/Altura floor plan/Studio.png", size: "400–442 sq ft", price: "Sold Out", href: "/properties/studio-for-sale-in-altura" },
       { name: "1 BR Waada Altura - Hot Offer", img: "/Floor plan images (2)/Altura floor plan/1 bedroom.png", size: "from 750 sq.ft", price: "Ask For Price", href: "/properties/waada-altura-1br-hot-offer" },
-      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Altura floor plan/2 bedroom.png", size: "1130–1277 sq ft", price: "Ask For Price" },
+      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Altura floor plan/2 bedroom.png", size: "1130–1277 sq ft", price: "Ask For Price", href: "/properties/2-bedroom-apartment-for-sale-in-altura" },
     ],
     faqIntro:
       "Answers to the questions buyers ask most about Altura at Waada: availability, prices, the 10/60/30 payment plan, handover, floor plans and how to book.",
@@ -528,9 +528,27 @@ export const PROPERTY_DETAILS: Record<
       { name: "24/7 security and power backup", icon: "security" },
     ],
     floorPlans: [
-      { name: "Studio Apartment", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "Update soon", price: "Sold Out" },
-      { name: "1 Bedroom Apartment", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "From 745 sq ft", price: "Ask For Price" },
-      { name: "2 Bedroom Apartment", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "Up to 1,252 sq ft", price: "Ask For Price" },
+      {
+        name: "Studio Apartment",
+        img: "/Blurred L-Shaped Apartment Floor Plan.png",
+        size: "Update soon",
+        price: "Sold Out",
+        href: "/properties/studio-apartment-for-sale-in-altura-2",
+      },
+      {
+        name: "1 Bedroom Apartment",
+        img: "/Blurred L-Shaped Apartment Floor Plan.png",
+        size: "From 745 sq ft",
+        price: "Ask For Price",
+        href: "/properties/1-bedroom-apartment-for-sale-in-altura-2",
+      },
+      {
+        name: "2 Bedroom Apartment",
+        img: "/Blurred L-Shaped Apartment Floor Plan.png",
+        size: "Up to 1,252 sq ft",
+        price: "Ask For Price",
+        href: "/properties/2-bedroom-apartment-for-sale-in-altura-2",
+      },
     ],
     faqs: [
       {
@@ -610,9 +628,27 @@ export const PROPERTY_DETAILS: Record<
       { name: "Retail outlets and community cafes", icon: "retail" },
     ],
     floorPlans: [
-      { name: "1 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 1/1 bedroom .png", size: "760 sq ft", price: "Ask For Price" },
-      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 1/2 bedroom.png", size: "1,084-1,753 sq ft", price: "Ask For Price" },
-      { name: "3 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 1/3 bedroom.png", size: "1,534-2,812 sq ft", price: "Ask For Price" },
+      {
+        name: "1 Bedroom Apartment",
+        img: "/Floor plan images (2)/Cascada 1/1 bedroom .png",
+        size: "760 sq ft",
+        price: "Ask For Price",
+        href: "/properties/1-bedroom-apartment-for-sale-in-Cascada",
+      },
+      {
+        name: "2 Bedroom Apartment",
+        img: "/Floor plan images (2)/Cascada 1/2 bedroom.png",
+        size: "1,084-1,753 sq ft",
+        price: "Ask For Price",
+        href: "/properties/2-bedroom-apartment-for-sale-in-Cascada",
+      },
+      {
+        name: "3 Bedroom Apartment",
+        img: "/Floor plan images (2)/Cascada 1/3 bedroom.png",
+        size: "1,534-2,812 sq ft",
+        price: "Ask For Price",
+        href: "/properties/3-bedroom-apartment-for-sale-in-Cascada",
+      },
     ],
     faqIntro:
       "Answers to the questions buyers ask most about Cascada at Waada: prices, the 10/60/30 payment plan, 1 to 3-bedroom floor plans, handover and how to book.",
@@ -707,9 +743,27 @@ export const PROPERTY_DETAILS: Record<
       { name: "24/7 security and power backup", icon: "security" },
     ],
     floorPlans: [
-      { name: "1 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/1 bedroom.png", size: "From 760 sq ft", price: "Ask For Price" },
-      { name: "2 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/2 bedroom.png", size: "Shared on request", price: "Ask For Price" },
-      { name: "3 Bedroom Apartment", img: "/Floor plan images (2)/Cascada 2/3 bedroom.png", size: "Up to 2,812 sq ft", price: "Ask For Price" },
+      {
+        name: "1 Bedroom Apartment",
+        img: "/Floor plan images (2)/Cascada 2/1 bedroom.png",
+        size: "From 760 sq ft",
+        price: "Ask For Price",
+        href: "/properties/1-bedroom-apartment-for-sale-in-Cascada-2",
+      },
+      {
+        name: "2 Bedroom Apartment",
+        img: "/Floor plan images (2)/Cascada 2/2 bedroom.png",
+        size: "Shared on request",
+        price: "Ask For Price",
+        href: "/properties/2-bedroom-apartment-for-sale-in-Cascada-2",
+      },
+      {
+        name: "3 Bedroom Apartment",
+        img: "/Floor plan images (2)/Cascada 2/3 bedroom.png",
+        size: "Up to 2,812 sq ft",
+        price: "Ask For Price",
+        href: "/properties/3-bedroom-apartment-for-sale-in-Cascada-2",
+      },
     ],
     faqIntro:
       "Answers to the questions buyers ask most about Cascada 2 at Waada: phase-released pricing, the 24-month post-handover payment plan, floor plans, March 2029 handover and ownership.",
@@ -793,8 +847,20 @@ export const PROPERTY_DETAILS: Record<
       { name: "Community cultural center within the wider Waada community", icon: "cultural" },
     ],
     floorPlans: [
-      { name: "3 Bedroom Townhouse", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "2,731 sq ft", price: "Ask For Price" },
-      { name: "4 Bedroom Townhouse", img: "/Blurred L-Shaped Apartment Floor Plan.png", size: "2,934-2,943 sq ft", price: "Ask For Price" },
+      {
+        name: "3 Bedroom Townhouse",
+        img: "/Blurred L-Shaped Apartment Floor Plan.png",
+        size: "2,731 sq ft",
+        price: "Ask For Price",
+        href: "/properties/3-bedroom-townhouse-for-sale-in-rayhan",
+      },
+      {
+        name: "4 Bedroom Townhouse",
+        img: "/Blurred L-Shaped Apartment Floor Plan.png",
+        size: "2,934-2,943 sq ft",
+        price: "Ask For Price",
+        href: "/properties/4-bedroom-townhouse-for-sale-in-rayhan",
+      },
     ],
     faqIntro:
       "Answers to the questions buyers ask most about Rayhan 1 at Waada: prices, payment plan, townhouse sizes, DLD registration, handover and how to book.",
@@ -889,6 +955,7 @@ export const PROPERTY_DETAILS: Record<
         img: "/Blurred L-Shaped Apartment Floor Plan.png",
         size: "3,606 sq ft",
         price: "Ask For Price",
+        href: "/properties/4-bedroom-apartment-for-sale-in-raima",
       },
     ],
     faqIntro:
@@ -976,12 +1043,14 @@ export const PROPERTY_DETAILS: Record<
         img: "/Floor plan images (2)/Raiha/4 bedroom.png",
         size: "From 3,638 sq ft",
         price: "Ask For Price",
+        href: "/properties/4-bedroom-villa-for-sale-in-raiha",
       },
       {
         name: "6 Bedroom Villa",
         img: "/Floor plan images (2)/Raiha/blurred_l-shaped_apartment_floor_plan_1024.png",
         size: "Up to 5,053 sq ft",
         price: "Ask For Price",
+        href: "/properties/6-bedroom-villa-for-sale-in-raiha",
       },
     ],
     faqIntro:

@@ -97,9 +97,9 @@ export default function BlogArticleClient({
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 pb-24 pt-14 text-center sm:px-6">
-          <h1 className="font-display text-[40px] leading-[1.1] text-white sm:text-[56px]">{a.title}</h1>
-          <p className="mt-5 text-[17px] leading-relaxed text-white/90">{a.excerpt}</p>
+        <div className="relative z-10 mx-auto max-w-4xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pb-24 sm:pt-14">
+          <h1 className="font-display text-[28px] leading-[1.15] text-white sm:text-[44px] lg:text-[56px]">{a.title}</h1>
+          <p className="mt-4 text-[15.5px] leading-relaxed text-white/90 sm:mt-5 sm:text-[17px]">{a.excerpt}</p>
           <p className="mt-4 text-[13px] uppercase tracking-[0.16em] text-white/70">{a.date}</p>
         </div>
       </header>
@@ -107,9 +107,9 @@ export default function BlogArticleClient({
       <Breadcrumb items={[{ label: "Blogs", href: "/blog" }, { label: a.title }]} />
 
       {/* ============================== ARTICLE =============================== */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
+      <section className="mx-auto max-w-7xl px-4 pb-14 pt-8 sm:px-6 sm:pb-16 sm:pt-10">
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
-          <article className="min-w-0">
+          <article className="min-w-0 break-words">
             {a.fullHtml ? (
               <div
                 className="blog-api-content text-[16px] leading-relaxed text-stone-600 [&_h1]:mt-8 [&_h1]:font-display [&_h1]:text-[32px] [&_h1]:leading-tight [&_h1]:text-ink [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-[28px] [&_h2]:leading-tight [&_h2]:text-ink sm:[&_h2]:text-[32px] [&_h3]:mt-7 [&_h3]:font-display [&_h3]:text-[22px] [&_h3]:leading-snug [&_h3]:text-ink [&_h4]:mt-5 [&_h4]:font-semibold [&_h4]:text-ink [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_li]:leading-relaxed [&_a]:font-medium [&_a]:text-gold-dark [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-gold [&_strong]:font-semibold [&_strong]:text-ink [&_img]:my-6 [&_img]:rounded-2xl"
@@ -137,19 +137,19 @@ export default function BlogArticleClient({
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="/properties"
-                  className="rounded-full bg-gold px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-gold-dark"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-gold px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-gold-dark"
                 >
                   View properties
                 </a>
                 <a
                   href="/master-plan"
-                  className="rounded-full border border-gold px-6 py-2.5 text-[14px] font-semibold text-gold-dark hover:bg-gold-light"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-gold px-6 py-2.5 text-[14px] font-semibold text-gold-dark hover:bg-gold-light"
                 >
                   View the master plan
                 </a>
                 <a
                   href="#contact"
-                  className="rounded-full border border-stone-300 px-6 py-2.5 text-[14px] font-semibold text-ink hover:border-gold"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-stone-300 px-6 py-2.5 text-[14px] font-semibold text-ink hover:border-gold"
                 >
                   Ask the team
                 </a>
@@ -193,8 +193,8 @@ export default function BlogArticleClient({
       {a.faqs && a.faqs.length > 0 && (
         <>
           <FaqSchema faqs={a.faqs} />
-          <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-            <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
+          <section id="faqs" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
+            <div className="relative overflow-hidden rounded-2xl bg-bark px-4 py-10 sm:rounded-3xl sm:px-12 sm:py-12">
               <div className="absolute inset-0 opacity-[0.12]">
                 <Image src="/images/about-villa-front.jpg" alt="" fill className="object-cover" />
               </div>
@@ -202,14 +202,14 @@ export default function BlogArticleClient({
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
                     <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
-                    <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
+                    <h2 className="mt-4 font-display text-[30px] leading-tight text-white sm:mt-5 sm:text-[46px]">Frequently asked questions</h2>
                     <p className="mt-3 max-w-xl text-[15px] text-white/85">
                       Find answers to the most common questions about Bahria Town Dubai, including its
                       location, properties, amenities, investment potential, and payment plans.
                     </p>
                   </div>
                 </div>
-                <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+                <div className="mt-8 grid items-start gap-4 md:grid-cols-2 sm:mt-10">
                   {[0, 1].map((col) => (
                     <div key={col} className="space-y-4">
                       {a.faqs!
@@ -222,7 +222,7 @@ export default function BlogArticleClient({
                               type="button"
                               key={f.q}
                               onClick={() => setOpenFaq(open ? -1 : f.i)}
-                              className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                              className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                             >
                               <span className="pointer-events-none flex items-start justify-between gap-3">
                                 <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -237,7 +237,7 @@ export default function BlogArticleClient({
                 </div>
                 <a
                   href="#contact"
-                  className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
+                  className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/70 px-6 py-2.5 text-center text-[14px] text-white hover:bg-white hover:text-bark sm:w-auto"
                 >
                   Contact our Expert
                 </a>

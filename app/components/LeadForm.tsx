@@ -8,23 +8,27 @@ import DetectedPhoneInput from "./DetectedPhoneInput";
 /* Lead form — Full Name, Email and Phone are required; Project is
    optional. DetectedPhoneInput mounts after hydration so SSR never
    throws BailoutToCSR into the initial HTML (view-source). */
-export default function LeadForm() {
+export default function LeadForm({
+  subtitle = "Leave a request and a broker will contact you today.",
+}: {
+  subtitle?: string;
+} = {}) {
   const [form, setForm] = useState({ fullName: "", email: "", phone: "", phoneEntered: false, project: "Any Project" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   return (
-    <section id="contact" className="bg-cream py-20">
+    <section id="contact" className="bg-cream py-14 sm:py-20">
       <div className="mx-auto max-w-2xl px-4 sm:px-6">
-        <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-10">
-          <h2 className="text-center font-display text-[32px] sm:text-[36px]">Get Price List / Book a Viewing</h2>
+        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-[0_10px_40px_rgba(0,0,0,0.06)] sm:p-10">
+          <h2 className="text-center font-display text-[28px] leading-tight sm:text-[36px]">Get Price List / Book a Viewing</h2>
           <p className="mt-2 text-center text-[15px] text-stone-500">
-            Leave a request and a broker will contact you today.
+            {subtitle}
           </p>
           {submitted ? (
             <div className="mt-8 rounded-xl bg-green-50 p-6 text-center">
-              <p className="text-[17px] font-semibold text-green-800">Request received — thank you, {form.fullName || "friend"}.</p>
+              <p className="break-words text-[17px] font-semibold text-green-800">Request received — thank you, {form.fullName || "friend"}.</p>
               <p className="mt-2 text-[14px] text-green-700">
                 Our team will contact you today{form.project !== "Any Project" ? ` about ${form.project}` : ""}.
               </p>
@@ -69,7 +73,7 @@ export default function LeadForm() {
                   value={form.fullName}
                   onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                   placeholder="Full Name"
-                  className="rounded-lg border border-stone-300 px-4 py-3 text-[14px] outline-none focus:border-gold"
+                  className="min-h-[48px] w-full rounded-lg border border-stone-300 px-4 py-3 text-base outline-none focus:border-gold sm:text-[14px]"
                 />
                 <input
                   required
@@ -77,7 +81,7 @@ export default function LeadForm() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="Email"
-                  className="rounded-lg border border-stone-300 px-4 py-3 text-[14px] outline-none focus:border-gold"
+                  className="min-h-[48px] w-full rounded-lg border border-stone-300 px-4 py-3 text-base outline-none focus:border-gold sm:text-[14px]"
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -90,7 +94,7 @@ export default function LeadForm() {
                 <select
                   value={form.project}
                   onChange={(e) => setForm({ ...form, project: e.target.value })}
-                  className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-[14px] outline-none focus:border-gold"
+                  className="min-h-[48px] w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-base outline-none focus:border-gold sm:text-[14px]"
                 >
                   <option value="Any Project">Project (Optional)</option>
                   {PROJECTS.filter((p) => p.key !== "waada").map((p) => (

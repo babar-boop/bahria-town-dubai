@@ -50,11 +50,11 @@ export default function PricesPage() {
 
         <SiteHeader homePrefix="/" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-20 sm:px-6">
-          <h1 className="max-w-4xl font-display text-[44px] leading-[1.08] text-white sm:text-[64px]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
+          <h1 className="max-w-4xl font-display text-[32px] leading-[1.08] text-white sm:text-[52px] lg:text-[64px]">
             Waada Prices by BT Properties
           </h1>
-          <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-white/90">
+          <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px]">
             Explore starting prices, unit sizes, and handover timelines across apartments,
             townhouses, and villas at Waada by BT Properties in Dubai South.{" "}
             <a
@@ -92,7 +92,7 @@ export default function PricesPage() {
           tabIndex={0}
           role="region"
           aria-labelledby="price-list-table-heading"
-          className="waada-table-wrapper mt-5 rounded-2xl border border-stone-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-gold"
+          className="waada-table-wrapper mt-5 rounded-2xl border border-stone-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-gold max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:shadow-none"
         >
           <table className="waada-responsive-table w-full border-separate border-spacing-0 text-[15px]">
             <caption className="sr-only">
@@ -100,19 +100,19 @@ export default function PricesPage() {
             </caption>
             <thead className="sticky top-0 z-10 bg-sand text-[13px] font-semibold uppercase tracking-wider text-gold-dark">
               <tr>
-                <th scope="col" className="border-b border-stone-200 px-6 py-4 text-center">
+                <th scope="col" className="border-b border-stone-200 px-3.5 py-3.5 text-center md:px-6 md:py-4">
                   Residence Type
                 </th>
-                <th scope="col" className="border-b border-stone-200 px-6 py-4 text-center">
+                <th scope="col" className="border-b border-stone-200 px-3.5 py-3.5 text-center md:px-6 md:py-4">
                   Project
                 </th>
-                <th scope="col" className="border-b border-stone-200 px-6 py-4 text-center">
+                <th scope="col" className="border-b border-stone-200 px-3.5 py-3.5 text-center md:px-6 md:py-4">
                   Size
                 </th>
-                <th scope="col" className="border-b border-stone-200 px-6 py-4 text-center">
+                <th scope="col" className="border-b border-stone-200 px-3.5 py-3.5 text-center md:px-6 md:py-4">
                   Starting Price
                 </th>
-                <th scope="col" className="border-b border-stone-200 px-6 py-4 text-center">
+                <th scope="col" className="border-b border-stone-200 px-3.5 py-3.5 text-center md:px-6 md:py-4">
                   Handover
                 </th>
               </tr>
@@ -125,31 +125,31 @@ export default function PricesPage() {
                 >
                   <th
                     scope="row"
-                    className="border-b border-stone-200/80 px-6 py-4 text-center font-medium text-ink"
+                    className="border-b border-stone-200/80 px-3.5 py-3.5 text-center font-medium text-ink md:px-6 md:py-4"
                   >
                     {row.unit}
                   </th>
                   <td
                     data-label="Project"
-                    className="border-b border-stone-200/80 px-6 py-4 text-center text-stone-600"
+                    className="border-b border-stone-200/80 px-3.5 py-3.5 text-center text-stone-600 md:px-6 md:py-4"
                   >
                     {row.project}
                   </td>
                   <td
                     data-label="Size"
-                    className="border-b border-stone-200/80 px-6 py-4 text-center text-stone-600"
+                    className="border-b border-stone-200/80 px-3.5 py-3.5 text-center text-stone-600 md:px-6 md:py-4"
                   >
                     {row.size}
                   </td>
                   <td
                     data-label="Starting Price"
-                    className="border-b border-stone-200/80 px-6 py-4 text-center font-semibold text-gold-dark"
+                    className="border-b border-stone-200/80 px-3.5 py-3.5 text-center font-semibold text-gold-dark md:px-6 md:py-4"
                   >
                     {row.price}
                   </td>
                   <td
                     data-label="Handover"
-                    className="border-b border-stone-200/80 px-6 py-4 text-center text-stone-600"
+                    className="border-b border-stone-200/80 px-3.5 py-3.5 text-center text-stone-600 md:px-6 md:py-4"
                   >
                     {row.handover}
                   </td>

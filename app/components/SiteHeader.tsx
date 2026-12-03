@@ -188,7 +188,7 @@ export default function SiteHeader({
           )}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className={`rounded-full border p-2 lg:hidden ${light ? "border-stone-300 text-ink" : "border-white/40 text-white"}`}
+            className={`flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border lg:hidden ${light ? "border-stone-300 text-ink" : "border-white/40 text-white"}`}
             aria-label="Menu"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
@@ -202,15 +202,15 @@ export default function SiteHeader({
           className={`mt-3 rounded-3xl border p-5 backdrop-blur-md lg:hidden ${light ? "border-stone-200 bg-white text-ink shadow-xl" : "border-white/25 bg-black/70 text-white"
             }`}
         >
-          <div className="flex flex-col gap-3 text-[15px]">
-            <a href="/about" onClick={() => setMenuOpen(false)}>About us</a>
-            <a href="/why-invest" onClick={() => setMenuOpen(false)}>Why Invest</a>
+          <div className="flex flex-col gap-1.5 text-[15px]">
+            <a href="/about" onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center">About us</a>
+            <a href="/why-invest" onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center">Why Invest</a>
             <div>
               <div className="flex w-full items-center justify-between">
                 <a
                   href="/projects"
                   onClick={() => setMenuOpen(false)}
-                  className="flex-1"
+                  className="flex min-h-[44px] flex-1 items-center"
                 >
                   Projects
                 </a>
@@ -219,7 +219,7 @@ export default function SiteHeader({
                   onClick={() => setMobileProjectsOpen(!mobileProjectsOpen)}
                   aria-expanded={mobileProjectsOpen}
                   aria-label="Toggle projects menu"
-                  className="p-1"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className={`h-4 w-4 transition-transform ${mobileProjectsOpen ? "rotate-180" : ""}`}>
                     <path d="M6 9l6 6 6-6z" />
@@ -251,12 +251,12 @@ export default function SiteHeader({
                 </div>
               )}
             </div>
-            <a href="/blog" onClick={() => setMenuOpen(false)}>Blogs</a>
+            <a href="/blog" onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center">Blogs</a>
             <div>
               <button
                 onClick={() => setMobilePropertyTypesOpen(!mobilePropertyTypesOpen)}
                 aria-expanded={mobilePropertyTypesOpen}
-                className="flex w-full items-center justify-between"
+                className="flex min-h-[44px] w-full items-center justify-between"
               >
                 Property Type
                 <svg viewBox="0 0 24 24" fill="currentColor" className={`h-4 w-4 transition-transform ${mobilePropertyTypesOpen ? "rotate-180" : ""}`}>

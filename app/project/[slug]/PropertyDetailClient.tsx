@@ -144,14 +144,14 @@ export default function PropertyDetailClient({
       {/* ============================ BREADCRUMB + TITLE ============================ */}
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
         <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-stone-500 sm:text-[14px]" aria-label="Breadcrumb">
-          <a href="/" className="flex items-center gap-1.5 py-1 hover:text-gold-dark">
+          <a href="/" className="inline-flex min-h-[44px] items-center gap-1.5 hover:text-gold-dark md:min-h-0 md:py-1">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4">
               <path d="M3 11l9-8 9 8M5 10v10h14V10" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             Home
           </a>
           <span>&gt;</span>
-          <a href="/projects" className="py-1 hover:text-gold-dark">Projects</a>
+          <a href="/projects" className="inline-flex min-h-[44px] items-center hover:text-gold-dark md:min-h-0 md:py-1">Projects</a>
           <span>&gt;</span>
           <span className="py-1 text-stone-600">{p.name}</span>
         </nav>

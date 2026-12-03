@@ -245,15 +245,15 @@ export default function InvestmentPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6">
-          <div className="grid items-start gap-10 lg:grid-cols-[1.5fr_1fr]">
-            <div className="pt-4">
-              <h1 className="font-display text-[56px] leading-[1.05] text-white sm:text-[76px]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14">
+          <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-[1.5fr_1fr]">
+            <div className="min-w-0 pt-2 sm:pt-4">
+              <h1 className="font-display text-[36px] leading-[1.08] text-white sm:text-[56px] lg:text-[76px]">
                 Invest in
                 <br />
                 Dubai Real Estate
               </h1>
-              <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/90">
+              <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-white/90 sm:mt-6 sm:text-[17px]">
                 Explore high ROI properties in Dubai with tax-free investment benefits and flexible
                 payment plans designed for long-term growth and financial security.{" "}
                 <a
@@ -275,10 +275,10 @@ export default function InvestmentPage() {
               </a>
             </div>
 
-            <div className="rounded-3xl bg-white p-7 shadow-2xl sm:p-8">
+            <div className="min-w-0 rounded-3xl bg-white p-5 shadow-2xl sm:p-8">
               {guideSent ? (
                 <div className="py-10 text-center">
-                  <p className="font-display text-[30px] leading-tight">Thank you, {guide.name}.</p>
+                  <p className="break-words font-display text-[28px] leading-tight sm:text-[30px]">Thank you, {guide.name}.</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-stone-600">
                     Your request is in. Our team will send you the investor guide and the latest offers
                     shortly.
@@ -324,7 +324,7 @@ export default function InvestmentPage() {
                       required
                       value={guide.name}
                       onChange={(e) => setGuide({ ...guide, name: e.target.value })}
-                      className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3.5 text-[15px] outline-none focus:border-gold"
+                      className="min-h-[48px] w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-base outline-none focus:border-gold sm:text-[15px]"
                     />
                     <div>
                       <label htmlFor="investment-guide-phone" className="sr-only">
@@ -366,7 +366,7 @@ export default function InvestmentPage() {
                           countrySelectorStyleProps={{
                             buttonStyle: { paddingInline: "12px" },
                             dropdownStyleProps: {
-                              style: { zIndex: 40, borderRadius: "10px" },
+                              style: { zIndex: 40, width: "min(280px, calc(100vw - 4.5rem))", borderRadius: "10px" },
                             },
                           }}
                           style={
@@ -403,7 +403,7 @@ export default function InvestmentPage() {
                             placeholder={CONTACT_PHONE_LOCAL}
                             value={guide.phone || "+971 "}
                             onChange={(e) => setGuide((prev) => ({ ...prev, phone: e.target.value }))}
-                            className="w-full bg-transparent px-3 text-[15px] outline-none"
+                            className="w-full bg-transparent px-3 text-base outline-none sm:text-[15px]"
                           />
                         </div>
                       )}
@@ -419,7 +419,7 @@ export default function InvestmentPage() {
                       required
                       value={guide.email}
                       onChange={(e) => setGuide({ ...guide, email: e.target.value })}
-                      className="w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3.5 text-[15px] outline-none focus:border-gold"
+                      className="min-h-[48px] w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-base outline-none focus:border-gold sm:text-[15px]"
                     />
                     {guideError && (
                       <p className="rounded-lg bg-red-50 px-4 py-2.5 text-[13px] text-red-700" role="alert">
@@ -462,7 +462,7 @@ export default function InvestmentPage() {
       </section>
 
       {/* =========================== WHY DUBAI / 8 REASONS =================== */}
-      <section className="relative overflow-hidden py-20">
+      <section className="relative overflow-hidden py-14 sm:py-20">
         <div className="absolute inset-0">
           <Image
             src="/images/orig-waada-aerial-masterplan.jpg"
@@ -473,18 +473,18 @@ export default function InvestmentPage() {
           <div className="absolute inset-0 bg-bark/85" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="text-center font-display text-[38px] leading-tight text-white sm:text-[52px]">
+          <h2 className="text-center font-display text-[30px] leading-tight text-white sm:text-[44px] lg:text-[52px]">
             Why Dubai Is the World&rsquo;s Most
             <br />
             <span className="text-gold-light">Secure Investment Market.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-3xl text-center text-[16px] leading-relaxed text-white/85">
+          <p className="mx-auto mt-5 max-w-3xl text-center text-[15px] leading-relaxed text-white/85 sm:text-[16px]">
             No income tax. No capital gains. Government-regulated escrow on every purchase. A legal
             framework built entirely to protect the investor.
           </p>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
             {REASONS.map((r) => (
-              <div key={r.n} className="rounded-2xl bg-white p-6 shadow-lg">
+              <div key={r.n} className="rounded-2xl bg-white p-5 shadow-lg sm:p-6">
                 <div className="flex items-start justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-gold-dark">
                     {r.icon}
@@ -500,8 +500,8 @@ export default function InvestmentPage() {
       </section>
 
       {/* ========================= WAADA RESIDENCES =========================== */}
-      <section id="properties-for-sale" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
-        <h2 className="text-center font-display text-[38px] leading-tight sm:text-[46px]">
+      <section id="properties-for-sale" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 sm:pt-20">
+        <h2 className="text-center font-display text-[30px] leading-tight sm:text-[42px] lg:text-[46px]">
           Find Your Perfect <span className="text-gold">Dubai South Villa</span>
         </h2>
         <p className="mt-4 text-center text-[16px] text-stone-600">
@@ -565,10 +565,10 @@ export default function InvestmentPage() {
       </section>
 
       {/* ============================ GOLDEN VISA ============================= */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h2 className="font-display text-[38px] leading-tight sm:text-[46px]">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div className="min-w-0">
+            <h2 className="font-display text-[30px] leading-tight sm:text-[42px] lg:text-[46px]">
               Invest in Dubai.
               <br />
               <span className="text-gold">Unlock Golden Visa Benefits.</span>
@@ -578,7 +578,7 @@ export default function InvestmentPage() {
               offering long-term residency, family sponsorship, and the freedom to live, work, and invest
               in one of the world&rsquo;s most dynamic economies.
             </p>
-            <div className="mt-8 rounded-2xl border border-stone-200 bg-cream p-6">
+            <div className="mt-8 rounded-2xl border border-stone-200 bg-cream p-5 sm:p-6">
               <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-gold-dark">
                 Waada residences that qualify — AED 2M+
               </h3>
@@ -599,9 +599,9 @@ export default function InvestmentPage() {
             </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-7">
-              <p className="font-display text-[52px] leading-none text-gold">01</p>
-              <h3 className="mt-5 text-[19px] font-bold leading-snug">AED 2 Million Investment</h3>
+            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-7">
+              <p className="font-display text-[44px] leading-none text-gold sm:text-[52px]">01</p>
+              <h3 className="mt-4 text-[19px] font-bold leading-snug sm:mt-5">AED 2 Million Investment</h3>
               <p className="mt-2.5 text-[14.5px] leading-relaxed text-stone-600">
                 Qualify for the UAE Golden Visa through eligible property investments starting from AED 2
                 million.*
@@ -612,8 +612,8 @@ export default function InvestmentPage() {
                 <li className="flex gap-2.5"><span className="mt-2 h-2 w-2 shrink-0 bg-gold" />Opportunity to secure long-term UAE residency</li>
               </ul>
             </div>
-            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-7">
-              <p className="font-display text-[52px] leading-none text-gold">02</p>
+            <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-7">
+              <p className="font-display text-[44px] leading-none text-gold sm:text-[52px]">02</p>
               <h3 className="mt-5 text-[19px] font-bold leading-snug">10-Year Renewable Residency</h3>
               <p className="mt-2.5 text-[14.5px] leading-relaxed text-stone-600">
                 Enjoy long-term residency with the flexibility to renew your Golden Visa upon meeting
@@ -914,7 +914,7 @@ export default function InvestmentPage() {
             </div>
             <a
               href="#contact"
-              className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/70 px-6 py-2.5 text-center text-[14px] text-white hover:bg-white hover:text-bark sm:w-auto"
             >
               Contact our Expert
             </a>

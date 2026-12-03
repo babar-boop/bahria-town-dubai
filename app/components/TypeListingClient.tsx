@@ -49,6 +49,7 @@ export type TypeConfig = {
   type: "Villa" | "Apartment" | "Townhouse";
   plural: string;
   title: string;
+  titleLine2?: string;
   hero: string;
   heroAlt: string;
   intro: string;
@@ -255,7 +256,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
       <header className="relative">
         <div className="absolute inset-0">
           <Image src={config.hero} alt={config.heroAlt} fill priority className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/45" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/50" />
         </div>
         <SiteHeader
           homePrefix="/"
@@ -264,8 +265,11 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
           }}
         />
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6">
-          <h1 className="font-display text-[46px] leading-[1.05] text-white sm:text-[64px]">
+          <h1 className="max-w-4xl font-display text-[clamp(2rem,1.25rem+2.8vw,3.5rem)] leading-[1.08] text-[#d4b07c] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
             {config.title}
+            {config.titleLine2 && (
+              <span className="mt-1 block text-white">{config.titleLine2}</span>
+            )}
           </h1>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-white/90">
             {config.intro}{" "}
@@ -291,27 +295,31 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
       <section className="border-b border-stone-200 bg-cream/60">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-            <div className="flex flex-1 items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-3">
-              <span className="text-gold-dark">⌕</span>
+            <div className="flex min-h-[48px] flex-1 items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 sm:px-5">
+              <span className="shrink-0 text-gold-dark">⌕</span>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by project — Altura, Cascada, Rayhan 1, Raima, Raiha"
-                className="w-full bg-transparent text-[15px] outline-none placeholder:text-stone-400"
+                className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-stone-400 sm:text-[15px]"
               />
               {query && (
-                <button onClick={() => setQuery("")} className="text-[13px] font-semibold text-gold-dark">
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center px-2 text-[13px] font-semibold text-gold-dark"
+                >
                   Clear
                 </button>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="flex items-center gap-2 text-[14px] text-stone-600">
-                Beds
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <label className="flex min-w-0 items-center gap-2 text-[14px] text-stone-600">
+                <span className="shrink-0">Beds</span>
                 <select
                   value={beds}
                   onChange={(e) => setBeds(e.target.value)}
-                  className="rounded-full border border-stone-300 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-gold"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-3.5 py-2 text-base outline-none focus:border-gold sm:px-4 sm:text-[14px]"
                 >
                   {bedOptions.map((b) => (
                     <option key={b} value={b}>
@@ -320,12 +328,12 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                   ))}
                 </select>
               </label>
-              <label className="flex items-center gap-2 text-[14px] text-stone-600">
-                Sort
+              <label className="flex min-w-0 items-center gap-2 text-[14px] text-stone-600">
+                <span className="shrink-0">Sort</span>
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
-                  className="rounded-full border border-stone-300 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-gold"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-3.5 py-2 text-base outline-none focus:border-gold sm:px-4 sm:text-[14px]"
                 >
                   <option value="popular">Popular</option>
                   <option value="price-asc">Price: low to high</option>
@@ -339,8 +347,9 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
           {/* Project chips */}
           <div className="mt-4 flex flex-wrap gap-2">
             <button
+              type="button"
               onClick={() => setProject("All")}
-              className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${project === "All"
+              className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${project === "All"
                 ? "border-bark bg-bark text-white"
                 : "border-stone-300 bg-white text-stone-600 hover:border-bark"
                 }`}
@@ -349,9 +358,10 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
             </button>
             {projects.map(([p, n]) => (
               <button
+                type="button"
                 key={p}
                 onClick={() => setProject(project === p ? "All" : p)}
-                className={`rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${project === p
+                className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${project === p
                   ? "border-bark bg-bark text-white"
                   : "border-stone-300 bg-white text-stone-600 hover:border-bark"
                   }`}
@@ -366,7 +376,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
       {/* ===================== LISTINGS + SIDEBAR ============================= */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_320px]">
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-stone-500">
               <p>
                 {filtered.length} {config.plural.toLowerCase()} for sale in Waada
@@ -404,7 +414,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                     <div className="flex flex-col sm:flex-row">
                       <a
                         href={CARD_DETAIL_URL[c.idx]}
-                        className="relative block h-[220px] shrink-0 sm:h-auto sm:w-[320px]"
+                        className="relative block h-[210px] shrink-0 sm:h-auto sm:w-[240px] md:w-[280px] lg:w-[320px]"
                       >
                         <Image
                           src={c.img}
@@ -412,11 +422,8 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                           fill
                           className="object-cover"
                         />
-                        <span className="absolute left-3 top-3 rounded-md bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-ink">
-                          Off-Plan | Initial Sale
-                        </span>
                       </a>
-                      <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
                             <p className="font-display text-[26px] leading-none text-gold-dark">
@@ -440,7 +447,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                         <p className="mt-2 text-[12.5px] text-stone-400">
                           Listed by BT Properties — prices from the official Waada price list, {currentMonthYear}.
                         </p>
-                        <div className="mt-4 flex items-center gap-6 border-t border-stone-100 pt-4 text-[13px]">
+                        <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-stone-100 pt-4 text-[13px] sm:gap-6">
                           <span>
                             <span className="block text-[11px] uppercase tracking-wide text-stone-400">
                               Handover
@@ -459,10 +466,10 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                             </span>
                           )}
                         </div>
-                        <div className="mt-5 flex flex-wrap gap-2">
+                        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
                           <a
                             href={CONTACT_PHONE_TEL}
-                            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-bark-deep hover:shadow-md"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-[13.5px] font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-bark-deep hover:shadow-md sm:min-h-[40px] sm:px-5"
                           >
                             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
@@ -471,7 +478,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                           </a>
                           <a
                             href="/contact"
-                            className="inline-flex items-center gap-2 rounded-full border border-gold/70 bg-white px-5 py-2.5 text-[13.5px] font-semibold text-gold-dark shadow-sm transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold/5 hover:shadow-md"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-gold/70 bg-white px-4 py-2 text-[13.5px] font-semibold text-gold-dark shadow-sm transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold/5 hover:shadow-md sm:min-h-[40px] sm:px-5"
                           >
                             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
@@ -485,7 +492,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                             })}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1eb856] hover:shadow-md"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#25d366] px-4 py-2 text-[13.5px] font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1eb856] hover:shadow-md sm:min-h-[40px] sm:px-5"
                           >
                             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
@@ -494,7 +501,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                           </a>
                           <a
                             href={CARD_DETAIL_URL[c.idx]}
-                            className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-[13.5px] font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-gold-dark hover:shadow-md"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-4 py-2 text-[13.5px] font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-gold-dark hover:shadow-md sm:min-h-[40px] sm:px-6"
                           >
                             View Project
                             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -551,8 +558,8 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
           </div>
 
           {/* Sidebar */}
-          <aside className="space-y-6 lg:sticky lg:top-6">
-            <div className="rounded-2xl bg-bark p-6 text-white">
+          <aside className="min-w-0 space-y-6 lg:sticky lg:top-6">
+            <div className="rounded-2xl bg-bark p-5 text-white sm:p-6">
               <h3 className="font-display text-[22px] leading-snug">Be the first to hear about new properties</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-white/85">
                 Waada Phase 2 is coming soon. Leave your details and we&rsquo;ll alert you when new
@@ -561,49 +568,49 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
               <button
                 type="button"
                 onClick={openAlertModal}
-                className="mt-5 inline-block cursor-pointer rounded-full bg-white px-6 py-2.5 text-[13.5px] font-semibold text-bark transition hover:bg-gold-light"
+                className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full bg-white px-6 py-2.5 text-[13.5px] font-semibold text-bark transition hover:bg-gold-light sm:w-auto"
               >
                 Get new listing alerts
               </button>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 p-6">
+            <div className="rounded-2xl border border-stone-200 p-5 sm:p-6">
               <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-gold-dark">
                 Recommended searches
               </h3>
-              <ul className="mt-4 space-y-2.5 text-[14.5px]">
+              <ul className="mt-4 space-y-1.5 text-[14.5px]">
                 <li>
-                  <a href="/villas" className="hover:text-gold-dark hover:underline">
+                  <a href="/villas" className="inline-block py-1 hover:text-gold-dark hover:underline">
                     Villas for sale in Waada
                   </a>
                 </li>
                 <li>
-                  <a href="/apartments" className="hover:text-gold-dark hover:underline">
+                  <a href="/apartments" className="inline-block py-1 hover:text-gold-dark hover:underline">
                     Apartments for sale in Waada
                   </a>
                 </li>
                 <li>
-                  <a href="/townhouses" className="hover:text-gold-dark hover:underline">
+                  <a href="/townhouses" className="inline-block py-1 hover:text-gold-dark hover:underline">
                     Townhouses for sale in Waada
                   </a>
                 </li>
                 <li>
-                  <a href="/properties" className="hover:text-gold-dark hover:underline">
+                  <a href="/properties" className="inline-block py-1 hover:text-gold-dark hover:underline">
                     Properties for sale in Waada
                   </a>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 p-6">
+            <div className="rounded-2xl border border-stone-200 p-5 sm:p-6">
               <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-gold-dark">
                 Invest in Off Plan
               </h3>
-              <ul className="mt-4 space-y-2.5 text-[14.5px]">
+              <ul className="mt-4 space-y-1.5 text-[14.5px]">
                 {config.investLinks ? (
                   config.investLinks.map((item) => (
                     <li key={item.href}>
-                      <a href={item.href} className="hover:text-gold-dark hover:underline">
+                      <a href={item.href} className="inline-block py-1 hover:text-gold-dark hover:underline">
                         {item.label}
                       </a>
                     </li>
@@ -611,22 +618,22 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                 ) : (
                   <>
                     <li>
-                      <a href="/why-invest" className="hover:text-gold-dark hover:underline">
+                      <a href="/why-invest" className="inline-block py-1 hover:text-gold-dark hover:underline">
                         Why invest in Dubai real estate
                       </a>
                     </li>
                     <li>
-                      <a href="/why-invest" className="hover:text-gold-dark hover:underline">
+                      <a href="/why-invest" className="inline-block py-1 hover:text-gold-dark hover:underline">
                         Golden Visa — AED 2M+ residences
                       </a>
                     </li>
                     <li>
-                      <a href="/master-plan" className="hover:text-gold-dark hover:underline">
+                      <a href="/master-plan" className="inline-block py-1 hover:text-gold-dark hover:underline">
                         Dubai South master plan
                       </a>
                     </li>
                     <li>
-                      <a href="/blog" className="hover:text-gold-dark hover:underline">
+                      <a href="/blog" className="inline-block py-1 hover:text-gold-dark hover:underline">
                         Market insights &amp; updates
                       </a>
                     </li>
@@ -668,8 +675,8 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
 
       {/* ================================ FAQS ================================ */}
       <FaqSchema faqs={config.faqs || FAQS} />
-      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-bark px-6 py-12 sm:px-12">
+      <section id="faqs" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="relative overflow-hidden rounded-2xl bg-bark px-4 py-10 sm:rounded-3xl sm:px-12 sm:py-12">
           <div className="absolute inset-0 opacity-[0.12]">
             <Image src="/images/about-villa-front.jpg" alt="" fill className="object-cover" />
           </div>
@@ -677,14 +684,14 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium uppercase tracking-wider text-bark">FAQS</span>
-                <h2 className="mt-5 font-display text-[38px] text-white sm:text-[46px]">Frequently asked questions</h2>
+                <h2 className="mt-4 font-display text-[30px] leading-tight text-white sm:mt-5 sm:text-[46px]">Frequently asked questions</h2>
                 <p className="mt-3 max-w-xl text-[15px] text-white/85">
                   Find answers to the most common questions about Bahria Town Dubai, including its
                   location, properties, amenities, investment potential, and payment plans.
                 </p>
               </div>
             </div>
-            <div className="mt-10 grid items-start gap-4 md:grid-cols-2">
+            <div className="mt-8 grid items-start gap-4 md:grid-cols-2 sm:mt-10">
               <div className="space-y-4">
                 {faqCol1.map((f) => {
                   const isOpen = openFaqs.includes(f.idx);
@@ -693,7 +700,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                       type="button"
                       key={f.q}
                       onClick={() => toggleFaq(f.idx)}
-                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                     >
                       <span className="pointer-events-none flex items-start justify-between gap-3">
                         <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -716,7 +723,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                       type="button"
                       key={f.q}
                       onClick={() => toggleFaq(f.idx)}
-                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-5 text-left shadow transition hover:bg-white"
+                      className="block w-full cursor-pointer select-none rounded-xl bg-white/95 p-4 text-left shadow transition hover:bg-white sm:p-5"
                     >
                       <span className="pointer-events-none flex items-start justify-between gap-3">
                         <span className="text-[13px] font-semibold uppercase tracking-wide text-gold-dark">{f.q}</span>
@@ -734,7 +741,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
             </div>
             <a
               href="#contact"
-              className="mt-8 inline-block rounded-full border border-white/70 px-6 py-2.5 text-[14px] text-white hover:bg-white hover:text-bark"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/70 px-6 py-2.5 text-center text-[14px] text-white hover:bg-white hover:text-bark sm:w-auto"
             >
               Contact our Expert
             </a>
@@ -756,7 +763,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
         onClose={() => {
           if (alertDialogRef.current) alertDialogRef.current.returnValue = "";
         }}
-        className="mobile-cta-dialog m-auto w-[calc(100%-2rem)] max-w-[400px] rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl"
+        className="mobile-cta-dialog m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-[400px] overflow-y-auto rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl"
       >
         <div className="relative p-6 sm:p-7">
           <button
@@ -854,7 +861,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                     placeholder="Your full name"
                     value={alertForm.name}
                     onChange={(e) => setAlertForm((prev) => ({ ...prev, name: e.target.value }))}
-                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white sm:text-[15px]"
                   />
                 </div>
 
@@ -875,7 +882,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                     placeholder="Your email address"
                     value={alertForm.email}
                     onChange={(e) => setAlertForm((prev) => ({ ...prev, email: e.target.value }))}
-                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white sm:text-[15px]"
                   />
                 </div>
 
@@ -924,7 +931,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                             top: "auto",
                             bottom: "52px",
                             maxHeight: "185px",
-                            width: "280px",
+                            width: "min(280px, calc(100vw - 4.5rem))",
                             borderRadius: "10px",
                           },
                         },
@@ -961,7 +968,7 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
                         placeholder={CONTACT_PHONE_LOCAL}
                         value={alertForm.phone || "+971 "}
                         onChange={(e) => setAlertForm((prev) => ({ ...prev, phone: e.target.value }))}
-                        className="w-full bg-transparent px-3 text-[15px] text-ink placeholder:text-stone-400 outline-none"
+                        className="w-full bg-transparent px-3 text-base text-ink placeholder:text-stone-400 outline-none sm:text-[15px]"
                       />
                     </div>
                   )}

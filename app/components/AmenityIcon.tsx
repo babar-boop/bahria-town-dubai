@@ -17,7 +17,7 @@ export const AMENITIES = [
 ];
 
 export default function AmenityIcon({ kind }: { kind: string }) {
-  const common = "w-9 h-9 text-gold-dark";
+  const common = "w-8 h-8 sm:w-9 sm:h-9 shrink-0 text-gold-dark";
   const paths: Record<string, React.ReactNode> = {
     fitness: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className={common}>

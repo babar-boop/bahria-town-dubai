@@ -119,7 +119,7 @@ export default function PropertiesListingPage() {
             priority
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/45" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/50" />
         </div>
 
         <SiteHeader
@@ -130,8 +130,9 @@ export default function PropertiesListingPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pt-20">
-          <h1 className="max-w-4xl font-display text-[44px] leading-[1.08] text-white sm:text-[64px]">
-            Properties for Sale by BT Properties
+          <h1 className="max-w-4xl font-display text-[clamp(2rem,1.25rem+2.8vw,3.5rem)] leading-[1.08] text-[#d4b07c] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+            Properties for Sale
+            <span className="mt-1 block text-white">by BT Properties</span>
           </h1>
           <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/90">
             A vibrant new community where life thrives amid modern infrastructure and lush green spaces.
@@ -198,7 +199,7 @@ export default function PropertiesListingPage() {
               <button
                 key={t.key}
                 onClick={() => setTypeFilter(t.key)}
-                className={`rounded-full border px-5 py-2.5 text-[13.5px] font-medium transition ${active
+                className={`min-h-[44px] cursor-pointer rounded-full border px-5 py-2.5 text-[13.5px] font-medium transition ${active
                   ? "border-gold bg-gold text-white"
                   : "border-stone-300 bg-white text-stone-600 hover:border-gold hover:text-gold-dark"
                   }`}
@@ -428,7 +429,7 @@ export default function PropertiesListingPage() {
               </div>
               <button
                 onClick={() => setShowTable(!showTable)}
-                className="rounded-full border border-gold px-6 py-2.5 text-[13px] font-medium text-gold-dark hover:bg-gold hover:text-white"
+                className="min-h-[44px] cursor-pointer rounded-full border border-gold px-6 py-2.5 text-[13px] font-medium text-gold-dark hover:bg-gold hover:text-white"
               >
                 {showTable ? "View as a chart" : "View as a table"}
               </button>
@@ -530,18 +531,18 @@ export default function PropertiesListingPage() {
                 {LISTING_ANALYTICS.bedroomMix.map((m, i) => (
                   <div
                     key={m.label}
-                    className={`flex items-center gap-4 rounded-xl px-4 py-3 ${m.label === largestMix.label ? "bg-cream" : ""
+                    className={`flex items-center gap-2.5 rounded-xl px-3 py-3 sm:gap-4 sm:px-4 ${m.label === largestMix.label ? "bg-cream" : ""
                       }`}
                   >
                     <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ background: MIX_COLORS[i] }} />
-                    <span className="w-16 shrink-0 text-[14px] font-semibold">{m.label}</span>
+                    <span className="w-12 shrink-0 text-[13px] font-semibold sm:w-16 sm:text-[14px]">{m.label}</span>
                     <span className="h-2 flex-1 overflow-hidden rounded-full bg-stone-100">
                       <span
                         className="block h-full rounded-full"
                         style={{ width: `${m.pct}%`, background: MIX_COLORS[i] }}
                       />
                     </span>
-                    <span className="w-14 shrink-0 text-right text-[14px] font-bold">{m.pct}%</span>
+                    <span className="w-11 shrink-0 text-right text-[13px] font-bold sm:w-14 sm:text-[14px]">{m.pct}%</span>
                   </div>
                 ))}
               </div>

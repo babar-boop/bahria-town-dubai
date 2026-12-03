@@ -588,7 +588,7 @@ export default function Home() {
             document.getElementById("properties")?.scrollIntoView({ behavior: "smooth" });
           }}
         >
-          <div className="grid gap-4 md:grid-cols-[1fr_1fr_1fr_1fr_auto] md:items-end">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
             {(
               [
                 { label: "Property Type", key: "type", options: ["Villas & Townhouses", "Apartments", "Villas", "Townhouses"] },
@@ -597,12 +597,12 @@ export default function Home() {
                 { label: "Community", key: "community", options: ["All Communities", "Altura", "Cascada", "Rayhan", "Raiha"] },
               ] as const
             ).map((f) => (
-              <label key={f.key} className="block">
+              <label key={f.key} className="block min-w-0">
                 <span className="mb-1.5 block text-[12px] text-stone-500">{f.label}</span>
                 <select
                   value={search[f.key]}
                   onChange={(e) => setSearch({ ...search, [f.key]: e.target.value })}
-                  className="w-full appearance-none rounded-lg border border-stone-300 bg-stone-50 px-3 py-3 text-[13px] text-ink outline-none focus:border-gold"
+                  className="min-h-[44px] w-full appearance-none rounded-lg border border-stone-300 bg-stone-50 px-3 py-2.5 text-base text-ink outline-none focus:border-gold md:text-[13px]"
                 >
                   {f.options.map((o) => (
                     <option key={o}>{o}</option>
@@ -612,7 +612,7 @@ export default function Home() {
             ))}
             <button
               type="submit"
-              className="flex items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-[14px] font-medium text-white shadow hover:bg-gold-dark"
+              className="flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-[14px] font-medium text-white shadow hover:bg-gold-dark sm:col-span-2 lg:col-span-1"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
                 <circle cx="11" cy="11" r="7" />
@@ -666,10 +666,10 @@ export default function Home() {
 
       {/* ========================== EXPLORE PROPERTIES ======================== */}
       <section id="properties" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <h2 className="font-display text-[40px] leading-tight sm:text-[48px]">
+        <h2 className="font-display text-[32px] leading-tight sm:text-[48px]">
           Explore <span className="text-gold">Properties</span>
         </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {EXPLORE.map((p) => (
             <a key={p.name} href={p.href} className="group relative block overflow-hidden rounded-xl shadow-md">
               <Image
@@ -680,11 +680,11 @@ export default function Home() {
                 className="h-[300px] w-full object-cover transition duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-                <div>
-                  <p className="font-display text-[26px] text-white">{p.name}</p>
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-4 sm:p-5">
+                <div className="min-w-0">
+                  <p className="font-display text-[24px] text-white sm:text-[26px]">{p.name}</p>
                 </div>
-                <span className="rounded-full border border-white/80 px-4 py-1.5 text-[12px] text-white backdrop-blur-sm group-hover:bg-white group-hover:text-ink">
+                <span className="shrink-0 rounded-full border border-white/80 px-4 py-1.5 text-[12px] text-white backdrop-blur-sm group-hover:bg-white group-hover:text-ink">
                   Explore More
                 </span>
               </div>
@@ -756,14 +756,17 @@ export default function Home() {
               </svg>
             </button>
           </div>
-          <div className="mt-6 flex items-center justify-center gap-2" role="tablist" aria-label="Price slider pages">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-0.5" role="tablist" aria-label="Price slider pages">
             {visiblePrices.map((c, i) => (
               <button
+                type="button"
                 key={c.title}
                 onClick={() => goToPrice(i)}
                 aria-label={`Go to ${c.title}`}
-                className={`h-2.5 rounded-full transition-all ${priceActive === i ? "w-7 bg-white" : "w-2.5 bg-white/40 hover:bg-white/70"}`}
-              />
+                className="flex min-h-[44px] min-w-[28px] cursor-pointer items-center justify-center px-1"
+              >
+                <span className={`block h-2.5 rounded-full transition-all ${priceActive === i ? "w-7 bg-white" : "w-2.5 bg-white/40 hover:bg-white/70"}`} />
+              </button>
             ))}
           </div>
           <p className="mt-4 text-center text-[12.5px] text-white/60">
@@ -875,17 +878,17 @@ export default function Home() {
       {/* ============================ AMENITIES =============================== */}
       <section className="bg-cream py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="font-display text-[40px] sm:text-[46px]">
+          <h2 className="font-display text-[32px] leading-tight sm:text-[46px]">
             Amenities &amp; <span className="text-gold">Facilities</span>
           </h2>
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {AMENITIES.map((a) => (
               <div
                 key={a.name}
-                className="flex min-w-0 items-center gap-3 rounded-xl border border-gold/50 bg-white px-3.5 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-4 sm:px-5 sm:py-6"
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-gold/50 bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:gap-4 sm:px-5 sm:py-6"
               >
                 <AmenityIcon kind={a.icon} />
-                <span className="min-w-0 text-[13px] font-medium leading-snug sm:text-[14px]">{a.name}</span>
+                <span className="min-w-0 break-words text-[13.5px] font-medium leading-snug sm:text-[14px]">{a.name}</span>
               </div>
             ))}
           </div>
@@ -1372,7 +1375,7 @@ export default function Home() {
 
       {/* ============================ REELS & SHORTS ========================== */}
       <section id="reels" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <h2 className="font-display text-[40px] sm:text-[46px]">
+        <h2 className="font-display text-[32px] leading-tight sm:text-[46px]">
           Reels &amp; <span className="text-gold">Shorts</span>
         </h2>
         <div className="relative mt-8">
@@ -1397,7 +1400,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${r.title} — watch on Instagram`}
-                className="group relative block w-[46%] shrink-0 snap-start overflow-hidden rounded-xl shadow-md sm:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)]"
+                className="group relative block w-[68%] min-[420px]:w-[46%] shrink-0 snap-start overflow-hidden rounded-xl shadow-md sm:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)]"
               >
                 <Image src={r.img} alt={r.alt} width={720} height={1280} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition group-hover:bg-black/25">
@@ -1405,9 +1408,9 @@ export default function Home() {
                     <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M8 5v14l11-7z" /></svg>
                   </span>
                 </span>
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-3.5 pt-10 text-white">
-                  <span className="block text-[14px] font-semibold leading-snug">{r.title}</span>
-                  <span className="mt-0.5 block text-[11.5px] text-white/75">FS Real Estate Advisory · {r.date}</span>
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3.5 pb-3 pt-10 text-white sm:px-4 sm:pb-3.5">
+                  <span className="block text-[13.5px] font-semibold leading-snug sm:text-[14px]">{r.title}</span>
+                  <span className="mt-0.5 block text-[11px] text-white/75 sm:text-[11.5px]">FS Real Estate Advisory · {r.date}</span>
                 </span>
               </a>
             ))}
@@ -1422,14 +1425,17 @@ export default function Home() {
             </svg>
           </button>
         </div>
-        <div className="mt-6 flex items-center justify-center gap-2" role="tablist" aria-label="Reels slider pages">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-0.5" role="tablist" aria-label="Reels slider pages">
           {REELS.map((r, i) => (
             <button
+              type="button"
               key={r.img}
               onClick={() => goToReel(i)}
               aria-label={`Go to ${r.title}`}
-              className={`h-2.5 rounded-full transition-all ${reelActive === i ? "w-7 bg-bark" : "w-2.5 bg-stone-300 hover:bg-stone-400"}`}
-            />
+              className="flex min-h-[44px] min-w-[28px] cursor-pointer items-center justify-center px-1"
+            >
+              <span className={`block h-2.5 rounded-full transition-all ${reelActive === i ? "w-7 bg-bark" : "w-2.5 bg-stone-300 hover:bg-stone-400"}`} />
+            </button>
           ))}
         </div>
       </section>
@@ -1443,7 +1449,7 @@ export default function Home() {
         ref={enquiryRef}
         aria-labelledby="enquiry-title"
         {...({ closedby: "any" } as Record<string, string>)}
-        className="m-auto w-[calc(100%-2rem)] max-w-[420px] rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl backdrop:bg-black/50"
+        className="mobile-cta-dialog m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-[420px] overflow-y-auto rounded-2xl border border-stone-200 bg-white p-0 text-ink shadow-2xl"
       >
         <div className="relative p-6 sm:p-7">
           <button
@@ -1504,7 +1510,7 @@ export default function Home() {
                     placeholder="Your full name"
                     value={enquiry.name}
                     onChange={(e) => setEnquiry((p) => ({ ...p, name: e.target.value }))}
-                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white sm:text-[15px]"
                   />
                 </div>
                 <div>
@@ -1517,7 +1523,7 @@ export default function Home() {
                     placeholder="Your email address"
                     value={enquiry.email}
                     onChange={(e) => setEnquiry((p) => ({ ...p, email: e.target.value }))}
-                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-[15px] text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white"
+                    className="min-h-[48px] w-full rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-base text-ink placeholder:text-stone-400 outline-none focus:border-gold focus:bg-white sm:text-[15px]"
                   />
                 </div>
                 <div>
@@ -1561,7 +1567,7 @@ export default function Home() {
                             top: "auto",
                             bottom: "52px",
                             maxHeight: "185px",
-                            width: "280px",
+                            width: "min(280px, calc(100vw - 4.5rem))",
                             borderRadius: "10px",
                           },
                         },

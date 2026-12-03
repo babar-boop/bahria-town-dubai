@@ -22,13 +22,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 body {
   background: #ffffff;
   color: #1c1917;
   font-family: var(--font-sans);
-  overflow-x: hidden;
 }
 
 ::selection {
@@ -51,7 +51,7 @@ body {
   overflow-x: auto;
 }
 
-@container (width < 560px) {
+@container (width < 640px) {
   .waada-responsive-table,
   .waada-responsive-table thead,
   .waada-responsive-table tbody,
@@ -70,13 +70,15 @@ body {
     margin-block-end: 0.75rem;
     border: 1px solid #e7e5e4;
     border-radius: 0.75rem;
+    background: #ffffff;
     overflow: hidden;
   }
 
+  .waada-responsive-table tr:last-child {
+    margin-block-end: 0;
+  }
+
   .waada-responsive-table tbody th[scope="row"] {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 2;
     background: #f3efe9;
     color: #a3855a;
     text-align: left;
@@ -92,6 +94,7 @@ body {
     text-align: right;
     padding: 0.65rem 1rem;
     border-top: 1px solid #f5f5f4;
+    border-bottom: 0;
   }
 
   .waada-responsive-table tbody td::before {
@@ -100,6 +103,23 @@ body {
     color: #78716c;
     text-align: left;
   }
+}
+
+/* Embedded CMS HTML tables & media inside blog articles */
+.blog-api-content {
+  overflow-wrap: break-word;
+}
+
+.blog-api-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-api-content img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Native modal dialog scroll containment & backdrop (modern-web-guidance) */

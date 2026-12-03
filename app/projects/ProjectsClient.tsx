@@ -93,10 +93,10 @@ const ABOUT_WAADA_FACTS: {
   ];
 
 const PAYMENT_SEGMENTS = [
-  { pct: "10%", label: "On booking", bg: "bg-gold", width: "sm:w-[12%]" },
-  { pct: "55%", label: "During construction", bg: "bg-bark-deep", width: "sm:w-[50%]" },
-  { pct: "5%", label: "On handover", bg: "bg-bark-soft", width: "sm:w-[10%]" },
-  { pct: "30%", label: "Post-handover · 2 years", bg: "bg-gold-dark", width: "sm:w-[28%]" },
+  { pct: "10%", label: "On booking", bg: "bg-gold", width: "md:w-[14%]" },
+  { pct: "55%", label: "During construction", bg: "bg-bark-deep", width: "md:w-[46%]" },
+  { pct: "5%", label: "On handover", bg: "bg-bark-soft", width: "md:w-[13%]" },
+  { pct: "30%", label: "Post-handover · 2 years", bg: "bg-gold-dark", width: "md:w-[27%]" },
 ];
 
 const CONSTRUCTION_MILESTONES = [
@@ -623,11 +623,11 @@ export default function ProjectsClient() {
             choose in writing before booking.
           </p>
 
-          <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-xl shadow-sm sm:flex">
+          <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-xl shadow-sm md:flex">
             {PAYMENT_SEGMENTS.map((seg) => (
               <div
                 key={seg.pct + seg.label}
-                className={`${seg.bg} ${seg.width} px-5 py-4 text-white`}
+                className={`min-w-0 ${seg.bg} ${seg.width} px-4 py-4 text-white lg:px-5`}
               >
                 <p className="text-[18px] font-bold leading-tight">{seg.pct}</p>
                 <p className="mt-1 text-[12px] text-white/90">{seg.label}</p>
