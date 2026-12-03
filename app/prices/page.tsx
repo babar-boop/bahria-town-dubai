@@ -51,8 +51,9 @@ export default function PricesPage() {
         <SiteHeader homePrefix="/" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
-          <h1 className="max-w-4xl font-display text-[32px] leading-[1.08] text-white sm:text-[52px] lg:text-[64px]">
-            Waada Prices by BT Properties
+          <h1 className="max-w-4xl font-display text-[clamp(2rem,1.25rem+2.8vw,3.5rem)] leading-[1.08] text-[#d4b07c] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+            Waada Prices
+            <span className="mt-1 block text-white">by BT Properties</span>
           </h1>
           <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-white/90 sm:mt-5 sm:text-[18px]">
             Explore starting prices, unit sizes, and handover timelines across apartments,

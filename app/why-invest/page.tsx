@@ -26,14 +26,12 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
 import LeadForm from "../components/LeadForm";
+import ProjectsLaunchGrid from "../components/ProjectsLaunchGrid";
 import { LOCAL_FLAG_ISO2 } from "../components/flags";
 import { CONTACT_PHONE_LOCAL } from "../lib/contact";
 import {
-  PRICE_CARDS,
-  CARD_DETAIL_URL,
   GOLDEN_VISA_QUALIFYING,
   PROJECT_DETAIL_URL,
-  getCardPriceLabel,
 } from "../data";
 import { submitLead } from "../lib/submitLead";
 
@@ -499,70 +497,21 @@ export default function InvestmentPage() {
         </div>
       </section>
 
-      {/* ========================= WAADA RESIDENCES =========================== */}
-      <section id="properties-for-sale" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 sm:pt-20">
-        <h2 className="text-center font-display text-[30px] leading-tight sm:text-[42px] lg:text-[46px]">
-          Find Your Perfect <span className="text-gold">Dubai South Villa</span>
-        </h2>
-        <p className="mt-4 text-center text-[16px] text-stone-600">
-          Villas &amp; Apartments across Dubai&rsquo;s most desirable neighborhoods.
-        </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {PRICE_CARDS.map((c) => (
-            <article key={c.title} className="group relative overflow-hidden rounded-xl shadow-lg">
-              <Image
-                src={c.img}
-                alt={`${c.title} — Waada, Dubai South`}
-                width={1200}
-                height={920}
-                className="h-[460px] w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#8a6d4b]/95 via-[#8a6d4b]/25 to-transparent" />
-              <span className="absolute left-4 top-4 rounded-md bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-ink">
-                Offplan Project
-              </span>
-              <span className="absolute right-4 top-4 rounded-md bg-white px-3 py-1.5 text-[12px] font-bold tracking-wide text-ink">
-                BT PROPERTIES
-              </span>
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">
-                  Featured Developer
-                </p>
-                <p className="mt-1 font-display text-[24px] uppercase leading-tight">{c.title}</p>
-                <p className="mt-1 text-[13px] text-white/85">&bull; Waada, Dubai South</p>
-                <div className="mt-4 flex items-end justify-between gap-2 border-t border-white/40 pt-4 text-[12.5px]">
-                  <span className="shrink-0">
-                    <span className="block text-white/75">Plan</span>
-                    <strong className="mt-0.5 block whitespace-nowrap text-[14px]">70/30</strong>
-                  </span>
-                  <span className="shrink-0">
-                    <span className="block text-white/75">Handover</span>
-                    <strong className="mt-0.5 block whitespace-nowrap text-[14px]">{c.handover}</strong>
-                  </span>
-                  <span className="shrink-0 text-right">
-                    <span className="block text-white/75">Price</span>
-                    <strong className="mt-0.5 block whitespace-nowrap text-[14px]">{getCardPriceLabel(c.title)}</strong>
-                  </span>
-                </div>
-                <a
-                  href={CARD_DETAIL_URL[PRICE_CARDS.indexOf(c)]}
-                  className="mt-4 block rounded-lg bg-white py-3 text-center text-[14px] font-semibold text-bark transition hover:bg-gold-light"
-                >
-                  View Project
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-10 text-center">
-          <a
-            href="/properties"
-            className="inline-block rounded-full border border-gold px-8 py-3 text-[14px] font-semibold text-gold-dark hover:bg-gold-light"
-          >
-            View all properties &rarr;
-          </a>
-        </div>
-      </section>
+      {/* ========================= WAADA PROJECTS ============================= */}
+      <ProjectsLaunchGrid
+        sectionId="properties-for-sale"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-14 sm:px-6 sm:pt-20"
+        footer={
+          <div className="mt-10 text-center">
+            <a
+              href="/properties"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-gold px-8 py-3 text-[14px] font-semibold text-gold-dark hover:bg-gold-light"
+            >
+              View all properties &rarr;
+            </a>
+          </div>
+        }
+      />
 
       {/* ============================ GOLDEN VISA ============================= */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">

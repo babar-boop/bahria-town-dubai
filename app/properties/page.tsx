@@ -9,14 +9,21 @@
    published. */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
 import { CollectionRealEstateSchema } from "../components/RealEstateSchema";
+import {
+  ListingAlertsModal,
+  ListingSidebarCards,
+  MobileSidebarSection,
+  useListingAlertsModal,
+} from "../components/ListingAlertsSidebar";
+import PropertyHorizontalCard from "../components/PropertyHorizontalCard";
 import LeadForm from "../components/LeadForm";
-import { PRICE_CARDS, CARD_DETAIL_URL, PROJECT_DETAIL_URL, LISTING_ANALYTICS, getCardPriceLabel } from "../data";
+import { PRICE_CARDS, CARD_DETAIL_URL, CARD_PROJECT, PROJECT_DETAIL_URL, LISTING_ANALYTICS } from "../data";
 
 type SortKey = "name" | "price-asc" | "price-desc" | "size";
 type TypeFilter = "All" | "Apartment" | "Townhouse" | "Villa";
@@ -41,7 +48,7 @@ const SECTIONS: { type: "Apartment" | "Villa" | "Townhouse"; explore: string }[]
   { type: "Townhouse", explore: "Explore townhouses by BT Properties" },
 ];
 
-function sortCards(cards: typeof PRICE_CARDS, sort: SortKey) {
+function sortCards<T extends (typeof PRICE_CARDS)[number]>(cards: T[], sort: SortKey): T[] {
   const arr = [...cards];
   if (sort === "name") arr.sort((a, b) => a.title.localeCompare(b.title));
   if (sort === "price-asc") arr.sort((a, b) => a.priceAed - b.priceAed);
@@ -80,6 +87,19 @@ export default function PropertiesListingPage() {
   const [sort, setSort] = useState<SortKey>("name");
   const [showTable, setShowTable] = useState(false);
   const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
+  const [currentMonthYear, setCurrentMonthYear] = useState("December 2026");
+  const { dialogRef: alertDialogRef, openNonce, openAlertModal } = useListingAlertsModal();
+
+  useEffect(() => {
+    try {
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Dubai",
+      }).format(new Date());
+      if (formatted) setCurrentMonthYear(formatted);
+    } catch {}
+  }, []);
 
   const toggleFaq = (idx: number) => {
     setOpenFaqs((prev) => (prev.includes(idx) ? [] : [idx]));
@@ -191,7 +211,7 @@ export default function PropertiesListingPage() {
       <section id="listings" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-12 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-[14px] text-stone-500">
-            <strong className="text-ink">{visibleCount} residences</strong> · updated November 2026
+            <strong className="text-ink">{visibleCount} residences</strong> · updated {currentMonthYear}
           </p>
           <label className="flex items-center gap-3 text-[14px] text-stone-500">
             Sort
@@ -229,80 +249,57 @@ export default function PropertiesListingPage() {
         </div>
       </section>
 
-      {/* ========================= LISTINGS BY TYPE =========================== */}
-      {SECTIONS.filter((s) => typeFilter === "All" || typeFilter === s.type).map((s) => {
-        const cards = sortCards(
-          PRICE_CARDS.filter((c) => c.type === s.type),
-          sort,
-        );
-        return (
-          <section key={s.type} className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
-            <h2 className="font-display text-[38px] sm:text-[46px]">
-              {s.type === "Townhouse" ? "Townhouses" : s.type === "Villa" ? "Villa" : "Apartment"} for{" "}
-              <span className="text-gold">Sale in BT Dubai</span>
-            </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {cards.map((c) => (
-                <article key={c.title} className="group relative overflow-hidden rounded-xl shadow-lg">
-                  <Image
-                    src={c.img}
-                    alt={`${c.title} — Waada, Dubai South`}
-                    width={1200}
-                    height={920}
-                    className="h-[460px] w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#8a6d4b]/95 via-[#8a6d4b]/25 to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-md bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-ink">
-                    Offplan Project
-                  </span>
-                  <span className="absolute right-4 top-4 rounded-md bg-white px-3 py-1.5 text-[12px] font-bold tracking-wide text-ink">
-                    BT PROPERTIES
-                  </span>
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">
-                      Featured Developer
-                    </p>
-                    <p className="mt-1 font-display text-[26px] uppercase leading-tight">{c.title}</p>
-                    <p className="mt-1 text-[13px] text-white/85">&bull; Waada, Dubai South</p>
-                    <div className="mt-4 flex items-end justify-between border-t border-white/40 pt-4 text-[13px]">
-                      <span>
-                        <span className="block text-white/75">Plan</span>
-                        <strong className="mt-0.5 block text-[16px]">70/30</strong>
-                      </span>
-                      <span>
-                        <span className="block text-white/75">Handover</span>
-                        <strong className="mt-0.5 block text-[16px]">{c.handover}</strong>
-                      </span>
-                      <span className="text-right">
-                        <span className="block text-white/75">Price</span>
-                        <strong className="mt-0.5 block text-[16px]">{getCardPriceLabel(c.title)}</strong>
-                      </span>
-                    </div>
-                    <a
-                      href={CARD_DETAIL_URL[PRICE_CARDS.indexOf(c)]}
-                      className="mt-4 block rounded-lg bg-white py-3 text-center text-[14px] font-semibold text-gold-dark transition hover:bg-gold-light"
-                    >
-                      View Project
-                    </a>
+      {/* ===================== LISTINGS BY TYPE + SIDEBAR ===================== */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-12">
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_340px]">
+          <div className="min-w-0 space-y-12 sm:space-y-14">
+            {SECTIONS.filter((s) => typeFilter === "All" || typeFilter === s.type).map((s) => {
+              const cards = sortCards(
+                PRICE_CARDS.map((c, idx) => ({ ...c, idx, project: CARD_PROJECT[idx] })).filter(
+                  (c) => c.type === s.type,
+                ),
+                sort,
+              );
+              return (
+                <div key={s.type}>
+                  <h2 className="font-display text-[32px] leading-tight sm:text-[42px]">
+                    {s.type === "Townhouse" ? "Townhouses" : s.type === "Villa" ? "Villa" : "Apartment"} for{" "}
+                    <span className="text-gold">Sale in BT Dubai</span>
+                  </h2>
+                  <div className="mt-6 space-y-5 sm:space-y-6">
+                    {cards.map((c) => (
+                      <PropertyHorizontalCard
+                        key={c.title}
+                        card={c}
+                        idx={c.idx}
+                        project={c.project}
+                        currentMonthYear={currentMonthYear}
+                      />
+                    ))}
                   </div>
-                </article>
-              ))}
-            </div>
-            <div className="mt-10 text-center">
-              <button
-                onClick={() => pickType(s.type)}
-                className="rounded-full border border-gold px-8 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-dark shadow-sm transition hover:bg-gold hover:text-white"
-              >
-                {s.explore} &rarr;
-              </button>
-            </div>
-          </section>
-        );
-      })}
-      <p className="mx-auto max-w-7xl px-4 pt-10 text-[12.5px] text-stone-500 sm:px-6">
-        Starting prices as listed in November 2026. Prices and availability change with each launch;
-        confirm the latest with BT Properties.
-      </p>
+                  <div className="mt-8 text-center">
+                    <button
+                      onClick={() => pickType(s.type)}
+                      className="min-h-[44px] cursor-pointer rounded-full border border-gold px-8 py-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-dark shadow-sm transition hover:bg-gold hover:text-white"
+                    >
+                      {s.explore} &rarr;
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+            <p className="text-[12.5px] text-stone-500">
+              Starting prices as listed in {currentMonthYear}. Prices and availability change with each launch;
+              confirm the latest with BT Properties.
+            </p>
+          </div>
+
+          {/* Right Column: Sticky Sidebar (Desktop/Laptop only; Mobile renders above Disclaimer) */}
+          <aside className="hidden min-w-0 space-y-6 self-start lg:sticky lg:top-8 lg:block">
+            <ListingSidebarCards onOpenAlerts={openAlertModal} />
+          </aside>
+        </div>
+      </section>
 
       {/* ===================== PERFORMANCE ANALYTICS ========================= */}
       <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
@@ -807,8 +804,20 @@ export default function PropertiesListingPage() {
       {/* ============================ LEAD FORM =============================== */}
       <LeadForm />
 
+      {/* ==================== MOBILE SIDEBAR (ABOVE DISCLAIMER) ================= */}
+      <MobileSidebarSection onOpenAlerts={openAlertModal} />
+
       {/* =============================== FOOTER =============================== */}
       <SiteFooter />
+
+      {/* ======================== LISTING ALERTS MODAL ======================== */}
+      <ListingAlertsModal
+        dialogRef={alertDialogRef}
+        openNonce={openNonce}
+        idPrefix="properties-listing-alert"
+        keyRequirement="Properties Listing Alerts"
+        formName="Properties Page Alerts Modal"
+      />
     </main>
   );
 }

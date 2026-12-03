@@ -71,7 +71,7 @@ export default function LeadForm({
                 <input
                   required
                   value={form.fullName}
-                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                  onChange={(e) => setForm((prev) => ({ ...prev, fullName: e.target.value }))}
                   placeholder="Full Name"
                   className="min-h-[48px] w-full rounded-lg border border-stone-300 px-4 py-3 text-base outline-none focus:border-gold sm:text-[14px]"
                 />
@@ -79,7 +79,7 @@ export default function LeadForm({
                   required
                   type="email"
                   value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                   placeholder="Email"
                   className="min-h-[48px] w-full rounded-lg border border-stone-300 px-4 py-3 text-base outline-none focus:border-gold sm:text-[14px]"
                 />
@@ -93,7 +93,7 @@ export default function LeadForm({
                 />
                 <select
                   value={form.project}
-                  onChange={(e) => setForm({ ...form, project: e.target.value })}
+                  onChange={(e) => setForm((prev) => ({ ...prev, project: e.target.value }))}
                   className="min-h-[48px] w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-base outline-none focus:border-gold sm:text-[14px]"
                 >
                   <option value="Any Project">Project (Optional)</option>

@@ -13,8 +13,8 @@ export const metadata: Metadata = buildPageMetadata({
 const config: TypeConfig = {
   type: "Villa",
   plural: "Villas",
-  title: "Villas for Sale in",
-  titleLine2: "Dubai South by BT Properties",
+  title: "Villas for Sale",
+  titleLine2: "in Dubai South by BT Properties",
   hero: "/images/orig-raiha-villa-6br.jpg",
   heroAlt: "6 bedroom standalone villa at Raiha — Waada, Dubai South",
   intro:

@@ -7,7 +7,12 @@ import SiteFooter from "../../components/SiteFooter";
 import Breadcrumb from "../../components/Breadcrumb";
 import FaqSchema from "../../components/FaqSchema";
 import LeadForm from "../../components/LeadForm";
-import ListingAlertsSidebar from "../../components/ListingAlertsSidebar";
+import {
+  ListingAlertsModal,
+  ListingSidebarCards,
+  MobileSidebarSection,
+  useListingAlertsModal,
+} from "../../components/ListingAlertsSidebar";
 import { PROJECT_DETAIL_URL } from "../../data";
 import {
   fetchLiveBlogDetailClient,
@@ -28,6 +33,7 @@ export default function BlogArticleClient({
   const [related, setRelated] = useState<BlogPost[]>(initialRelated);
   const [loading, setLoading] = useState(!initialArticle);
   const [openFaq, setOpenFaq] = useState(0);
+  const { dialogRef: alertDialogRef, openNonce, openAlertModal } = useListingAlertsModal();
 
   useEffect(() => {
     let active = true;
@@ -157,7 +163,9 @@ export default function BlogArticleClient({
             </div>
           </article>
 
-          <ListingAlertsSidebar />
+          <aside className="hidden min-w-0 space-y-6 lg:sticky lg:top-6 lg:block">
+            <ListingSidebarCards onOpenAlerts={openAlertModal} />
+          </aside>
         </div>
       </section>
 
@@ -250,8 +258,20 @@ export default function BlogArticleClient({
       {/* ============================ LEAD FORM =============================== */}
       <LeadForm />
 
+      {/* ==================== MOBILE SIDEBAR (ABOVE DISCLAIMER) ================= */}
+      <MobileSidebarSection onOpenAlerts={openAlertModal} />
+
       {/* =============================== FOOTER =============================== */}
       <SiteFooter />
+
+      {/* ======================== LISTING ALERTS MODAL ======================== */}
+      <ListingAlertsModal
+        dialogRef={alertDialogRef}
+        openNonce={openNonce}
+        idPrefix="blog-listing-alert"
+        keyRequirement="Get New Listing Alerts"
+        formName="Get New Listing Alerts Modal (Blog)"
+      />
     </main>
   );
 }

@@ -541,13 +541,6 @@ export default function PropertyDetailClient({
             ))}
           </div>
         )}
-        <a
-          href="#location"
-          onClick={() => setActiveTab("location")}
-          className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-gold px-7 py-3 text-center text-[14px] font-medium text-gold-dark transition hover:bg-gold hover:text-white sm:w-auto"
-        >
-          More Details
-        </a>
       </section>
       )}
 

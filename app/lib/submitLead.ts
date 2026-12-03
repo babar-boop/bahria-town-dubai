@@ -83,6 +83,12 @@ export async function submitLead(input: LeadSubmissionInput): Promise<{ ok: bool
   const utmCampaign = params.get("utm_campaign") || "";
 
   const formLabel = input.formName || "Website Form";
+  const baseRequirement = input.key_requirement?.trim() || formLabel;
+  const keyRequirement =
+    selectedProject && !baseRequirement.toLowerCase().includes(selectedProject.toLowerCase())
+      ? `${baseRequirement} - ${selectedProject}`
+      : baseRequirement;
+
   const descParts = [
     input.activity_description?.trim(),
     `Form: ${formLabel}`,
@@ -102,7 +108,7 @@ export async function submitLead(input: LeadSubmissionInput): Promise<{ ok: bool
     developer: "BT Holdings (BT Properties)",
     community: "Waada, Dubai South",
     property_type: propertyType,
-    key_requirement: input.key_requirement?.trim() || formLabel,
+    key_requirement: keyRequirement,
     activity_description: descParts.join(" | "),
   };
 

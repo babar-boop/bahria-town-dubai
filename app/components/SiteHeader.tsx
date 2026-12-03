@@ -239,12 +239,9 @@ export default function SiteHeader({
                           setMenuOpen(false);
                           if (onProjectSelect) onProjectSelect(p.key);
                         }}
-                        className={`rounded-lg px-3 py-2 text-left block cursor-pointer transition ${light ? "hover:bg-white text-ink" : "hover:bg-white/10 text-white"}`}
+                        className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-left font-medium cursor-pointer transition ${light ? "hover:bg-white text-ink" : "hover:bg-white/10 text-white"}`}
                       >
-                        <span className="block font-medium">{p.name}</span>
-                        <span className={`block text-[12px] ${light ? "text-stone-500" : "text-white/60"}`}>
-                          {p.from} · Handover {p.handover}
-                        </span>
+                        {p.name}
                       </a>
                     );
                   })}
