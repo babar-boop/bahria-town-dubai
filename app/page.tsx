@@ -529,9 +529,9 @@ export default function Home() {
             <span className="inline-block h-2 w-2 rounded-full bg-white" />
             DUBAI SOUTH &middot; BT PROPERTIES
           </p>
-          <h1 className="mt-6 max-w-4xl font-display text-[40px] leading-[1.08] text-white sm:text-[60px]">
-            BT Properties Dubai:{" "}
-            <span className="mt-1 block">
+          <h1 className="mt-6 max-w-4xl font-display text-[40px] leading-[1.08] text-[#d4b07c] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[60px]">
+            BT Properties Dubai{" "}
+            <span className="mt-1 block text-white">
               Off-Plan Projects in Dubai South
             </span>
           </h1>

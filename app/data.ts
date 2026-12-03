@@ -232,17 +232,17 @@ export const PROJECT_DETAIL_URL: Record<string, string> = {
   phase2: "/project/waada-phase-2",
 };
 
-/* Community page sale cards: which detail page each PRICE_CARDS index
-   opens (View Project). Indexes match PRICE_CARDS order. */
+/* Listing cards: which unit listing page each PRICE_CARDS index opens.
+   Indexes match PRICE_CARDS order. */
 export const CARD_DETAIL_URL = [
-  "/project/altura",
-  "/project/altura",
-  "/project/altura",
-  "/project/cascada",
-  "/project/rayhan",
-  "/project/rayhan",
-  "/project/raima",
-  "/project/raiha",
+  "/properties/studio-for-sale-in-altura",
+  "/properties/waada-altura-1br-hot-offer",
+  "/properties/2-bedroom-apartment-for-sale-in-altura",
+  "/properties/3-bedroom-apartment-for-sale-in-cascada",
+  "/properties/3-bedroom-townhouse-for-sale-in-rayhan",
+  "/properties/4-bedroom-townhouse-for-sale-in-rayhan",
+  "/properties/4-bedroom-villa-for-sale-in-raima",
+  "/properties/6-bedroom-villa-for-sale-in-raiha",
 ];
 
 /* Which Waada project each PRICE_CARDS index belongs to (same order).
