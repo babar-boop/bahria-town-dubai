@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FAQS, PROPERTY_DETAILS } from "../../data";
 import FaqSchema from "../../components/FaqSchema";
+import { ProjectRealEstateSchema } from "../../components/RealEstateSchema";
 import { buildPageMetadata } from "../../lib/seo";
 import PropertyDetailClient from "./PropertyDetailClient";
 
@@ -94,10 +95,17 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
   const { slug } = await params;
   const p = PROPERTY_DETAILS[slug];
   if (!p) notFound();
-  const h1 = PROPERTY_SEO[slug]?.h1;
+  const seo = PROPERTY_SEO[slug];
+  const h1 = seo?.h1;
   return (
     <>
       <FaqSchema faqs={p.faqs || FAQS} />
+      <ProjectRealEstateSchema
+        project={p}
+        slug={slug}
+        h1={h1}
+        description={seo?.description || p.overview}
+      />
       <PropertyDetailClient p={p} h1={h1} />
     </>
   );

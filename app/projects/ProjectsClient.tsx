@@ -5,6 +5,7 @@ import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
+import { CollectionRealEstateSchema } from "../components/RealEstateSchema";
 import LeadForm from "../components/LeadForm";
 import DetectedPhoneInput from "../components/DetectedPhoneInput";
 import { PROPERTY_DETAILS, PROJECT_DETAIL_URL } from "../data";
@@ -245,6 +246,25 @@ export default function ProjectsClient() {
 
   return (
     <main className="bg-white text-ink">
+      <CollectionRealEstateSchema
+        title="Latest Launches in Dubai South | BT Properties New Projects"
+        description="See all new projects in Dubai South by BT Properties — Altura, Cascada, Rayhan 1, Raima, Raiha and Waada Phase 2 coming soon."
+        path="/projects"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+        ]}
+        items={SALE_PROJECTS_BY_TAB.All.map((slug) => PROPERTY_DETAILS[slug])
+          .filter(Boolean)
+          .map((proj) => ({
+            name: proj.name,
+            path: `/project/${proj.slug}`,
+            propertyType: proj.type,
+            size: proj.size,
+            priceText: proj.from,
+            img: proj.hero,
+          }))}
+      />
       {/* ================================ HERO ================================ */}
       <header className="relative overflow-hidden">
         <div className="absolute inset-0">

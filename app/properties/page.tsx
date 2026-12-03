@@ -14,6 +14,7 @@ import Image from "next/image";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FaqSchema from "../components/FaqSchema";
+import { CollectionRealEstateSchema } from "../components/RealEstateSchema";
 import LeadForm from "../components/LeadForm";
 import { PRICE_CARDS, CARD_DETAIL_URL, PROJECT_DETAIL_URL, LISTING_ANALYTICS, getCardPriceLabel } from "../data";
 
@@ -109,6 +110,23 @@ export default function PropertiesListingPage() {
 
   return (
     <main className="bg-white text-ink">
+      <CollectionRealEstateSchema
+        title="Properties for Sale by BT Properties: Prices & Payment Plans"
+        description="Properties for sale by BT Properties in Dubai South: apartments, townhouses and villas at Waada, Altura, Rayhan 1, Raima and Raiha."
+        path="/properties"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Properties", path: "/properties" },
+        ]}
+        items={PRICE_CARDS.map((c, idx) => ({
+          name: `${c.title} — Waada, Dubai South`,
+          path: CARD_DETAIL_URL[idx],
+          propertyType: c.type,
+          size: c.size,
+          priceText: c.price,
+          img: c.img,
+        }))}
+      />
       {/* ================================ HERO ================================ */}
       <header className="relative">
         <div className="absolute inset-0">

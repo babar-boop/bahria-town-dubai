@@ -27,6 +27,7 @@ import "react-international-phone/style.css";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import FaqSchema from "./FaqSchema";
+import { CollectionRealEstateSchema } from "./RealEstateSchema";
 import LeadForm from "./LeadForm";
 import { LOCAL_FLAG_ISO2 } from "./flags";
 import {
@@ -250,8 +251,28 @@ export default function TypeListingClient({ config }: { config: TypeConfig }) {
     return list;
   }, [cards, project, beds, query, sort]);
 
+  const categoryPath = `/${config.plural.toLowerCase()}`;
+
   return (
     <main className="bg-white text-ink">
+      <CollectionRealEstateSchema
+        title={`${config.title}${config.titleLine2 ? ` ${config.titleLine2}` : ""}`}
+        description={config.intro}
+        path={categoryPath}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Properties", path: "/properties" },
+          { name: config.plural, path: categoryPath },
+        ]}
+        items={cards.map((c) => ({
+          name: `${c.title} — ${c.project}, Waada`,
+          path: CARD_DETAIL_URL[c.idx],
+          propertyType: c.type,
+          size: c.size,
+          priceText: c.price,
+          img: c.img,
+        }))}
+      />
       {/* ================================ HERO ================================ */}
       <header className="relative">
         <div className="absolute inset-0">

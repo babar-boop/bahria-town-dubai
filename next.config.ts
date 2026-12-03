@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/properties/4-bedroom-apartment-for-sale-in-raima",
+        destination: "/properties/4-bedroom-villa-for-sale-in-raima",
+        permanent: true,
+      },
+      {
         source: "/project/phase-2",
         destination: "/project/waada-phase-2",
         permanent: true,

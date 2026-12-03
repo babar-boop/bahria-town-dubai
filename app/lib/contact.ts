@@ -21,7 +21,7 @@ const LISTING_ITEM_NAMES: Record<string, string> = {
   "3-bedroom-apartment-for-sale-in-cascada-2": "3 Bedroom Apartment for Sale in Cascada 2 at Waada",
   "3-bedroom-townhouse-for-sale-in-rayhan": "3 Bedroom Townhouse for Sale in Rayhan 1 at Waada",
   "4-bedroom-townhouse-for-sale-in-rayhan": "4 Bedroom Townhouse for Sale in Rayhan 1 at Waada",
-  "4-bedroom-apartment-for-sale-in-raima": "4 Bedroom Villa for Sale in Raima at Waada",
+  "4-bedroom-villa-for-sale-in-raima": "4 Bedroom Villa for Sale in Raima at Waada",
   "4-bedroom-villa-for-sale-in-raiha": "4 Bedroom Villa for Sale in Raiha Villas at Waada",
   "6-bedroom-villa-for-sale-in-raiha": "6 Bedroom Villa for Sale in Raiha Villas at Waada",
 };

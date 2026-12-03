@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
@@ -8,6 +9,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import LeadForm from "./LeadForm";
 import FaqSchema from "./FaqSchema";
+import { ListingRealEstateSchema } from "./RealEstateSchema";
 import AmenityIcon, { AMENITIES } from "./AmenityIcon";
 import { LOCAL_FLAG_ISO2 } from "./flags";
 import {
@@ -163,6 +165,7 @@ function DetailIcon({ kind }: { kind: ListingDetailIcon }) {
 
 /** Shared client template for individual `/properties/[slug]` listing pages. */
 export default function PropertyListingClient({ config }: { config: PropertyListingConfig }) {
+  const pathname = usePathname() || "/properties";
   const [heroImg, setHeroImg] = useState(config.gallery[0]?.img || "/BT/Altura/original.webp");
   const [isExpanded, setIsExpanded] = useState(false);
   const [currentMonthYear, setCurrentMonthYear] = useState("December 2026");
@@ -298,6 +301,11 @@ export default function PropertyListingClient({ config }: { config: PropertyList
 
   return (
     <main className="bg-white text-ink">
+      <ListingRealEstateSchema
+        config={config}
+        pathname={pathname}
+        defaultAmenities={AMENITIES}
+      />
       <SiteHeader
         homePrefix="/"
         light
