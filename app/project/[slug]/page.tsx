@@ -1,10 +1,12 @@
 /* Server wrapper for the property detail page: static-params + 404 for
    unknown slugs, then the interactive client component. */
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FAQS, PROPERTY_DETAILS } from "../../data";
 import FaqSchema from "../../components/FaqSchema";
-import { ProjectRealEstateSchema } from "../../components/RealEstateSchema";
+import { ProjectProductSchema, ProjectRealEstateSchema } from "../../components/RealEstateSchema";
+import SiteHeader from "../../components/SiteHeader";
 import { buildPageMetadata } from "../../lib/seo";
 import PropertyDetailClient from "./PropertyDetailClient";
 
@@ -91,7 +93,18 @@ export async function generateMetadata({
   });
 }
 
-export default async function PropertyDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+function PropertyDetailFallback() {
+  return (
+    <main className="min-h-screen bg-white text-ink">
+      <SiteHeader homePrefix="/" light />
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6">
+        <div className="h-[420px] animate-pulse rounded-3xl bg-stone-100" />
+      </div>
+    </main>
+  );
+}
+
+async function PropertyDetailContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = PROPERTY_DETAILS[slug];
   if (!p) notFound();
@@ -106,7 +119,16 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
         h1={h1}
         description={seo?.description || p.overview}
       />
+      <ProjectProductSchema project={p} slug={slug} />
       <PropertyDetailClient p={p} h1={h1} />
     </>
+  );
+}
+
+export default function PropertyDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<PropertyDetailFallback />}>
+      <PropertyDetailContent params={params} />
+    </Suspense>
   );
 }

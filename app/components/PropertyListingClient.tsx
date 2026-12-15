@@ -7,7 +7,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import LeadForm from "./LeadForm";
 import FaqSchema from "./FaqSchema";
-import { ListingRealEstateSchema } from "./RealEstateSchema";
+import { ListingProductSchema, ListingRealEstateSchema } from "./RealEstateSchema";
 import {
   ListingAlertsModal,
   ListingSidebarCards,
@@ -197,6 +197,7 @@ export default function PropertyListingClient({ config }: { config: PropertyList
         pathname={pathname}
         defaultAmenities={AMENITIES}
       />
+      <ListingProductSchema config={config} pathname={pathname} />
       <SiteHeader
         homePrefix="/"
         light

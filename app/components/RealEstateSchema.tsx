@@ -34,12 +34,48 @@ function toCanonicalPageUrl(pathname: string): string {
   return clean === "/" ? `${SITE_LIVE_ORIGIN}/` : `${SITE_LIVE_ORIGIN}${clean}`;
 }
 
+const PRICE_MULTIPLIERS: Record<string, number> = {
+  k: 1_000,
+  thousand: 1_000,
+  lac: 100_000,
+  lacs: 100_000,
+  lakh: 100_000,
+  lakhs: 100_000,
+  m: 1_000_000,
+  million: 1_000_000,
+  cr: 10_000_000,
+  crore: 10_000_000,
+  crores: 10_000_000,
+};
+
+/** Parses AED price strings (e.g. "From AED 500,000", "7,00,000", "7 lac", "1.5M") into whole numbers. */
 function parseAedPrice(raw?: string): number | undefined {
   if (!raw) return undefined;
-  const match = raw.match(/AED\s*([\d,]+)/i);
-  if (!match) return undefined;
-  const num = Number(match[1].replace(/,/g, ""));
-  return Number.isFinite(num) && num > 0 ? num : undefined;
+  const text = raw.trim();
+
+  const scaledMatch = text.match(
+    /(?:^|\b)(?:from\s+)?(?:aed\s*)?([\d,]+(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr|million|thousand|k|m)\b/i,
+  );
+  if (scaledMatch) {
+    const base = Number(scaledMatch[1].replace(/,/g, ""));
+    const multiplier = PRICE_MULTIPLIERS[scaledMatch[2].toLowerCase()];
+    const num = Math.round(base * multiplier);
+    return Number.isFinite(num) && num > 0 ? num : undefined;
+  }
+
+  const aedMatch = text.match(/\bAED\s*([\d,]+(?:\.\d+)?)\b/i);
+  if (aedMatch) {
+    const num = Math.round(Number(aedMatch[1].replace(/,/g, "")));
+    return Number.isFinite(num) && num > 0 ? num : undefined;
+  }
+
+  const plainMatch = text.match(/^(?:from\s+)?([\d,]+(?:\.\d+)?)$/i);
+  if (plainMatch) {
+    const num = Math.round(Number(plainMatch[1].replace(/,/g, "")));
+    return Number.isFinite(num) && num > 0 ? num : undefined;
+  }
+
+  return undefined;
 }
 
 function parseRooms(raw?: string): number | undefined {
@@ -380,3 +416,111 @@ export function CollectionRealEstateSchema({
   return <RealEstateJsonLd data={data} />;
 }
 
+/** Resolves a numeric AED price for Product offers, falling back to the UI price text when unpriced. */
+function resolveProductOfferPrice(rawPrice?: string): number | string {
+  const numeric = parseAedPrice(rawPrice);
+  if (numeric !== undefined) return numeric;
+  const trimmed = rawPrice?.trim();
+  return trimmed || "Ask For Price";
+}
+
+/** Maps UI price/status labels to Schema.org ItemAvailability values. */
+function resolveProductAvailability(rawPrice?: string, status?: string): string {
+  return /sold\s*out/i.test(`${rawPrice || ""} ${status || ""}`)
+    ? "https://schema.org/OutOfStock"
+    : "https://schema.org/InStock";
+}
+
+/** Builds Product JSON-LD matching the BT Properties Dubai entity and AED offer format. */
+function buildProductSchemaData({
+  name,
+  description,
+  image,
+  pathname,
+  rawPrice,
+  status,
+  brandName = "BT Properties",
+}: {
+  name: string;
+  description: string;
+  image: string;
+  pathname: string;
+  rawPrice?: string;
+  status?: string;
+  brandName?: string;
+}) {
+  const pageUrl = toCanonicalPageUrl(pathname);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description,
+    image: toAbsoluteUrl(image),
+    url: pageUrl,
+    brand: {
+      "@type": "Brand",
+      name: brandName,
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "AED",
+      price: resolveProductOfferPrice(rawPrice),
+      availability: resolveProductAvailability(rawPrice, status),
+      url: pageUrl,
+      seller: {
+        "@type": "Organization",
+        name: "BT Properties Dubai",
+        url: `${SITE_LIVE_ORIGIN}/`,
+      },
+    },
+  };
+}
+
+/** Product JSON-LD schema for /project/[slug] pages, paired alongside ProjectRealEstateSchema. */
+export function ProjectProductSchema({
+  project,
+  slug,
+}: {
+  project: {
+    name: string;
+    overview: string;
+    hero: string;
+    from: string;
+    status: string;
+  };
+  slug: string;
+}) {
+  return (
+    <RealEstateJsonLd
+      data={buildProductSchemaData({
+        name: project.name,
+        description: project.overview,
+        image: project.hero,
+        pathname: `/project/${slug}`,
+        rawPrice: project.from,
+        status: project.status,
+      })}
+    />
+  );
+}
+
+/** Product JSON-LD schema for individual unit listing detail pages, paired alongside ListingRealEstateSchema. */
+export function ListingProductSchema({
+  config,
+  pathname,
+}: {
+  config: PropertyListingConfig;
+  pathname: string;
+}) {
+  return (
+    <RealEstateJsonLd
+      data={buildProductSchemaData({
+        name: config.descHeading,
+        description: config.descParagraphs[0] || config.subtitle,
+        image: config.gallery[0]?.img || "/images/orig-waada-aerial-towers.jpg",
+        pathname,
+        rawPrice: config.priceText,
+      })}
+    />
+  );
+}
