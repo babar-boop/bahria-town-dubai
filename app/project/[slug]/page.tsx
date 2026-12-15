@@ -3,9 +3,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FAQS, PROPERTY_DETAILS } from "../../data";
-import FaqSchema from "../../components/FaqSchema";
-import { ProjectProductSchema, ProjectRealEstateSchema } from "../../components/RealEstateSchema";
+import { PROPERTY_DETAILS } from "../../data";
 import SiteHeader from "../../components/SiteHeader";
 import { buildPageMetadata } from "../../lib/seo";
 import PropertyDetailClient from "./PropertyDetailClient";
@@ -110,19 +108,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ slug: strin
   if (!p) notFound();
   const seo = PROPERTY_SEO[slug];
   const h1 = seo?.h1;
-  return (
-    <>
-      <FaqSchema faqs={p.faqs || FAQS} />
-      <ProjectRealEstateSchema
-        project={p}
-        slug={slug}
-        h1={h1}
-        description={seo?.description || p.overview}
-      />
-      <ProjectProductSchema project={p} slug={slug} />
-      <PropertyDetailClient p={p} h1={h1} />
-    </>
-  );
+  return <PropertyDetailClient p={p} h1={h1} seoDescription={seo?.description || p.overview} />;
 }
 
 export default function PropertyDetailPage({ params }: { params: Promise<{ slug: string }> }) {

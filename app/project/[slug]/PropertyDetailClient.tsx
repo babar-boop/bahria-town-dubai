@@ -18,6 +18,8 @@ import { useState } from "react";
 import { FAQS, DISTRICTS, PAYMENT_PLAN_7030, PROPERTY_DETAILS, PROJECT_DETAIL_URL, getCardPriceLabel } from "../../data";
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
+import FaqSchema from "../../components/FaqSchema";
+import { ProjectProductSchema, ProjectRealEstateSchema } from "../../components/RealEstateSchema";
 import LeadForm from "../../components/LeadForm";
 import AmenityIcon, { AMENITIES } from "../../components/AmenityIcon";
 
@@ -50,9 +52,11 @@ function KeyProjectHighlights({ items }: { items: [string, string][] }) {
 export default function PropertyDetailClient({
   p,
   h1,
+  seoDescription,
 }: {
   p: (typeof PROPERTY_DETAILS)[string];
   h1?: string;
+  seoDescription?: string;
 }) {
 
   const defaultDistrictIdx = DISTRICTS.findIndex((d) => p.slug.startsWith(d.name.toLowerCase()));
@@ -133,6 +137,14 @@ export default function PropertyDetailClient({
 
   return (
     <main className="bg-white text-ink">
+      <FaqSchema faqs={p.faqs || FAQS} />
+      <ProjectRealEstateSchema
+        project={p}
+        slug={p.slug}
+        h1={h1}
+        description={seoDescription || p.overview}
+      />
+      <ProjectProductSchema project={p} slug={p.slug} />
       <SiteHeader
         homePrefix="/"
         light
