@@ -844,6 +844,9 @@ export default function PropertyDetailClient({
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
             <div>
               <p>
+                Discover Cascada 1 at Waada at Dubai South by BT Properties. Explore the Cascada 1 floor plan options, with 1, 2 and 3-bedroom apartments. The expected Cascada 1 completion date is Q4 2028. Contact us today for prices and availability.
+              </p>
+              <p className="mt-2">
                 Cascada at Waada is a 16-floor off-plan apartment tower in Waada, Dubai South, by BT Properties. Cascada Waada Dubai South offers 1 to 3-bedroom apartments, sized 760 to 2,812 sq ft, with handover in Q4 2028. The Cascada at Dubai South price starts from AED 1,088,000. For buyers searching for a 1 bedroom apartment Dubai South or a 2 bedroom apartment Dubai South, Cascada at Waada combines a cascading, greenery-focused design with the amenities of an integrated master community.
               </p>
             </div>
@@ -1652,6 +1655,15 @@ export default function PropertyDetailClient({
                 </ul>
               </div>
             </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                Invest in Waada by BT Properties
+              </h2>
+              <p className="mt-1.5">
+                Ready to grow your property portfolio in Dubai? Consider Waada by BT Properties as your next investment opportunity. Before you commit, compare properties for sale in Waada by entry price, payment plan, location, handover date and expected rental demand. A well-researched purchase can help you build long-term value, although returns are never guaranteed. Speak with Waada BT Properties today for current availability and details on the Waada project Dubai, and invest with clarity and confidence.
+              </p>
+            </div>
           </div>
         ) : p.slug === "waada-phase-2" ? (
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
@@ -1795,6 +1807,15 @@ export default function PropertyDetailClient({
                   <li>Downtown Dubai — 35 minutes</li>
                 </ul>
               </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                Altura Bahria Town
+              </h2>
+              <p className="mt-1.5">
+                Looking for a modern place to live or invest? Discover Altura Bahria Town and explore options that suit your lifestyle and budget. Whether you&rsquo;re planning a new family home or a long-term investment, Altura Residences are worth considering for their location, layout, price and payment plan. Contact our team today for the latest details on Altura property and take your next step with confidence.
+              </p>
             </div>
           </div>
         )}

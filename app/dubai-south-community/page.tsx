@@ -936,6 +936,21 @@ export default function Community() {
 
           <div>
             <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+              Buy Property in Dubai South
+            </h2>
+            <p className="mt-1.5">
+              Planning to buy property in Dubai South? Explore a range of Dubai South properties for
+              sale, with options for first-time buyers, growing families and investors. Browse
+              apartments for sale in Dubai South if you want a manageable, modern home, or consider
+              townhouses for sale in Dubai South for extra space and privacy. Compare prices,
+              layouts, payment plans and handover dates across the available Dubai South apartments
+              for sale and townhouses to find the right fit. Contact BT Properties today for current
+              availability and make your next move with confidence.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
               Dubai South Apartments for Sale
             </h2>
             <p className="mt-1.5">

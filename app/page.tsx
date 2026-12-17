@@ -1113,6 +1113,17 @@ export default function Home() {
       <section id="lifestyle" className="scroll-mt-4 bg-cream py-14 sm:py-16">
         <div className="mx-auto max-w-7xl space-y-6 px-4 text-[15px] leading-relaxed text-stone-700 sm:px-6">
           <div>
+            <h2 className="text-[20px] font-semibold text-gold-dark">BT Properties Dubai South</h2>
+            <p className="mt-2">
+              Looking to invest in one of Dubai&rsquo;s growing communities? Explore the BT
+              Properties Dubai South collection and find options that suit your lifestyle and
+              budget. Whether you want a new home or a long-term investment, each BT Dubai project
+              is worth comparing for its location, layout, price and payment plan. Contact our team
+              today for the latest details on the BT Properties Dubai project and take your next step
+              with confidence.
+            </p>
+          </div>
+          <div>
             <h2 className="text-[20px] font-semibold text-gold-dark">Townhouses and Villas at Waada</h2>
             <p className="mt-2">
               Waada&apos;s townhouses and villas stand in the Rayhan 1 and Raiha districts. Rayhan 1

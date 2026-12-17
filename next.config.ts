@@ -71,6 +71,26 @@ const nextConfig: NextConfig = {
         destination: "/properties/studio-for-sale",
         permanent: true,
       },
+      {
+        source: "/floor-plan",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/contact-us",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/buy",
+        destination: "/properties",
+        permanent: true,
+      },
+      {
+        source: "/studio-for-sale-in-bharia-town",
+        destination: "/",
+        permanent: true,
+      },
     ];
   },
   allowedDevOrigins: [
