@@ -23,7 +23,7 @@ const PROPERTY_SEO: Record<string, { title: string; description: string; h1?: st
   "cascada-2": {
     title: "Cascada 2 at Waada by BT Properties: Prices & Payment Plans",
     description:
-      "Explore Cascada 2 at Waada by BT Properties: 1, 2 and 3 bedroom apartments in Dubai South with a 30% post-handover plan over 24 months and handover March 2029.",
+      "Cascada 2 at Waada: 1 to 3 bed apartments, 760 to 2,812 sq ft in Dubai South. 10 percent booking, 30 percent over 24 months after March 2029 handover.",
   },
   rayhan: {
     title: "Rayhan 1 at Waada by BT Properties: Prices & Payment Plans",
