@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import TypeListingClient, { type TypeConfig } from "../components/TypeListingClient";
 import { buildPageMetadata } from "../lib/seo";
 
@@ -36,7 +37,13 @@ const config: TypeConfig = {
       paragraphs: [
         "Family Townhouse Living in Dubai World Central",
         <>
-          Townhouses for sale in Waada Dubai South offer families a practical middle ground between
+          <Link
+            href="/project/waada"
+            className="font-semibold text-gold-dark underline decoration-gold/60 underline-offset-2 hover:text-gold"
+          >
+            Townhouses for sale in Waada
+          </Link>{" "}
+          Dubai South offer families a practical middle ground between
           an apartment and a villa. Developed by{" "}
           <a
             href="/"

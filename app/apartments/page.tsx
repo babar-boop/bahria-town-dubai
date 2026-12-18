@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import TypeListingClient, { type TypeConfig } from "../components/TypeListingClient";
 import { buildPageMetadata } from "../lib/seo";
 
@@ -80,7 +81,15 @@ const config: TypeConfig = {
     {
       heading: "Delivery Timeline",
       paragraphs: [
-        "Waada apartments are off-plan and currently under construction. Delivery dates listed for the towers fall between Q4 2028 and Q2 2029, depending on the project and phase. Confirm the exact handover date for the unit you are considering, as timelines can change.",
+        <>
+          <Link
+            href="/project/waada"
+            className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+          >
+            Waada apartments
+          </Link>{" "}
+          are off-plan and currently under construction. Delivery dates listed for the towers fall between Q4 2028 and Q2 2029, depending on the project and phase. Confirm the exact handover date for the unit you are considering, as timelines can change.
+        </>,
       ],
     },
     {
