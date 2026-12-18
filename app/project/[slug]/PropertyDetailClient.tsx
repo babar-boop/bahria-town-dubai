@@ -14,6 +14,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { FAQS, DISTRICTS, PAYMENT_PLAN_7030, PROPERTY_DETAILS, PROJECT_DETAIL_URL, getCardPriceLabel } from "../../data";
 import SiteHeader from "../../components/SiteHeader";
@@ -1076,6 +1077,68 @@ export default function PropertyDetailClient({
                   <li>Downtown Dubai: 35 minutes</li>
                 </ul>
               </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                Compare Cascada 2 With Other Waada Homes
+              </h2>
+              <p className="mt-1.5">
+                Start with the full{" "}
+                <Link
+                  href="/project/waada"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada by BT Properties
+                </Link>{" "}
+                community, then compare{" "}
+                <Link
+                  href="/project/cascada"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Cascada Phase 1 at Waada
+                </Link>{" "}
+                with Cascada 2 on size, handover and payment terms. Buyers who want every tower in
+                one place can browse{" "}
+                <Link
+                  href="/apartments"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  apartments for sale in Dubai South
+                </Link>{" "}
+                before choosing a floor plan.
+              </p>
+              <p className="mt-3">
+                Check the current{" "}
+                <Link
+                  href="/prices"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada price list
+                </Link>{" "}
+                and the{" "}
+                <Link
+                  href="/payment-plan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada payment plan
+                </Link>{" "}
+                in writing for your exact unit. The{" "}
+                <Link
+                  href="/master-plan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada master plan
+                </Link>{" "}
+                shows where Cascada sits inside the community, and the{" "}
+                <Link
+                  href="/properties"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  properties for sale by BT Properties
+                </Link>{" "}
+                page lists the homes open for enquiry today.
+              </p>
             </div>
           </div>
         ) : p.slug === "rayhan" ? (
