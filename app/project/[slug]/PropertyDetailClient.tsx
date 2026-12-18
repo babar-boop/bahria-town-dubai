@@ -1261,6 +1261,69 @@ export default function PropertyDetailClient({
                 </ul>
               </div>
             </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                Compare Rayhan 1 With Other Waada Homes
+              </h2>
+              <p className="mt-1.5">
+                Rayhan 1 is the townhouse cluster inside the wider{" "}
+                <Link
+                  href="/project/waada"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada project in Dubai South
+                </Link>
+                . Families who want a townhouse can compare every available layout on the{" "}
+                <Link
+                  href="/townhouses"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  townhouses for sale in Dubai South
+                </Link>{" "}
+                page, while buyers who are still deciding between an apartment, townhouse and villa
+                can see all homes on the{" "}
+                <Link
+                  href="/properties"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  properties for sale by BT Properties
+                </Link>{" "}
+                page.
+              </p>
+              <p className="mt-3">
+                Before you book, check the current{" "}
+                <Link
+                  href="/prices"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada prices
+                </Link>
+                , read the{" "}
+                <Link
+                  href="/payment-plan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada payment plan
+                </Link>{" "}
+                for your exact unit in writing, and see the{" "}
+                <Link
+                  href="/master-plan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada master plan
+                </Link>{" "}
+                to understand where Rayhan 1 sits inside the community. If an apartment suits your
+                budget better, compare{" "}
+                <Link
+                  href="/project/cascada-2"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Cascada 2 at Waada
+                </Link>{" "}
+                as well.
+              </p>
+            </div>
           </div>
         ) : p.slug === "raiha" ? (
           <div className="space-y-6 text-[15px] leading-relaxed text-stone-600">
@@ -1371,6 +1434,77 @@ export default function PropertyDetailClient({
                   <li>Downtown Dubai — 35 minutes</li>
                 </ul>
               </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                Compare Raiha Villas With Other Waada Homes
+              </h2>
+              <p className="mt-1.5">
+                Raiha is the villa only cluster inside the wider{" "}
+                <Link
+                  href="/project/waada"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada project in Dubai South
+                </Link>
+                . Families comparing a four bedroom semi detached villa with a six bedroom
+                standalone home can see every available layout on the{" "}
+                <Link
+                  href="/villas"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  villas for sale in Dubai South
+                </Link>{" "}
+                page, while buyers still choosing between an apartment, townhouse and villa can
+                compare all homes on the{" "}
+                <Link
+                  href="/properties"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  properties for sale by BT Properties
+                </Link>{" "}
+                page.
+              </p>
+              <p className="mt-3">
+                Before you book, check the current{" "}
+                <Link
+                  href="/prices"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada prices
+                </Link>
+                , read the{" "}
+                <Link
+                  href="/payment-plan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada payment plan
+                </Link>{" "}
+                for your exact villa in writing, and see the{" "}
+                <Link
+                  href="/master-plan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada master plan
+                </Link>{" "}
+                to understand where Raiha sits inside the community. If a smaller villa suits your
+                family better, compare{" "}
+                <Link
+                  href="/project/raima"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Raima villas at Waada
+                </Link>{" "}
+                as well, or look at{" "}
+                <Link
+                  href="/project/rayhan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Rayhan 1 townhouses at Waada
+                </Link>{" "}
+                for a lower entry point.
+              </p>
             </div>
           </div>
         ) : p.slug === "rayhan" ? (
@@ -1492,6 +1626,69 @@ export default function PropertyDetailClient({
                   <li>Downtown Dubai — 35 minutes</li>
                 </ul>
               </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-[22px] font-semibold text-gold-dark sm:text-[24px]">
+                Compare Rayhan 1 With Other Waada Homes
+              </h2>
+              <p className="mt-1.5">
+                Rayhan 1 is the townhouse cluster inside the wider{" "}
+                <Link
+                  href="/project/waada"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada project in Dubai South
+                </Link>
+                . Families who want a townhouse can compare every available layout on the{" "}
+                <Link
+                  href="/townhouses"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  townhouses for sale in Dubai South
+                </Link>{" "}
+                page, while buyers who are still deciding between an apartment, townhouse and villa
+                can see all homes on the{" "}
+                <Link
+                  href="/properties"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  properties for sale by BT Properties
+                </Link>{" "}
+                page.
+              </p>
+              <p className="mt-3">
+                Before you book, check the current{" "}
+                <Link
+                  href="/prices"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada prices
+                </Link>
+                , read the{" "}
+                <Link
+                  href="/payment-plan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada payment plan
+                </Link>{" "}
+                for your exact unit in writing, and see the{" "}
+                <Link
+                  href="/master-plan"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Waada master plan
+                </Link>{" "}
+                to understand where Rayhan 1 sits inside the community. If an apartment suits your
+                budget better, compare{" "}
+                <Link
+                  href="/project/cascada-2"
+                  className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+                >
+                  Cascada 2 at Waada
+                </Link>{" "}
+                as well.
+              </p>
             </div>
           </div>
         ) : p.slug === "raiha" ? (

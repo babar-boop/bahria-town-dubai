@@ -12,7 +12,7 @@ const PROPERTY_SEO: Record<string, { title: string; description: string; h1?: st
   raiha: {
     title: "Raiha at Waada by BT Properties: Prices & Payment Plans",
     description:
-      "Raiha Villas at Waada by BT Properties: 4 and 6 bed villas in Dubai South from AED 4,900,000, 70/30 plan, handover Q4 2028. Prices and floor plans.",
+      "Raiha Villas at Waada: 4 and 6 bed villas, 3,638 to 5,053 sq ft in Dubai South, handover Q4 2028. Get current prices and free WhatsApp advice.",
     h1: "Raiha Villas at Waada by BT Properties",
   },
   cascada: {
@@ -28,7 +28,7 @@ const PROPERTY_SEO: Record<string, { title: string; description: string; h1?: st
   rayhan: {
     title: "Rayhan 1 at Waada by BT Properties: Prices & Payment Plans",
     description:
-      "Rayhan 1 at Waada by BT Properties: 3 and 4 bed townhouses in Dubai South from AED 2,700,000, 70/30 plan, handover Q4 2028. Prices and floor plans.",
+      "Rayhan 1 at Waada: 3 and 4 bed townhouses in Dubai South, 2,731 to 2,943 sq ft, handover Q4 2028. Get current price list and free advice on WhatsApp.",
     h1: "Rayhan 1 at Waada by BT Properties",
   },
   altura: {
