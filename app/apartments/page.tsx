@@ -56,7 +56,22 @@ const config: TypeConfig = {
       paragraphs: [
         "The apartment collection at Waada is spread across two main towers and their second phases.",
         "Altura and Altura 2 offer studios, 1 bedroom and 2 bedroom apartments. These towers suit first-time buyers, young professionals and investors who want a lower entry point. Many units feature floor-to-ceiling windows, smart-home features, and views over the community.",
-        "Cascada 1 and Cascada 2 offer 1, 2 and 3 bedroom apartments, with larger layouts and balconies. Views include pool, mosque and inner-court greenscape, and the bigger 3 bedroom units, some with a maid's room, are popular with families.",
+        <>
+          <Link
+            href="/project/cascada"
+            className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+          >
+            Cascada 1
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/project/cascada-2"
+            className="font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 transition hover:text-gold"
+          >
+            Cascada 2
+          </Link>{" "}
+          offer 1, 2 and 3 bedroom apartments, with larger layouts and balconies. Views include pool, mosque and inner-court greenscape, and the bigger 3 bedroom units, some with a maid&apos;s room, are popular with families.
+        </>,
       ],
     },
     {
