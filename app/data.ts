@@ -315,7 +315,7 @@ export const PROPERTY_DETAILS: Record<
     size: "400-4,564 sq ft",
     type: "Apartments, Townhouses and Villas",
     handover: "Q4 2028",
-    from: "From AED 500,000",
+    from: "From AED 980,000",
     hero: "/BT/Waada/23.jpg",
     gallery: [
       { img: "/BT/Waada/83.jpg", alt: "Waada community pool and twilight lounge" },
@@ -416,7 +416,7 @@ export const PROPERTY_DETAILS: Record<
     size: "400–1277 sq ft",
     type: "Apartment",
     handover: "Q1 2029",
-    from: "From AED 460,000",
+    from: "Ask for Price",
     hero: "/BT/Altura/original (2).webp",
     gallery: [
       { img: "/BT/Altura/original (1).webp", alt: "Altura signature residential towers at golden hour" },

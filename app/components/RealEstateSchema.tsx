@@ -490,7 +490,7 @@ export function ProjectProductSchema({
         description: project.overview,
         image: project.hero,
         pathname: `/project/${slug}`,
-        rawPrice: project.from,
+        rawPrice: project.overview,
         status: project.status,
       })}
     />
