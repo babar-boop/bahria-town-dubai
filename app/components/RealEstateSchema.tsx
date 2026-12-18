@@ -416,14 +416,6 @@ export function CollectionRealEstateSchema({
   return <RealEstateJsonLd data={data} />;
 }
 
-/** Resolves a numeric AED price for Product offers, falling back to the UI price text when unpriced. */
-function resolveProductOfferPrice(rawPrice?: string): number | string {
-  const numeric = parseAedPrice(rawPrice);
-  if (numeric !== undefined) return numeric;
-  const trimmed = rawPrice?.trim();
-  return trimmed || "Ask For Price";
-}
-
 /** Maps UI price/status labels to Schema.org ItemAvailability values. */
 function resolveProductAvailability(rawPrice?: string, status?: string): string {
   return /sold\s*out/i.test(`${rawPrice || ""} ${status || ""}`)
@@ -450,6 +442,7 @@ function buildProductSchemaData({
   brandName?: string;
 }) {
   const pageUrl = toCanonicalPageUrl(pathname);
+  const numericPrice = parseAedPrice(rawPrice);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -464,7 +457,7 @@ function buildProductSchemaData({
     offers: {
       "@type": "Offer",
       priceCurrency: "AED",
-      price: resolveProductOfferPrice(rawPrice),
+      ...(numericPrice !== undefined ? { price: numericPrice } : {}),
       availability: resolveProductAvailability(rawPrice, status),
       url: pageUrl,
       seller: {

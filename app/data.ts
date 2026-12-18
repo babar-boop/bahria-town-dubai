@@ -324,7 +324,7 @@ export const PROPERTY_DETAILS: Record<
       { img: "/BT/Waada/117.jpg", alt: "Waada luxury villas" },
     ],
     overview:
-      "Waada by BT Properties is a master-planned community in Dubai South, offering apartments, townhouses and standalone villas in one connected neighbourhood. One of the most talked-about new launches Dubai South has seen, Waada is off-plan from AED 500,000, with handover in Q4 2028.",
+      "Waada by BT Properties is a master-planned community in Dubai South, offering apartments, townhouses and standalone villas in one connected neighbourhood. One of the most talked-about new launches Dubai South has seen, Waada is off-plan from AED 980,000, with handover in Q4 2028.",
     features: [
       "Integrated Master Community in Dubai South",
       "Apartments, Townhouses and Standalone Villas",
