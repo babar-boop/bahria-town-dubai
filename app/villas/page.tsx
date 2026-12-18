@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import TypeListingClient, { type TypeConfig } from "../components/TypeListingClient";
 import { buildPageMetadata } from "../lib/seo";
 
@@ -45,8 +46,14 @@ const config: TypeConfig = {
           </a>{" "}
           (BT Holdings), Waada is a master-planned community in Dubai World Central, designed around
           green spaces, modern infrastructure and everyday convenience. Whether you want a family
-          home with room to grow or an off-plan opportunity in an emerging area, Waada villas are
-          worth a close look.
+          home with room to grow or an off-plan opportunity in an emerging area,{" "}
+          <Link
+            href="/project/waada"
+            className="font-semibold text-gold-dark underline decoration-gold/60 underline-offset-2 hover:text-gold"
+          >
+            Waada villas
+          </Link>{" "}
+          are worth a close look.
         </>,
         "The villa collection is led by Raiha, a cluster of 4 bedroom semi-detached villas and 6 bedroom standalone villas set among landscaped surroundings.",
       ],

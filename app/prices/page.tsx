@@ -258,7 +258,7 @@ export default function PricesPage() {
               Payment Plans
             </h2>
             <p className="mt-2">
-              Most Waada projects follow a 10/60/30{" "}
+              Most <InternalLink href="/project/waada">Waada projects</InternalLink> follow a 10/60/30{" "}
               <InternalLink href="/payment-plan">payment plan</InternalLink>: 10% at booking, 60%
               during construction, and 30% on handover. Some units may carry different structures,
               including post-handover options, so always confirm the plan for the specific unit you
