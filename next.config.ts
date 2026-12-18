@@ -91,6 +91,11 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/register-now",
+        destination: "/",
+        permanent: true,
+      },
     ];
   },
   allowedDevOrigins: [
