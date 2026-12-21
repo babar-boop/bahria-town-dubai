@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import DisclaimerSection from "./DisclaimerSection";
@@ -20,8 +21,13 @@ const EXPLORE_LINKS: { label: string; href: string }[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+const subscribeNoop = () => () => {};
+const getCurrentYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
+
 export default function SiteFooter() {
   const pathname = usePathname() || "/";
+  const year = useSyncExternalStore(subscribeNoop, getCurrentYear, getServerYear);
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
   const showDisclaimer = normalizedPath !== "/thank-you";
   const waHref = buildWhatsAppUrl({ path: pathname });
@@ -102,7 +108,7 @@ export default function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-[13px] text-white/60 sm:px-6">
-          <span>&copy; 2026 bahriatown-dubai.com</span>
+          <span>&copy; {year} bahriatown-dubai.com</span>
           <span>
             <a href="/privacy-policy" className="cursor-pointer transition hover:text-white">Privacy Policy</a>
             <span className="mx-2">·</span>
