@@ -188,23 +188,19 @@ export default function PropertyDetailClient({
                 priority
               />
               {trakheesiQr && (
-                <a
-                  href={trakheesiQr.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Verify ${trakheesiQr.label} on DLD Trakheesi`}
+                <div
                   title={`DLD Verified · ${trakheesiQr.label} (Project #${trakheesiQr.projectNo})`}
-                  className="absolute right-3 top-3 z-10 shadow-lg transition hover:scale-105 sm:right-4 sm:top-4"
+                  className="pointer-events-none absolute right-3 top-3 z-10 bg-white p-[3px] shadow-lg sm:right-4 sm:top-4 sm:p-1"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={trakheesiQr.src}
                     alt={`${trakheesiQr.label} Trakheesi QR Code`}
-                    width={80}
-                    height={80}
-                    className="h-14 w-14 object-contain sm:h-20 sm:w-20"
+                    width={96}
+                    height={96}
+                    className="h-16 w-16 object-contain [image-rendering:pixelated] sm:h-24 sm:w-24"
                   />
-                </a>
+                </div>
               )}
             </div>
             <div className="mt-3 grid grid-cols-4 gap-2 sm:mt-4 sm:gap-4">

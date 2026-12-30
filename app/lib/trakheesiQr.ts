@@ -48,15 +48,3 @@ export function getTrakheesiQrBySlug(slug: string): TrakheesiQr | null {
   return TRAKHEESI_QR_BY_PROJECT[slug] ?? null;
 }
 
-export function getTrakheesiQrByPath(normalizedPath: string): TrakheesiQr | null {
-  if (normalizedPath === "/properties/waada-altura-1br-hot-offer") {
-    return TRAKHEESI_QR_BY_PROJECT.altura;
-  }
-  for (const key of ["altura-2", "altura", "cascada-2", "cascada", "rayhan", "raiha"] as const) {
-    if (normalizedPath === `/project/${key}` || normalizedPath.endsWith(`-in-${key}`)) {
-      return TRAKHEESI_QR_BY_PROJECT[key];
-    }
-  }
-  return null;
-}
-
