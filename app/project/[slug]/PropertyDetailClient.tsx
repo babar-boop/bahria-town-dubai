@@ -23,6 +23,7 @@ import FaqSchema from "../../components/FaqSchema";
 import { ProjectProductSchema, ProjectRealEstateSchema } from "../../components/RealEstateSchema";
 import LeadForm from "../../components/LeadForm";
 import AmenityIcon, { AMENITIES } from "../../components/AmenityIcon";
+import { getTrakheesiQrBySlug } from "../../lib/trakheesiQr";
 
 const TABS = [
   { key: "overview", label: "Overview", target: "overview" },
@@ -84,6 +85,7 @@ export default function PropertyDetailClient({
   const paymentPlanTitle = p.paymentPlanTitle || shortName;
   const paymentStages = p.paymentStages || PAYMENT_PLAN_7030;
   const amenitiesList = p.amenities || AMENITIES;
+  const trakheesiQr = getTrakheesiQrBySlug(p.slug);
 
   const goToTab = (key: string, target: string) => {
     setActiveTab(key);
@@ -176,7 +178,7 @@ export default function PropertyDetailClient({
       <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1fr_360px]">
           <div className="min-w-0">
-            <div className="overflow-hidden rounded-2xl shadow-lg">
+            <div className="relative overflow-hidden rounded-2xl shadow-lg">
               <Image
                 src={heroImg}
                 alt={`${p.name} — Waada, Dubai South`}
@@ -185,6 +187,25 @@ export default function PropertyDetailClient({
                 className="aspect-[16/10] w-full object-cover"
                 priority
               />
+              {trakheesiQr && (
+                <a
+                  href={trakheesiQr.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Verify ${trakheesiQr.label} on DLD Trakheesi`}
+                  title={`DLD Verified · ${trakheesiQr.label} (Project #${trakheesiQr.projectNo})`}
+                  className="absolute right-3 top-3 z-10 shadow-lg transition hover:scale-105 sm:right-4 sm:top-4"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={trakheesiQr.src}
+                    alt={`${trakheesiQr.label} Trakheesi QR Code`}
+                    width={80}
+                    height={80}
+                    className="h-14 w-14 object-contain sm:h-20 sm:w-20"
+                  />
+                </a>
+              )}
             </div>
             <div className="mt-3 grid grid-cols-4 gap-2 sm:mt-4 sm:gap-4">
               {p.gallery.map((g) => (

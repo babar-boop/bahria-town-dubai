@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import DisclaimerSection from "./DisclaimerSection";
 import { buildWhatsAppUrl } from "../lib/contact";
+import { getTrakheesiQrByPath } from "../lib/trakheesiQr";
 
 const EXPLORE_LINKS: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
@@ -30,6 +31,7 @@ export default function SiteFooter() {
   const year = useSyncExternalStore(subscribeNoop, getCurrentYear, getServerYear);
   const normalizedPath = pathname.replace(/\/+$/, "") || "/";
   const showDisclaimer = normalizedPath !== "/thank-you";
+  const trakheesiQr = getTrakheesiQrByPath(normalizedPath);
   const waHref = buildWhatsAppUrl({ path: pathname });
 
   const syncWhatsAppHref = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
@@ -104,6 +106,42 @@ export default function SiteFooter() {
           >
             Register Interest
           </a>
+          {trakheesiQr && (
+            <div className="mt-8">
+              <a
+                href={trakheesiQr.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Verify ${trakheesiQr.label} on DLD Trakheesi`}
+                className="inline-flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 p-3 transition hover:border-gold-light/50 hover:bg-white/10"
+              >
+                <span className="shrink-0 rounded-xl bg-white p-1.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={trakheesiQr.src}
+                    alt={`${trakheesiQr.label} Trakheesi QR Code`}
+                    width={96}
+                    height={96}
+                    className="h-24 w-24 object-contain"
+                  />
+                </span>
+                <span className="text-left">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-gold-light">
+                    DLD Verified
+                  </span>
+                  <span className="mt-1 block text-[13px] font-medium leading-snug text-white">
+                    {trakheesiQr.label}
+                  </span>
+                  <span className="mt-0.5 block text-[11.5px] text-white/65">
+                    Project #{trakheesiQr.projectNo}
+                  </span>
+                  <span className="mt-1.5 block text-[11px] text-white/55">
+                    Scan or click to verify
+                  </span>
+                </span>
+              </a>
+            </div>
+          )}
         </div>
       </div>
       <div className="border-t border-white/10">
